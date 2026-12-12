@@ -1,0 +1,16 @@
+/* Ajuste en vivo 12 dic: Beer (app.min.css) le gana al formulario y al texto del bloque; se refuerza con #contact_form y !important */
+html body:has(.mc-ct) .mc-ct{text-align:left}
+html body:has(.mc-ct) .mc-ct .mc-ct-card{text-align:center}
+html body:has(.mc-ct) .mc-ct figure{text-align:left}
+html body:has(.mc-ct) #contact_form #contactpage{grid-template-columns:1fr 1fr!important}
+html body:has(.mc-ct) #contact_form #contactpage > #contactpage_email,html body:has(.mc-ct) #contact_form #contactpage > #contactpage_name{grid-column:auto!important}
+html body:has(.mc-ct) #contact_form #contactpage > #contactpage_phone,html body:has(.mc-ct) #contact_form #contactpage > #contactpage_message,html body:has(.mc-ct) #contact_form #contactpage > .mc-ct-avance,html body:has(.mc-ct) #contact_form #contactpage > p.required,html body:has(.mc-ct) #contact_form #contactpage > .actions{grid-column:1/-1!important}
+html body:has(.mc-ct) #contact_form #contactpage input.text,html body:has(.mc-ct) #contact_form #contactpage textarea{background:#fff!important;border:1px solid #D9D0C2!important;border-radius:14px!important}
+html body:has(.mc-ct) #contact_form #contactpage input.text:focus,html body:has(.mc-ct) #contact_form #contactpage textarea:focus{border-color:#39433A!important;box-shadow:0 0 0 4px rgba(57,67,58,.12)!important}
+html body:has(.mc-ct) #contact_form #contactpage .actions{justify-content:flex-end!important}
+html body:has(.mc-ct) #theme-section-contact-form-1 .theme-section__heading .theme-section__description{margin-top:14px!important}
+@media(max-width:575.98px){
+  html body:has(.mc-ct) #contact_form #contactpage{grid-template-columns:1fr!important}
+  html body:has(.mc-ct) #contact_form #contactpage > #contactpage_email,html body:has(.mc-ct) #contact_form #contactpage > #contactpage_name{grid-column:1/-1!important}
+  html body:has(.mc-ct) #contact_form #contactpage .actions{justify-content:stretch!important}
+}
