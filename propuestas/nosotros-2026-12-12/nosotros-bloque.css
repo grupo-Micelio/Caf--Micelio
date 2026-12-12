@@ -196,4 +196,29 @@ body:has(.mc-ab){background:#F4EFE6}
 .mc-ab-duo figure{position:relative}
 .mc-ab-duo figure.is-sinfoto img{visibility:hidden}
 .mc-ab-duo figure.is-sinfoto::before{content:attr(data-inicial);position:absolute;left:0;right:0;top:0;aspect-ratio:4/5;border-radius:16px;background:radial-gradient(120% 90% at 30% 20%,#46524A 0%,#39433A 60%,#2E372F 100%);display:grid;place-items:center;color:#E9C9B5;font:900 clamp(56px,6vw,96px)/1 Lato,sans-serif}
+/* Cronología en celular: carrusel horizontal que avanza solo (12 dic) */
+.mc-ab-crono__nav{display:none}
+@media(max-width:767.98px){
+  .mc-ab-crono__lista{display:flex;align-items:stretch;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:16px;margin:26px -16px 0;padding:4px 16px 6px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .mc-ab-crono__lista::-webkit-scrollbar{display:none}
+  .mc-ab-crono__lista::before{display:none}
+  .mc-ab-hito{flex:0 0 80%;scroll-snap-align:start;display:flex;flex-direction:column;margin:0;padding:30px 0 0;gap:0}
+  .mc-ab-hito::before{content:"";position:absolute;left:0;right:-14px;top:8px;height:2px;background:#9CA195}
+  .mc-ab-hito:last-child::before{right:auto;width:28px}
+  .mc-ab-hito__nodo{left:16px;top:0;margin-left:0;transition:transform .35s ease}
+  .mc-ab-hito.is-act .mc-ab-hito__nodo{transform:scale(1.25)}
+  .mc-ab-hito__card,.mc-ab-hito:nth-child(2n) .mc-ab-hito__card{flex:1;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:12px 12px 16px}
+  .mc-ab-hito__card>img{width:100%;height:auto;aspect-ratio:16/10}
+  .mc-ab-hito__card>img.mc-ab-hito__sello{width:96px;height:96px;aspect-ratio:1;align-self:flex-start}
+  .mc-ab-hito h3{font-size:18px}
+  [data-mc-revela].is-js .mc-ab-hito:not(.is-on) .mc-ab-hito__card{opacity:1;transform:none}
+  .mc-ab-crono__nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+  .mc-ab-crono__dots{display:flex;flex-wrap:wrap}
+  .mc-ab-crono__dots button{appearance:none;border:0;background:transparent;padding:10px 4px;margin:0;cursor:pointer;display:flex;align-items:center}
+  .mc-ab-crono__dots button::before{content:"";display:block;width:8px;height:8px;border-radius:999px;background:#C9CDC3;transition:width .3s ease,background-color .3s ease}
+  .mc-ab-crono__dots button[aria-current]::before{width:22px;background:#A84A35}
+  .mc-ab-crono__dots button:focus-visible{outline:2px solid #A84A35;outline-offset:1px;border-radius:6px}
+  .mc-ab-crono__n{font:700 12px/1 Lato,sans-serif;letter-spacing:.14em;color:#667667;white-space:nowrap}
+}
+@media(max-width:767.98px) and (prefers-reduced-motion:reduce){.mc-ab-hito__nodo,.mc-ab-crono__dots button::before{transition:none}}
 /* ===== FIN nosotros 12 dic ===== */
