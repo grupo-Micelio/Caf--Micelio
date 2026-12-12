@@ -79,6 +79,14 @@ html body .mc-home-bottom>*{position:relative;z-index:1}
   html body .mc-home-bottom::after{right:calc(50% - 640px - clamp(160px,15vw,560px) + 40px);bottom:30%;
     width:clamp(240px,19vw,580px);aspect-ratio:640/601;background-image:var(--mc-planta-01);background-position:left bottom}
 }
+/* Flor (02) en el margen derecho de la grilla de cafés, fuera del eje de 1280 px. */
+@media (min-width:1200px){
+  html body #component-showcase-42961{position:relative;overflow-x:clip}
+  html body #component-showcase-42961>*{position:relative;z-index:1}
+  html body #component-showcase-42961::after{content:"";position:absolute;z-index:0;pointer-events:none;
+    left:calc(50% + 640px - 60px);top:22%;width:clamp(220px,17vw,520px);aspect-ratio:595/640;
+    background:var(--mc-planta-02) no-repeat left top/contain;opacity:var(--mc-deco-op);transform:rotate(18deg)}
+}
 @media (min-width:1440px){
   html body .mc-split::after{width:clamp(220px,calc((100vw - 1280px)/2 + 120px),640px)!important;opacity:.15!important}
 }
