@@ -40,6 +40,10 @@
 .mc-b-met a:hover .mc-b-met__n{color:#A84A35}
 .mc-b-met .mc-t-precio{font-size:17px}
 .mc-b-puntos{display:none}
+/* Rama de cafeto (12 dic noche) */
+.mc-b-cab{overflow:hidden}
+.mc-b-cab__in{position:relative}
+.mc-b-rama{width:470px;right:clamp(-300px,calc((100vw - 1280px)/2 - 360px),30px);top:-60px;opacity:.13}
 @media(max-width:1199.98px){.mc-b-lista{grid-template-columns:1fr}.mc-b-mets{grid-template-columns:1fr 1fr}}
 @media(max-width:991.98px){.mc-b-cab__in{grid-template-columns:minmax(0,1fr);gap:28px}.mc-b-cab__in > *{min-width:0}}
 @media(max-width:575.98px){
@@ -48,6 +52,7 @@
   .mc-b-sabor .mc-t-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
   .mc-b-sabor .mc-t-chip{flex:none}
   .mc-b-sec{padding:36px 0 48px}
+  .mc-b-rama{width:230px;right:-80px;top:-40px;opacity:.10}
   .mc-tienda .mc-b-lista{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin:0 -16px;padding:2px 16px 6px;scroll-padding:0 16px;scrollbar-width:none}
   .mc-b-lista::-webkit-scrollbar{display:none}
   .mc-b-lista > .mc-b-ficha{scroll-snap-align:start}

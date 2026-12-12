@@ -32,6 +32,10 @@
 .mc-tienda .mc-c-card__t{font:700 18px/1.25 Lato,sans-serif!important;color:#39433A!important}
 .mc-c-card__m{font:400 13.5px/1.45 Lato,sans-serif;color:#667667}
 .mc-c-card .mc-t-precio{margin-top:auto;padding-top:6px}
+/* Rama de cafeto (12 dic noche) */
+.mc-c-cab{position:relative;overflow:hidden}
+.mc-c-cab__in{position:relative}
+.mc-c-rama{width:420px;right:clamp(-280px,calc((100vw - 1280px)/2 - 380px),20px);top:50%;transform:translateY(-50%);opacity:.12}
 @media(max-width:1199.98px){.mc-c-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:991.98px){
   .mc-c-cuerpo{grid-template-columns:minmax(0,1fr);gap:16px}
@@ -48,6 +52,7 @@
 }
 @media(max-width:575.98px){
   .mc-c-cab{padding:36px 0 20px}
+  .mc-c-rama{width:220px;right:-90px;opacity:.10}
   .mc-c-ord{width:100%}
   .mc-c-ord select{flex:1}
   .mc-c-grid{gap:10px}

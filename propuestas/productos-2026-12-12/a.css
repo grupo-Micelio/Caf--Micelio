@@ -64,6 +64,11 @@
 .mc-a-op input:checked+span{background:#39433A;border-color:#39433A;color:#fff}
 .mc-a-q__ok{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;margin-top:2px;border-radius:999px;font:700 15px/1 Lato,sans-serif}
 .mc-a-velo{display:none}
+/* Rama de cafeto (12 dic noche) */
+.mc-a-rama-cab{width:380px;right:clamp(-240px,calc((100vw - 1280px)/2 - 330px),40px);bottom:-70px;opacity:.16;transform:rotate(-6deg)}
+.mc-a-sec--acc{position:relative;overflow:hidden}
+.mc-a-sec--acc > .mc-t-eje{position:relative}
+.mc-a-rama-acc{width:420px;right:clamp(-280px,calc((100vw - 1280px)/2 - 360px),20px);top:-30px;opacity:.10}
 @media(max-width:1199.98px){.mc-a-grid--acc{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:991.98px){.mc-a-cab__in{grid-template-columns:1fr;gap:32px}.mc-a-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:575.98px){
@@ -86,6 +91,8 @@
   .mc-a-carro .mc-a-ico{width:18px;height:18px}
   .mc-a-acc__carro{width:34px;height:34px}
   .mc-a-card.is-q{transform:none!important}
+  .mc-a-rama-cab{width:210px;right:-60px;bottom:-40px;opacity:.12}
+  .mc-a-rama-acc{width:230px;right:-90px;top:-20px;opacity:.09}
   .mc-a-q{position:fixed;z-index:1001;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;box-shadow:0 -24px 50px -10px rgba(30,38,32,.35)}
   .mc-tienda .mc-a-q__n{font-size:18px}
   .mc-a-velo{display:block;position:fixed;inset:0;z-index:1000;background:rgba(30,38,32,.45)}

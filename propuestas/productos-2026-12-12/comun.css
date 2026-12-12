@@ -46,4 +46,5 @@ html body.mc-tienda-on #theme-section-template-image-1,html body.mc-tienda-on #t
   .mc-t-cierre__caja{padding:28px 20px 22px;border-radius:18px}
   .mc-t-cierre .mc-t-btn{width:100%}
 }
+.mc-t-rama{position:absolute;z-index:0;max-width:none;height:auto;pointer-events:none;user-select:none}
 @media(prefers-reduced-motion:reduce){.mc-tienda *{transition:none!important;scroll-behavior:auto!important}}
