@@ -25,3 +25,10 @@ Textos, notas y precios: los publicados hoy en la tienda (nada inventado). Sin l
 Borrar el bloque "PROPUESTA 12 dic" de MICELIO-UX y el script; volver a pegar el HTML anterior de 97334 y 39493 (copias en web/mc-home-bottom.html y pantallas-grandes/custom-code-97334-publicado.html); volver a poner el logo anterior.
 
 Código también en GitHub, rama claude/project-thread-099rcv, carpeta propuestas/portada-2026-12-12.
+
+## Ajustes v2 (comentarios del dueño, 12 dic 01:55)
+- Logo: clickeable completo (la grilla del menú tapaba la franja central; ahora deja pasar el clic). Verificado: 169 puntos del logo en 1920 y 70 en 390 llevan al inicio; los 4 enlaces y el carrito siguen funcionando.
+- Ícono: carrito de compras (Phosphor e420, mismo set del tema) en la barra y en el panel del carro.
+- Flor (02) agregada en el margen derecho de la grilla de cafés, sin tocar tarjetas.
+- "Un rincón del que todos somos parte": fondo crema #FAF6EF igualado a #EEF0EC.
+Captura: A-portada-completa-1920-v2.jpg.
