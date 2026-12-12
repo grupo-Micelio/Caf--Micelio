@@ -40,7 +40,7 @@
 .mc-b-met a:hover .mc-b-met__n{color:#A84A35}
 .mc-b-met .mc-t-precio{font-size:17px}
 @media(max-width:1199.98px){.mc-b-lista{grid-template-columns:1fr}.mc-b-mets{grid-template-columns:1fr 1fr}}
-@media(max-width:991.98px){.mc-b-cab__in{grid-template-columns:1fr;gap:28px}}
+@media(max-width:991.98px){.mc-b-cab__in{grid-template-columns:minmax(0,1fr);gap:28px}.mc-b-cab__in > *{min-width:0}}
 @media(max-width:575.98px){
   .mc-b-cab{padding:40px 0 28px}
   .mc-b-sabor{padding:18px 16px;margin:0 -4px}

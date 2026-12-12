@@ -34,7 +34,8 @@
 .mc-c-card .mc-t-precio{margin-top:auto;padding-top:6px}
 @media(max-width:1199.98px){.mc-c-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:991.98px){
-  .mc-c-cuerpo{grid-template-columns:1fr;gap:16px}
+  .mc-c-cuerpo{grid-template-columns:minmax(0,1fr);gap:16px}
+  .mc-c-cuerpo > *{min-width:0}
   .mc-c-lado{position:static;display:flex;gap:8px;overflow-x:auto;padding:0 16px 6px;margin:0 -16px;background:none;border:0;border-radius:0;scrollbar-width:none}
   .mc-c-lado__cab{display:none}
   .mc-c-gr{display:contents}
