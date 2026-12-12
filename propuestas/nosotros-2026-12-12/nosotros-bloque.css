@@ -192,4 +192,8 @@ body:has(.mc-ab){background:#F4EFE6}
 .mc-ab-voz figcaption a{display:inline-block;margin-left:10px;font-weight:700;color:#A84A35;text-decoration:none;border-bottom:1px solid currentColor}
 .mc-ab-voz figcaption a:hover,.mc-ab-voz figcaption a:focus-visible{color:#8E3D2B}
 @media(prefers-reduced-motion:reduce){.mc-ab-red2__foto{animation:none;transform:none}}
+/* Fundadores: si la foto aún no está en el tema, se ve la inicial sobre verde en vez de una imagen rota */
+.mc-ab-duo figure{position:relative}
+.mc-ab-duo figure.is-sinfoto img{visibility:hidden}
+.mc-ab-duo figure.is-sinfoto::before{content:attr(data-inicial);position:absolute;left:0;right:0;top:0;aspect-ratio:4/5;border-radius:16px;background:radial-gradient(120% 90% at 30% 20%,#46524A 0%,#39433A 60%,#2E372F 100%);display:grid;place-items:center;color:#E9C9B5;font:900 clamp(56px,6vw,96px)/1 Lato,sans-serif}
 /* ===== FIN nosotros 12 dic ===== */

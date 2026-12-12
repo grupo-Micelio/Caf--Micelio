@@ -42,3 +42,10 @@
     new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!timer&&act===0){timer=setInterval(function(){ir(act+1)},6000)}})},{threshold:.4}).observe(red);
   }
 })();
+/* Fundadores: si la foto aún no se sube al tema, mostrar la inicial (sin imagen rota) */
+(function(){
+  document.querySelectorAll('.mc-ab-duo img').forEach(function(i){
+    function sin(){var f=i.closest('figure');if(f)f.classList.add('is-sinfoto')}
+    if(i.complete&&i.naturalWidth===0&&i.getAttribute('src'))sin();else i.addEventListener('error',sin);
+  });
+})();
