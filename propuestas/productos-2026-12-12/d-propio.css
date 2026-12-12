@@ -14,6 +14,10 @@
 .mc-d-ver:focus-visible{outline:2px solid #39433A;outline-offset:3px}
 .mc-d-acidez{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:999px;background:#EEF0EC;font:700 12px/1.2 Lato,sans-serif;color:#515E52}
 .mc-d-acidez i{width:6px;height:6px;border-radius:50%;background:#667667}
+/* Cerezas de café (planta 01 de la portada) en el margen izquierdo de los cafés, a la altura de la 2.ª fila. Pedido 12 dic noche. */
+@media(min-width:1200px){
+  .mc-tienda--d #mc-cafes::before{content:"";position:absolute;z-index:0;pointer-events:none;right:calc(50% + 640px + 4px);top:50%;width:clamp(180px,calc((100vw - 1280px)/2 - 12px),480px);aspect-ratio:640/601;background:var(--mc-planta-01) no-repeat right top/contain;opacity:var(--mc-deco-op,.15);transform:rotate(-10deg)}
+}
 /* Accesorios por método (de B) con carrito */
 .mc-tienda--d .mc-b-met ul li+li{border-top:1px solid #EEF0EC}
 .mc-d-fila{display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:10px 0}
