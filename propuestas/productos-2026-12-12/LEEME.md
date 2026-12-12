@@ -38,6 +38,20 @@ Las tres cierran con una tarjeta verde: "¿Tienes una cafetería, restaurante u 
   - En la maqueta el SVG se trae del repo y se recolorea al vuelo. En vivo se subiría como activo del tema ya coloreado (blanco y verde) y se pondría con `<img alt="" aria-hidden="true">`.
 - **A · flores en los márgenes (pedido 12-dic noche)**: la misma flor de la portada (planta 02, rotada 18°) a la derecha de la primera fila de cafés, y el ramillete (planta 05) a la izquierda de los accesorios. Son las ilustraciones ya cargadas en el tema (`--mc-planta-02` y `--mc-planta-05`), con la misma opacidad de la portada, fuera del eje de 1280 px y solo desde 1200 px de ancho (en celular no hay margen). Captura: propuesta-A-1920-flores.jpg.
 
+## Propuesta D · Combinada (pedido del dueño 12-dic noche, "haz una combinación de estas")
+
+Archivos: `d.js` (parte de a.js) y `d.css` (= a.css + b.css + d-propio.css). Capturas: propuesta-D-1920.jpg, propuesta-D-390.jpg y propuesta-D-efecto-carrito.jpg.
+
+- **Base de A**: cabecera verde con los 3 pasos, rama de cafeto y flores en los márgenes, tarjetas de café con precio terracota.
+- **Carrito**: botón "Agregar" con selector rápido de formato y molienda (precio cambia con el formato). Al agregar, la foto del producto vuela hasta el carrito de la barra, el carrito salta y el contador suma 1. Con movimiento reducido solo cambia el contador. En la maqueta no toca el carro real.
+- **Tabla de sabor y acidez como botón a la ficha técnica** (pedido del dueño): cada café tiene "Sabor y acidez" sobre la foto. En computador aparece al pasar el mouse por la foto; en celular, al tocar el botón. La tabla es un enlace a `/<café>#ficha-tecnica` con el botón "Ver ficha técnica →". Bajo el nombre va una etiqueta corta "Acidez media/cítrica/suave/fina".
+  - Imágenes: `fotos-web/<café>/c1.webp` del dueño (Gaseke trae `c2.webp`), reducidas a 800 × 1067 px webp (25 a 93 KB) en `sabor/`.
+  - Acidez leída de cada imagen: Huila media, Manzanares cítrica, Micorriza suave, Gaseke A1 media, La Secreta fina. Geisha no indica acidez (no se inventa).
+  - Para que el enlace baje a la ficha al publicarlo: agregar `id="ficha-tecnica"` al bloque `.mc-ficha` de cada descripción, o un script corto en layout que baje a `.mc-ficha` cuando la dirección termina en `#ficha-tecnica`. **Micorriza aún no tiene ficha técnica** en su página: hay que crearla o el enlace queda en la parte de arriba.
+  - En vivo, las imágenes de sabor se subirían como activos del tema (o como imagen extra del producto) y se leerían por Liquid.
+- **Accesorios por método (de B)**: AeroPress, Chemex y Hario V60 en tarjetas, cada fila con foto, nombre, precio y botón de carrito redondo (con el mismo efecto).
+- **Menú horizontal en celular (de B)**: cafés y métodos se deslizan de lado, con puntos abajo.
+
 ## SEO común a las 3
 
 1. h1 visible: "Café de especialidad y accesorios".
