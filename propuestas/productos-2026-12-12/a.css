@@ -69,6 +69,12 @@
 .mc-a-sec--acc{position:relative;overflow:hidden}
 .mc-a-sec--acc > .mc-t-eje{position:relative}
 .mc-a-rama-acc{width:420px;right:clamp(-280px,calc((100vw - 1280px)/2 - 360px),20px);top:-30px;opacity:.10}
+/* Flor (planta 02, la misma de la portada) en el margen derecho de los cafés, fuera del eje de 1280 px. Pedido 12 dic noche. */
+@media(min-width:1200px){
+  .mc-tienda--a #mc-cafes{position:relative;overflow-x:clip}
+  .mc-tienda--a #mc-cafes > .mc-t-eje{position:relative;z-index:1}
+  .mc-tienda--a #mc-cafes::after{content:"";position:absolute;z-index:0;pointer-events:none;left:calc(50% + 640px + 4px);top:22%;width:clamp(180px,calc((100vw - 1280px)/2 - 12px),480px);aspect-ratio:595/640;background:var(--mc-planta-02) no-repeat left top/contain;opacity:var(--mc-deco-op,.15);transform:rotate(18deg)}
+}
 @media(max-width:1199.98px){.mc-a-grid--acc{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:991.98px){.mc-a-cab__in{grid-template-columns:1fr;gap:32px}.mc-a-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:575.98px){
