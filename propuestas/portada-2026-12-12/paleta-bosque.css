@@ -49,5 +49,20 @@ html body header.header .header__item--cart .header__link.header__link:focus-vis
 html body header.header .header__item--cart .header__icon{font-size:22px!important;width:22px!important;height:22px!important;color:#fff!important}
 html body header.header .header__item--cart .theme-cart-counter{background:#F4EFE6!important;color:#A84A35!important;font-weight:700!important;box-shadow:0 0 0 2px #39433A}
 
+/* 7. Terracota en todo el recorrido de compra (pedido del dueño, 12 dic): ficha, carro lateral, carro, contacto y mayoristas */
+html body #add-to-cart.button.button--main,
+html body #sidebar-cart a.button.button--main:not(.button--bordered),
+html body a#proceed_to_checkout.button,
+html body input#submit_contact.button,
+html body .mx a.mx-btn,
+html body .mx-form button[type="submit"]{background:var(--mc-terracota)!important;border-color:var(--mc-terracota)!important;color:#fff!important}
+html body #add-to-cart.button.button--main:hover,html body #add-to-cart.button.button--main:focus-visible,
+html body #sidebar-cart a.button.button--main:not(.button--bordered):hover,
+html body a#proceed_to_checkout.button:hover,html body a#proceed_to_checkout.button:focus-visible,
+html body input#submit_contact.button:hover,
+html body .mx a.mx-btn:hover,html body .mx-form button[type="submit"]:hover{background:var(--mc-terracota-o)!important;border-color:var(--mc-terracota-o)!important}
+html body #add-to-cart.button.button--main:disabled{background:#B9BFB0!important;border-color:#B9BFB0!important}
+html body product-price .product-page__price:not(.product-page__price--old):not(.product-page__price--tax-label):not(.product-page__price--without-tax):not(.product-page__price--lowest-recent-price){color:var(--mc-terracota)!important;font-weight:700!important;font-size:26px!important;letter-spacing:-.01em}
+
 @media (prefers-reduced-motion:reduce){html body header.header .header__item--cart .header__link.header__link{transition:none!important}html body #component-slider-67661 a.button.button--main,html body #component-slider-1 a.button.button--main{transition:none!important}}
 /* ===== FIN paleta bosque ===== */
