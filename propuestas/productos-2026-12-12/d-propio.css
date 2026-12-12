@@ -37,5 +37,11 @@
   .mc-tienda--d .mc-a-carro{width:auto;height:40px;padding:0 16px 0 12px}
   .mc-tienda--d .mc-a-carro__txt{display:inline}
   .mc-tienda--d .mc-b-met{padding:16px}
+  .mc-tienda--d .mc-b-mets.mc-d-riel{align-items:start}
+  .mc-d-fila{grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"foto nombre carro" "foto precio carro";gap:2px 12px}
+  .mc-d-fila .mc-b-met__foto{grid-area:foto;width:56px;height:56px}
+  .mc-d-fila .mc-b-met__n{grid-area:nombre;align-self:end;font-size:14.5px;overflow-wrap:normal;word-break:normal;hyphens:manual}
+  .mc-d-fila .mc-t-precio{grid-area:precio;align-self:start;font-size:16px}
+  .mc-d-fila .mc-a-acc__carro{grid-area:carro}
 }
 @media(prefers-reduced-motion:reduce){.mc-d-sabor,.mc-d-ver{transition:none}}
