@@ -21,14 +21,33 @@
   var w=T.montar(html,'mc-tienda--a'),velo=w.querySelector('.mc-a-velo');
   function cerrar(q){var b=w.querySelector('[aria-controls="'+q.id+'"]');q.hidden=true;velo.hidden=true;b.setAttribute('aria-expanded','false');q.parentNode.classList.remove('is-q');return b}
   function abrir(b){var q=document.getElementById(b.getAttribute('aria-controls'));[].forEach.call(w.querySelectorAll('.mc-a-q:not([hidden])'),cerrar);q.hidden=false;velo.hidden=false;b.setAttribute('aria-expanded','true');q.parentNode.classList.add('is-q');var f=q.querySelector('input:checked');if(f)f.focus({preventScroll:true})}
+  /* Efecto "sube al carrito" (pedido 12-dic noche): copia de la foto que vuela en arco hasta el carrito de la barra; el carrito salta y el contador sube. Con movimiento reducido solo cambia el contador. */
+  var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function carroBarra(){return [].filter.call(document.querySelectorAll('.header__item--cart'),function(e){return e.getBoundingClientRect().width>0})[0]}
+  function sumar(meta){var c=meta&&meta.querySelector('.theme-cart-counter');if(c)c.textContent=(parseInt(c.textContent,10)||0)+1}
+  function volar(img){
+    var meta=carroBarra();if(!meta)return;
+    if(quieto||!img||!img.animate){sumar(meta);return}
+    var a=img.getBoundingClientRect(),b=meta.getBoundingClientRect(),t=Math.min(a.width,a.height,200);
+    var x0=a.left+a.width/2,y0=a.top+a.height/2,dx=b.left+b.width/2-x0,dy=b.top+b.height/2-y0;
+    var v=document.createElement('div');v.className='mc-vuelo';v.setAttribute('aria-hidden','true');
+    v.style.cssText='left:'+(x0-t/2)+'px;top:'+(y0-t/2)+'px;width:'+t+'px;height:'+t+'px';
+    var c=img.cloneNode();c.removeAttribute('srcset');c.removeAttribute('sizes');c.removeAttribute('loading');c.src=img.currentSrc||img.src;c.alt='';c.className='mc-vuelo__img';
+    v.appendChild(c);document.body.appendChild(v);
+    var ms=850;
+    v.animate([{transform:'translateX(0)'},{transform:'translateX('+dx+'px)'}],{duration:ms,easing:'cubic-bezier(.25,.6,.35,1)',fill:'forwards'});
+    var y=c.animate([{transform:'translateY(0) scale(1)',borderRadius:'18px',opacity:1},{transform:'translateY('+(dy*.35)+'px) scale(.7)',borderRadius:'40%',opacity:1,offset:.45},{transform:'translateY('+dy+'px) scale(.14)',borderRadius:'50%',opacity:.75}],{duration:ms,easing:'cubic-bezier(.55,0,.85,.4)',fill:'forwards'});
+    y.onfinish=function(){v.remove();sumar(meta);meta.animate([{transform:'scale(1)'},{transform:'scale(1.28)'},{transform:'scale(.92)'},{transform:'scale(1)'}],{duration:480,easing:'ease-out'})};
+  }
+  function fotoDe(el){var x=el.closest('.mc-a-card,.mc-a-acc');return x&&x.querySelector('img.mc-t-foto')}
   function listo(el,txt){var t=el.querySelector('.mc-a-q__ok-t'),antes=t?t.innerHTML:'';el.classList.add('is-ok');if(t)t.textContent=txt;setTimeout(function(){el.classList.remove('is-ok');if(t)t.innerHTML=antes},1600)}
   w.addEventListener('click',function(e){
     var b=e.target.closest('.mc-a-carro');
     if(b){if(b.getAttribute('aria-expanded')==='true')cerrar(document.getElementById(b.getAttribute('aria-controls')));else abrir(b);return}
     var x=e.target.closest('.mc-a-q__x');if(x){cerrar(x.closest('.mc-a-q')).focus();return}
     if(e.target===velo){var q=w.querySelector('.mc-a-q:not([hidden])');if(q)cerrar(q).focus();return}
-    var ok=e.target.closest('.mc-a-q__ok');if(ok){listo(ok,'Agregado al carro ✓');return}
-    var ac=e.target.closest('.mc-a-acc__carro');if(ac)listo(ac,'');
+    var ok=e.target.closest('.mc-a-q__ok');if(ok){var q1=ok.closest('.mc-a-q');listo(ok,'Agregado al carro ✓');setTimeout(function(){if(!q1.hidden)cerrar(q1)},700);volar(fotoDe(ok));return}
+    var ac=e.target.closest('.mc-a-acc__carro');if(ac){listo(ac,'');volar(fotoDe(ac))}
   });
   w.addEventListener('change',function(e){var r=e.target;if(r.hasAttribute('data-precio'))r.closest('.mc-a-q').querySelector('.mc-a-q__p').textContent=T.pesos(+r.getAttribute('data-precio'))});
   document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var q=w.querySelector('.mc-a-q:not([hidden])');if(q)cerrar(q).focus()});
