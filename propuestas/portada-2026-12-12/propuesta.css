@@ -83,8 +83,8 @@ html body .mc-home-bottom>*{position:relative;z-index:1}
 @media (min-width:1200px){
   html body #component-showcase-42961{position:relative;overflow-x:clip}
   html body #component-showcase-42961>*{position:relative;z-index:1}
-  html body #component-showcase-42961::after{content:"";position:absolute;z-index:0;pointer-events:none;
-    left:calc(50% + 640px - 60px);top:22%;width:clamp(220px,17vw,520px);aspect-ratio:595/640;
+  html body #component-showcase-42961::after{content:"";position:absolute;z-index:2;pointer-events:none;
+    left:calc(50% + 640px + 4px);top:24%;width:clamp(200px,calc((100vw - 1280px)/2 - 8px),520px);aspect-ratio:595/640;
     background:var(--mc-planta-02) no-repeat left top/contain;opacity:var(--mc-deco-op);transform:rotate(18deg)}
 }
 @media (min-width:1440px){
