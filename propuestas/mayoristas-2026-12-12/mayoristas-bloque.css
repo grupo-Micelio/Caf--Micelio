@@ -1,0 +1,152 @@
+/* ===== MAYORISTAS 12 dic 2026 (.mxb-*) · custom-code-22627 ===== */
+body:has(.mxb){background:#F4EFE6}
+.mxb{--b:#39433A;--b2:#2E372F;--m:#515E52;--s:#667667;--n:#9CA195;--c:#F4EFE6;--ct:#FBF8F3;--t:#A84A35;--to:#8E3D2B;
+  font-family:Lato,sans-serif;color:var(--b);background:var(--c)}
+.mxb *{box-sizing:border-box}
+.mxb-wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.mxb-eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px;color:var(--s)}
+.mxb h1,.mxb h2,.mxb h3{font-family:Lato,sans-serif;margin:0}
+.mxb-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid transparent;transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .25s ease;cursor:pointer}
+.mxb-btn--t{background:var(--t);color:#fff}.mxb-btn--t:hover,.mxb-btn--t:focus-visible{background:var(--to)}
+.mxb-btn--o{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}.mxb-btn--o:hover,.mxb-btn--o:focus-visible{background:#fff;color:var(--b)}
+.mxb-btn:focus-visible,.mxb-chip input:focus-visible+span,.mxb-field input:focus-visible{outline:3px solid #E3A08E;outline-offset:3px}
+.mxb-btn svg{width:18px;height:18px;flex:none}
+
+/* 1. Portada: red de micelio + foto que cambia */
+.mxb-hero{position:relative;background:var(--b);color:#fff;overflow:hidden;isolation:isolate}
+.mxb-hero__red{position:absolute;inset:0;z-index:-1;width:100%;height:100%;opacity:.5}
+.mxb-hero__red path{fill:none;stroke:#7F8B7F;stroke-width:1.1;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:mxbGrow 4.5s ease-out forwards}
+.mxb-hero__red path:nth-child(2n){animation-delay:.6s}.mxb-hero__red path:nth-child(3n){animation-delay:1.2s}
+.mxb-hero__red circle{fill:#9CA195;opacity:.8}
+@keyframes mxbGrow{to{stroke-dashoffset:0}}
+.mxb-hero .mxb-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;min-height:min(78vh,760px);padding-top:72px;padding-bottom:72px}
+.mxb-hero .mxb-eyebrow{color:#B9BFB0}
+.mxb-hero h1{font-size:clamp(34px,3.6vw,56px);line-height:1.08;font-weight:700;letter-spacing:-.01em;max-width:18ch}
+.mxb-hero h1 em{font-style:normal;color:#E9C9B5}
+.mxb-hero__p{font-size:18px;line-height:1.6;color:#DCE0D6;max-width:46ch;margin:22px 0 32px}
+.mxb-hero__cta{display:flex;flex-wrap:wrap;gap:12px}
+.mxb-hero__datos{list-style:none;display:flex;flex-wrap:wrap;gap:28px;margin:40px 0 0;padding:28px 0 0;border-top:1px solid rgba(255,255,255,.14)}
+.mxb-hero__datos li{font-size:13px;color:#B9BFB0;line-height:1.4}
+.mxb-hero__datos b{display:block;font-size:22px;color:#fff;font-weight:700}
+.mxb-hero__foto{position:relative;aspect-ratio:4/5;border-radius:220px 220px 18px 18px;overflow:hidden;background:var(--b2);box-shadow:0 30px 60px rgba(0,0,0,.28);max-height:640px;justify-self:center;width:100%;max-width:520px}
+.mxb-hero__foto img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .7s ease}
+.mxb-hero__foto img.is-out{opacity:0}
+.mxb-hero__sello{position:absolute;left:50%;bottom:-48px;transform:translateX(-50%);border:4px solid var(--b);width:118px;height:118px;border-radius:50%;background:var(--b);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.mxb-hero__sello img{width:86px;height:auto}
+.mxb-hero__fotowrap{position:relative;justify-self:center;width:100%;max-width:520px;margin-bottom:48px}
+
+/* 2. Para quién + qué ofrecemos (bento) */
+.mxb-sec{padding:96px 0}
+.mxb-sec__head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:36px}
+.mxb-sec__head h2{font-size:clamp(28px,2.6vw,40px);line-height:1.15;font-weight:700;max-width:20ch}
+.mxb-sec__head p{max-width:42ch;color:var(--m);font-size:16px;line-height:1.6;margin:0}
+.mxb-para{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;padding:0;list-style:none}
+.mxb-para li{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--ct);border:1px solid #E2D9CB;font-size:14px;font-weight:700;color:var(--b)}
+.mxb-para svg{width:18px;height:18px;color:var(--t)}
+.mxb-bento{display:grid;gap:14px;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:260px 260px;grid-template-areas:"a b c" "a d d"}
+.mxb-of{position:relative;border-radius:16px;overflow:hidden;color:#fff;isolation:isolate;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--b)}
+.mxb-of>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.mxb-of::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(30,38,32,0) 30%,rgba(30,38,32,.85) 100%)}
+.mxb-of:hover>img{transform:scale(1.05)}
+.mxb-of__n{font-size:12px;font-weight:700;letter-spacing:.16em;color:#E9C9B5;margin-bottom:8px}
+.mxb-of h3{font-size:22px;font-weight:700;margin-bottom:6px}
+.mxb-of p{margin:0;font-size:14.5px;line-height:1.5;color:#E7EAE2;max-width:40ch}
+.mxb-of--a{grid-area:a}.mxb-of--b{grid-area:b}.mxb-of--c{grid-area:c}
+.mxb-of--d{grid-area:d;background:var(--ct);color:var(--b);border:1px solid #E2D9CB;flex-direction:row;align-items:center;gap:28px;justify-content:space-between}
+.mxb-of--d::before{display:none}
+.mxb-of--d .mxb-of__n{color:var(--t)}
+.mxb-of--d p{color:var(--m)}
+.mxb-of--d ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;flex:none}
+.mxb-of--d li{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:700}
+.mxb-of--d li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--t);flex:none}
+
+/* 3. Cómo funciona: hilo vertical */
+.mxb-pasos{background:var(--ct);border-top:1px solid #E8E0D3;border-bottom:1px solid #E8E0D3}
+.mxb-pasos .mxb-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
+.mxb-pasos__intro{position:sticky;top:120px}
+.mxb-pasos__intro h2{font-size:clamp(28px,2.6vw,40px);line-height:1.15;margin-bottom:16px}
+.mxb-pasos__intro p{color:var(--m);font-size:16px;line-height:1.6;max-width:38ch;margin:0 0 28px}
+.mxb-pasos__img{border-radius:16px;overflow:hidden;aspect-ratio:16/11;max-width:460px}
+.mxb-pasos__img img{width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block}
+.mxb-hilo{position:relative}.mxb-hilo ol{list-style:none;margin:0;padding:0}
+.mxb-hilo::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:2px;background:repeating-linear-gradient(180deg,var(--n) 0 6px,transparent 6px 12px)}
+.mxb-hilo__fill{position:absolute;left:27px;top:28px;width:2px;height:0;background:var(--t);transition:height .9s ease}
+.mxb-paso{position:relative;display:grid;grid-template-columns:56px 1fr;gap:24px;padding:0 0 44px}
+.mxb-paso:last-child{padding-bottom:0}
+.mxb-paso__n{width:56px;height:56px;border-radius:50%;background:var(--c);border:2px solid var(--n);display:grid;place-items:center;font-weight:700;font-size:18px;color:var(--b);position:relative;z-index:1;transition:background-color .5s ease,border-color .5s ease,color .5s ease}
+.mxb-paso__c{background:#fff;border:1px solid #E8E0D3;border-radius:14px;padding:22px 24px;opacity:.35;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease,box-shadow .6s ease}
+.mxb-paso__c small{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--s);margin-bottom:6px}
+.mxb-paso__c h3{font-size:20px;margin-bottom:6px}
+.mxb-paso__c p{margin:0;color:var(--m);line-height:1.6;font-size:15px}
+.mxb-paso.is-on .mxb-paso__n{background:var(--t);border-color:var(--t);color:#fff}
+.mxb-paso.is-on .mxb-paso__c{opacity:1;transform:none;box-shadow:0 14px 30px rgba(57,67,58,.08)}
+
+/* 4. Contacto corto: agenda, WhatsApp o 3 datos */
+.mxb-contacto{background:var(--b);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.mxb-contacto .mxb-hero__red{opacity:.35}
+.mxb-contacto__head{text-align:center;max-width:640px;margin:0 auto 44px}
+.mxb-contacto__head .mxb-eyebrow{color:#B9BFB0}
+.mxb-contacto__head h2{font-size:clamp(28px,2.8vw,42px);line-height:1.15;margin-bottom:12px}
+.mxb-contacto__head p{color:#DCE0D6;font-size:16px;line-height:1.6;margin:0}
+.mxb-vias{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;max-width:1040px;margin:0 auto}
+.mxb-via{border-radius:18px;padding:32px}
+.mxb-via--agenda{background:var(--ct);color:var(--b);display:flex;flex-direction:column}
+.mxb-via--agenda h3{font-size:24px;margin:14px 0 8px}
+.mxb-via--agenda p{color:var(--m);line-height:1.6;margin:0 0 22px}
+.mxb-via__ico{width:52px;height:52px;border-radius:14px;background:var(--b);color:#fff;display:grid;place-items:center}
+.mxb-via__ico svg{width:26px;height:26px}
+.mxb-via--agenda .mxb-btn{align-self:flex-start}
+.mxb-via__o{margin-top:auto;padding-top:24px;border-top:1px solid #E2D9CB;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--m)}
+.mxb-via__o a{color:var(--b);font-weight:700}
+.mxb-via--form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.mxb-via--form h3{font-size:20px;margin-bottom:18px}
+.mxb-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;border:0;padding:0}
+.mxb-chips legend{font-size:13px;color:#DCE0D6;margin-bottom:10px;padding:0}
+.mxb-chip{position:relative}
+.mxb-chip input{position:absolute;opacity:0;width:1px;height:1px}
+.mxb-chip span{display:inline-block;padding:9px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.35);font-size:14px;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.mxb-chip input:checked+span{background:#fff;color:var(--b);border-color:#fff;font-weight:700}
+.mxb-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mxb-field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#DCE0D6}
+.mxb-field input{height:48px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.95);padding:0 14px;font:inherit;font-size:15px;color:var(--b)}
+.mxb-field--full{grid-column:1/-1}
+.mxb-send{display:flex;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
+.mxb-send small{color:#B9BFB0;font-size:12.5px}
+.mxb-msg{margin:12px 0 0;font-size:14px;color:#E9C9B5;min-height:1em}
+
+/* Celular y tablet */
+@media(max-width:991.98px){
+  .mxb-hero .mxb-wrap{grid-template-columns:1fr;gap:40px;min-height:0;padding-top:48px;padding-bottom:56px}
+  .mxb-hero__fotowrap{order:-1;max-width:420px}
+  .mxb-hero__foto{aspect-ratio:5/4;border-radius:160px 160px 16px 16px}
+  .mxb-hero__sello{width:88px;height:88px;bottom:-36px}.mxb-hero__sello img{width:64px}
+  .mxb-bento{grid-template-columns:1fr 1fr;grid-template-rows:300px 220px auto;grid-template-areas:"a a" "b c" "d d"}
+  .mxb-of--d{flex-direction:column;align-items:flex-start}
+  .mxb-pasos .mxb-wrap{grid-template-columns:1fr;gap:40px}
+  .mxb-pasos__intro{position:static}
+  .mxb-vias{grid-template-columns:1fr}
+}
+@media(max-width:575.98px){
+  .mxb-wrap{padding:0 16px}
+  .mxb-sec{padding:64px 0}
+  .mxb-sec__head{flex-direction:column;align-items:flex-start;gap:12px}
+  .mxb-hero h1{font-size:32px}
+  .mxb-hero__p{font-size:16px}
+  .mxb-hero__cta .mxb-btn{width:100%;justify-content:center}
+  .mxb-hero__datos{gap:18px}
+  .mxb-bento{grid-template-columns:1fr;grid-template-rows:260px 200px 200px auto;grid-template-areas:"a" "b" "c" "d"}
+  .mxb-paso{grid-template-columns:44px 1fr;gap:14px}
+  .mxb-paso__n{width:44px;height:44px;font-size:16px}
+  .mxb-hilo::before,.mxb-hilo__fill{left:21px}
+  .mxb-paso__c{padding:18px}
+  .mxb-via{padding:24px 18px}
+  .mxb-fields{grid-template-columns:1fr}
+  .mxb-send .mxb-btn{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .mxb-hero__red path{animation:none;stroke-dashoffset:0}
+  .mxb-paso__c{opacity:1;transform:none}
+  .mxb *{transition:none!important}
+}
+/* ===== FIN mayoristas 2026 ===== */
+/* ===== FIN mayoristas 12 dic ===== */
