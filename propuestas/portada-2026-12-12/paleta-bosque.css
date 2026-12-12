@@ -42,5 +42,12 @@ html body .mc-guia__precio{color:var(--mc-terracota)!important;font-weight:700}
 html body .mc-guia__cta{background:var(--mc-terracota)!important}
 html body a.mc-guia__cafe:hover .mc-guia__cta{background:var(--mc-terracota-o)!important}
 
-@media (prefers-reduced-motion:reduce){html body #component-slider-67661 a.button.button--main,html body #component-slider-1 a.button.button--main{transition:none!important}}
+/* 6. Carrito destacado en la barra: círculo terracota (pedido del dueño "resaltar", 12 dic) */
+html body header.header .header__item--cart .header__link.header__link{background:#A84A35!important;border-radius:50%!important;width:44px!important;height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0!important;color:#fff!important;transition:background-color .25s ease,box-shadow .25s ease}
+html body header.header .header__item--cart .header__link.header__link:hover,
+html body header.header .header__item--cart .header__link.header__link:focus-visible{background:#8E3D2B!important;box-shadow:0 0 0 4px rgba(168,74,53,.25)}
+html body header.header .header__item--cart .header__icon{font-size:22px!important;width:22px!important;height:22px!important;color:#fff!important}
+html body header.header .header__item--cart .theme-cart-counter{background:#F4EFE6!important;color:#A84A35!important;font-weight:700!important;box-shadow:0 0 0 2px #39433A}
+
+@media (prefers-reduced-motion:reduce){html body header.header .header__item--cart .header__link.header__link{transition:none!important}html body #component-slider-67661 a.button.button--main,html body #component-slider-1 a.button.button--main{transition:none!important}}
 /* ===== FIN paleta bosque ===== */
