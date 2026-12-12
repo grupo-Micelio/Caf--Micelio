@@ -7,10 +7,11 @@
 html body:has(#component-showcase-42961),
 html body:has(#component-showcase-42961) .main-container{background-color:var(--mc-crema)!important}
 html body .mc-split,html body .mc-split .mc-split__container{background-color:var(--mc-crema)!important}
+html body #component-grid-layout-1 > section.theme-section{background-color:var(--mc-crema)!important}
 
 /* 2. Botón principal del slider en terracota */
-html body #component-slider-67661 a.button.button--main{background:var(--mc-terracota)!important;border-color:var(--mc-terracota)!important;color:#fff!important}
-html body #component-slider-67661 a.button.button--main:hover,
+html body #component-slider-67661 a.button.button--main,html body #component-slider-1 a.button.button--main{background:var(--mc-terracota)!important;border-color:var(--mc-terracota)!important;color:#fff!important}
+html body #component-slider-67661 a.button.button--main:hover,html body #component-slider-1 a.button.button--main:hover,
 html body #component-slider-67661 a.button.button--main:focus-visible{background:var(--mc-terracota-o)!important;border-color:var(--mc-terracota-o)!important}
 
 /* 3. Vitrina sobre bosque: título + 6 cafés forman un solo bloque con la franja de confianza */
@@ -20,7 +21,8 @@ html body .mc-cafes-head .mc-home-title{color:#fff!important}
 html body .mc-cafes-head .mc-home-desc{color:#DCE0D6!important}
 html body .mc-cafes-head a.mc-cafes-link.mc-cafes-link{color:#fff!important;text-decoration-color:#E3A08E!important}
 html body .mc-cafes-head::before{filter:brightness(0) invert(1);opacity:.10!important}
-html body #component-showcase-42961{background:var(--mc-bosque)!important;padding-bottom:72px!important}
+html body #component-showcase-42961,html body #component-showcase-42961 > section.theme-showcase{background:var(--mc-bosque)!important}
+html body #component-showcase-42961{padding-bottom:72px!important;box-shadow:0 -48px 0 0 var(--mc-bosque)}
 html body #component-showcase-42961::after{filter:brightness(0) invert(1);opacity:.10!important}
 html body #component-showcase-42961 .product-block__wrapper{background:var(--mc-crema-t);border-radius:6px;overflow:hidden}
 html body #component-showcase-42961 .product-block__content{background:var(--mc-crema-t);padding:16px 16px 18px!important}
@@ -40,5 +42,5 @@ html body .mc-guia__precio{color:var(--mc-terracota)!important;font-weight:700}
 html body .mc-guia__cta{background:var(--mc-terracota)!important}
 html body a.mc-guia__cafe:hover .mc-guia__cta{background:var(--mc-terracota-o)!important}
 
-@media (prefers-reduced-motion:reduce){html body #component-slider-67661 a.button.button--main{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html body #component-slider-67661 a.button.button--main,html body #component-slider-1 a.button.button--main{transition:none!important}}
 /* ===== FIN paleta bosque ===== */
