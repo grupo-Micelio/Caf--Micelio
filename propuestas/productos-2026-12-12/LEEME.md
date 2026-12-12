@@ -1,0 +1,58 @@
+# Página de productos (/all): 3 propuestas, 12-dic-2026
+
+Nada publicado. Las maquetas se montaron sobre la página real /all (fotos y CSS del tema Beer reales) dentro de un iframe en el navegador, sin guardar nada en Jumpseller. Capturas a 1920 y 390 px en `project-files/web/productos-2026-12-12/`.
+
+## Diagnóstico de /all en vivo
+
+- Título: "Café de especialidad y accesorios | Micelio Café" (bien).
+- Metadescripción: repite la de la tienda, igual que la portada.
+- h1 "Productos", oculto a la vista. Los 12 nombres de producto son h2.
+- Solo hay JSON-LD de migas (BreadcrumbList). Canonical ya es /all.
+- Banner: PNG de 728 px de alto con "COFFEE ROASTER" impreso en las bolsas (componente Imagen de la plantilla Categoría, compartido con /cafes).
+- 12 productos: 6 cafés + 6 accesorios, todos en la misma grilla de 4 columnas.
+- 7 productos con "Nuevo": los 6 accesorios y Geisha. Pierde sentido si casi todo es nuevo.
+- Datos a corregir en el admin: "Filtros de papel V60 (100 unidades)" muestra una caja de CHEMEX; "Filtros de papel V60 (50 unidades)" no tiene foto.
+- El pie aún dice "MICELIO COFFEE ROASTER".
+
+## Las 3 propuestas
+
+| | A · Catálogo en dos tiempos | B · Elige por sabor (recomendada) | C · Tienda con filtros |
+|---|---|---|---|
+| Cabecera | Verde con red de micelio, h1, bajada, atajos "Cafés 6 / Para preparar 6", 3 pasos | Crema, h1, bajada y caja "¿Qué sabor buscas?" con chips | Crema delgada, h1, una línea y "Ordenar" (usa ?sorting nativo) |
+| Cafés | 3 columnas, nombre h3, perfil, precio "250 g · $X" | Tarjetas horizontales de 2 por fila: foto, distintivo, origen · proceso, notas, tabla con todos los formatos y precios, botón "Elegir molienda →" | Grilla de 3 con barra lateral de filtros (tipo, origen, proceso, marca) |
+| Accesorios | Fila de 6 tarjetas chicas | Agrupados por método: AeroPress, Chemex, Hario V60 | Mezclados en la grilla, filtrables |
+| Celular | 2 columnas | 1 columna, chips con desplazamiento | Filtros como chips con desplazamiento, 2 columnas |
+| A favor | Menor riesgo, más cercano a lo actual | Precio de cada formato visible, guía para elegir, más texto útil para SEO | Escala cuando haya muchos más productos |
+| En contra | Precio solo del formato menor | Página más larga | Con 12 productos los filtros sobran |
+
+Las tres cierran con una tarjeta verde: "¿Tienes una cafetería, restaurante u hotel? Cotiza en Mayoristas →" (/mayoristas) y la línea de confianza: Webpay · envío a todo Chile con Bluexpress · retiro en Los Tilos 669, Puerto Varas · lunes a domingo, 08:00 a 21:00.
+
+**Grupos de sabor de B (deducidos de las notas publicadas, confirmar con los socios):** Frutales = Huila, Gaseke A1. Dulces y achocolatados = Manzanares, Micorriza. Florales = Geisha Montaña Azul. Sin cafeína = La Secreta Decaf.
+
+## SEO común a las 3
+
+1. h1 visible: "Café de especialidad y accesorios".
+2. Metadescripción propia de /all (147 caracteres): "Café de especialidad tostado en Puerto Varas: Colombia, Ruanda y Perú, en grano o molido. Accesorios AeroPress, Chemex y Hario. Envío a todo Chile."
+3. h2 por sección (Cafés de especialidad, Para preparar en casa) y productos como h3.
+4. Bajada corta con origen, "pequeños lotes", envío y retiro.
+5. Sin banner con texto impreso en /all.
+6. alt descriptivo en cada foto (nombre + origen).
+7. Opcional: JSON-LD ItemList con los productos.
+
+## Cómo se implementaría (tras elegir)
+
+- **Liquid** en la plantilla Categoría, solo para /all (condición por permalink), leyendo precios y formatos desde las variantes de Jumpseller. En las maquetas los precios están escritos a mano solo para la captura; en vivo nunca.
+- **CSS** en un bloque nuevo al final de MICELIO-UX (`.mc-tienda-*`), con respaldo versionado.
+- **JS mínimo**, solo para los chips de sabor (B) o los filtros (C). Sin librerías.
+- /cafes queda igual salvo que se pida.
+- Metadescripción: en el admin de la categoría o por Liquid en layout.liquid (igual que el título de /all).
+
+## Cómo volver atrás
+
+Borrar el bloque CSS nuevo de MICELIO-UX y el Liquid condicionado a /all; el feed nativo de Beer vuelve a mostrarse solo. El banner se oculta por CSS, no se borra.
+
+## Archivos
+
+- `comun.js` / `comun.css`: lectura del feed real, helpers, cabecera, cierre y reglas comunes.
+- `a.*`, `b.*`, `c.*`: cada propuesta.
+- Para verlas: cargar `comun.css`, `X.css`, `comun.js`, `X.js` en /all (inyección desde raw.githubusercontent en el navegador).
