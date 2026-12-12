@@ -1,4 +1,4 @@
-<!-- CONTACTO 12 dic 2026 · custom-code-47097 (página /contact). Estilos .mc-ct-* en MICELIO-UX (bloque "CONTACTO 12 dic"); estado abierto, horario de hoy, copiar dirección y mapa en micelio-nosotros-js. El formulario es el nativo de Jumpseller (con ALTCHA), solo reestilizado. WhatsApp y correo: se muestran cuando el equipo confirme los datos. -->
+<!-- CONTACTO 12 dic 2026 · custom-code-47097 (página /contact). Estilos .mc-ct-* en MICELIO-UX (bloque "CONTACTO 12 dic"); estado abierto, horario de hoy y copiar dirección en micelio-nosotros-js. Sin mapa (pedido del dueño): el mapa nativo queda oculto. El formulario es el nativo de Jumpseller (con ALTCHA), solo reestilizado. WhatsApp y correo: se muestran cuando el equipo confirme los datos. -->
 <div class="mc-ct">
   <section class="mc-ct-hero">
     <svg class="mc-ct-hero__red" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 520 C 180 470, 300 540, 470 430 S 760 300, 900 350 S 1180 430, 1460 300"/><path d="M470 430 C 450 340, 520 260, 480 160 S 520 40, 600 -20"/><path d="M900 350 C 940 260, 900 180, 980 100 S 1120 20, 1200 -10"/><path d="M300 500 C 250 570, 180 610, 120 660"/><path d="M700 375 C 720 470, 800 550, 860 660"/><path d="M1180 390 C 1240 470, 1330 500, 1460 510"/></svg>
@@ -24,80 +24,78 @@
     </div>
   </section>
 
-  <section class="mc-ct-canales" aria-labelledby="mc-ct-canales-t">
-    <div class="mc-ct-cab"><p class="mc-ct-kicker mc-ct-kicker--osc">Canales</p><h2 class="mc-ct-h2" id="mc-ct-canales-t">Elige cómo hablar con nosotros</h2></div>
+  <section class="mc-ct-canales" aria-label="Canales de contacto">
     <div class="mc-ct-grid">
       <a class="mc-ct-card" href="https://www.google.com/maps/dir/?api=1&amp;destination=Los+Tilos+669,+Puerto+Varas,+Chile" target="_blank" rel="noopener">
-        <span class="mc-ct-card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4zM3 10l2-5h14l2 5M9 20v-5h6v5"/></svg></span>
-        <span class="mc-ct-card__t">En la barra</span>
-        <span class="mc-ct-card__d">Los Tilos 669, Puerto Varas. Lunes a domingo, de 08:00 a 21:00.</span>
-        <span class="mc-ct-card__ir">Cómo llegar</span>
+        <span class="mc-ct-card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+        <span class="mc-ct-card__t">Cómo llegar</span><span class="mc-ct-card__d">Los Tilos 669</span>
       </a>
       <a class="mc-ct-card" href="#contact_form">
         <span class="mc-ct-card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span>
-        <span class="mc-ct-card__t">Por escrito</span>
-        <span class="mc-ct-card__d">Déjanos tu mensaje en el formulario y te respondemos a la brevedad.</span>
-        <span class="mc-ct-card__ir">Ir al formulario</span>
+        <span class="mc-ct-card__t">Escríbenos</span><span class="mc-ct-card__d">Formulario</span>
       </a>
       <div class="mc-ct-card mc-ct-card--pendiente" data-mc-pendiente="whatsapp">
         <span class="mc-ct-card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.5l1-1.2 2 .8-.4 1.7c-4.2.2-7.6-3.2-7.4-7.4L10.4 7l.8 2z"/></svg></span>
-        <span class="mc-ct-card__t">WhatsApp</span>
-        <span class="mc-ct-card__d">[Pendiente: número de WhatsApp del equipo]</span>
-        <span class="mc-ct-card__ir">Escribir por WhatsApp</span>
+        <span class="mc-ct-card__t">WhatsApp</span><span class="mc-ct-card__d">[Falta el número]</span>
       </div>
       <div class="mc-ct-card mc-ct-card--pendiente" data-mc-pendiente="correo">
         <span class="mc-ct-card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg></span>
-        <span class="mc-ct-card__t">Correo</span>
-        <span class="mc-ct-card__d">[Pendiente: correo de contacto]</span>
-        <span class="mc-ct-card__ir">Escribir un correo</span>
+        <span class="mc-ct-card__t">Correo</span><span class="mc-ct-card__d">[Falta el correo]</span>
       </div>
       <a class="mc-ct-card" href="https://www.instagram.com/grupo.miceliocafe/" target="_blank" rel="noopener">
         <span class="mc-ct-card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6"/></svg></span>
-        <span class="mc-ct-card__t">Instagram</span>
-        <span class="mc-ct-card__d">@grupo.miceliocafe: novedades de la barra y cafés nuevos.</span>
-        <span class="mc-ct-card__ir">Ver Instagram</span>
+        <span class="mc-ct-card__t">Instagram</span><span class="mc-ct-card__d">@grupo.miceliocafe</span>
       </a>
       <a class="mc-ct-card" href="/mayoristas">
         <span class="mc-ct-card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM9 8V5h6v3M4 13h16"/></svg></span>
-        <span class="mc-ct-card__t">Para negocios</span>
-        <span class="mc-ct-card__d">Cafeterías, hoteles y restaurantes: café de especialidad con precio y factura mayorista.</span>
-        <span class="mc-ct-card__ir">Ir a Mayoristas</span>
+        <span class="mc-ct-card__t">Mayoristas</span><span class="mc-ct-card__d">Para negocios</span>
       </a>
     </div>
   </section>
 
   <section class="mc-ct-donde" id="donde-estamos" aria-labelledby="mc-ct-donde-t">
     <div class="mc-ct-donde__info">
-      <p class="mc-ct-kicker">Visítanos</p>
-      <h2 class="mc-ct-h2 mc-ct-h2--claro" id="mc-ct-donde-t">¿Dónde estamos?</h2>
-      <p class="mc-ct-dir"><b>Los Tilos 669</b>Puerto Varas, Región de Los Lagos</p>
-      <ul class="mc-ct-horas" aria-label="Horario">
-        <li data-dia="1"><span>Lunes</span><span>08:00 – 21:00</span></li>
-        <li data-dia="2"><span>Martes</span><span>08:00 – 21:00</span></li>
-        <li data-dia="3"><span>Miércoles</span><span>08:00 – 21:00</span></li>
-        <li data-dia="4"><span>Jueves</span><span>08:00 – 21:00</span></li>
-        <li data-dia="5"><span>Viernes</span><span>08:00 – 21:00</span></li>
-        <li data-dia="6"><span>Sábado</span><span>08:00 – 21:00</span></li>
-        <li data-dia="7"><span>Domingo</span><span>08:00 – 21:00</span></li>
-      </ul>
-      <p class="mc-ct-nota">Retira gratis tus pedidos web en la cafetería.</p>
-      <div class="mc-ct-acc mc-ct-acc--col">
-        <a class="mc-ct-btn mc-ct-btn--main" href="https://www.google.com/maps/dir/?api=1&amp;destination=Los+Tilos+669,+Puerto+Varas,+Chile" target="_blank" rel="noopener">Abrir en Google Maps</a>
-        <a class="mc-ct-btn mc-ct-btn--claro" href="https://waze.com/ul?q=Los%20Tilos%20669%20Puerto%20Varas&amp;navigate=yes" target="_blank" rel="noopener">Abrir en Waze</a>
-        <button type="button" class="mc-ct-copiar mc-ct-copiar--claro" data-mc-copiar="Los Tilos 669, Puerto Varas, Chile">Copiar dirección</button>
+      <svg class="mc-ct-hero__red" viewBox="0 0 1280 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 360 C 160 320, 280 380, 430 300 S 700 200, 820 240 S 1060 300, 1300 200"/><path d="M430 300 C 410 230, 470 170, 440 90 S 470 20, 540 -20"/><path d="M820 240 C 860 170, 830 110, 900 50"/></svg>
+      <div class="mc-ct-donde__a">
+        <p class="mc-ct-kicker">Visítanos</p>
+        <h2 class="mc-ct-h2 mc-ct-h2--claro" id="mc-ct-donde-t">¿Dónde estamos?</h2>
+        <p class="mc-ct-dir"><b>Los Tilos 669</b>Puerto Varas, Región de Los Lagos</p>
+        <p class="mc-ct-nota">Retira gratis tus pedidos web en la cafetería.</p>
+        <div class="mc-ct-acc">
+          <a class="mc-ct-btn mc-ct-btn--main" href="https://www.google.com/maps/dir/?api=1&amp;destination=Los+Tilos+669,+Puerto+Varas,+Chile" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          <a class="mc-ct-btn mc-ct-btn--claro" href="https://waze.com/ul?q=Los%20Tilos%20669%20Puerto%20Varas&amp;navigate=yes" target="_blank" rel="noopener">Abrir en Waze</a>
+          <button type="button" class="mc-ct-copiar mc-ct-copiar--claro" data-mc-copiar="Los Tilos 669, Puerto Varas, Chile">Copiar dirección</button>
+        </div>
+      </div>
+      <div class="mc-ct-donde__b">
+        <p class="mc-ct-kicker">Horario</p>
+        <ul class="mc-ct-horas" aria-label="Horario">
+          <li data-dia="1"><span>Lunes</span><span>08:00 – 21:00</span></li>
+          <li data-dia="2"><span>Martes</span><span>08:00 – 21:00</span></li>
+          <li data-dia="3"><span>Miércoles</span><span>08:00 – 21:00</span></li>
+          <li data-dia="4"><span>Jueves</span><span>08:00 – 21:00</span></li>
+          <li data-dia="5"><span>Viernes</span><span>08:00 – 21:00</span></li>
+          <li data-dia="6"><span>Sábado</span><span>08:00 – 21:00</span></li>
+          <li data-dia="7"><span>Domingo</span><span>08:00 – 21:00</span></li>
+        </ul>
       </div>
     </div>
-    <div class="mc-ct-donde__mapa" data-mc-mapa><p class="mc-ct-mapa__aviso">Cargando mapa…</p></div>
   </section>
 
-  <section class="mc-ct-faq" aria-labelledby="mc-ct-faq-t">
-    <div class="mc-ct-cab"><p class="mc-ct-kicker mc-ct-kicker--osc">Antes de escribir</p><h2 class="mc-ct-h2" id="mc-ct-faq-t">Preguntas frecuentes</h2></div>
-    <div class="mc-ct-faq__l">
-      <details><summary>¿Puedo retirar mi pedido en la cafetería?</summary><p>Sí, sin costo. Retíralo en Los Tilos 669, Puerto Varas, de lunes a domingo entre 08:00 y 21:00.</p></details>
-      <details><summary>¿Hacen envíos a todo Chile?</summary><p>Sí, despachamos a todo Chile con Bluexpress.</p></details>
-      <details><summary>¿El café viene en grano o molido?</summary><p>Tú eliges: grano entero o molido fino, medio o grueso, según tu método.</p></details>
-      <details><summary>¿Qué medios de pago aceptan?</summary><p>Webpay Plus y Oneclick.</p></details>
-      <details><summary>¿Venden café para cafeterías y hoteles?</summary><p>Sí, con precio y factura mayorista. Cuéntanos de tu negocio en <a href="/mayoristas">Mayoristas</a>.</p></details>
+  <template id="mc-ct-form-extra">
+    <div class="mc-ct-lado__extra">
+      <a class="mc-ct-lado__link" href="/mayoristas">¿Es para tu negocio? <b>Mayoristas</b></a>
     </div>
-  </section>
+    <div class="mc-ct-temas" role="group" aria-labelledby="mc-ct-temas-t">
+      <p class="mc-ct-temas__t" id="mc-ct-temas-t">¿Sobre qué nos escribes?</p>
+      <div class="mc-ct-temas__l">
+        <button type="button" data-mc-tema="Un pedido web" aria-pressed="false">Un pedido web</button>
+        <button type="button" data-mc-tema="Café para mi negocio" aria-pressed="false">Café para mi negocio</button>
+        <button type="button" data-mc-tema="Visitar la cafetería" aria-pressed="false">Visitar la cafetería</button>
+        <button type="button" data-mc-tema="Otro tema" aria-pressed="false">Otro tema</button>
+      </div>
+      <p class="mc-ct-temas__aviso" data-mc-aviso="Café para mi negocio" hidden>Para cotizar más rápido, usa el <a href="/mayoristas">formulario de Mayoristas</a>.</p>
+    </div>
+    <div class="mc-ct-avance" aria-live="polite"><span class="mc-ct-avance__barra" aria-hidden="true"><i></i></span><span class="mc-ct-avance__txt">0 de 3 campos listos</span></div>
+  </template>
 </div>
