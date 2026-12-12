@@ -9,7 +9,7 @@
    ===================================================================== */
 
 /* ---------- 3 · LOGO SELLO EN LA BARRA ---------- */
-html body header.header .header__logo.mc-logo-sello{height:26px!important;width:auto!important}
+html body header.header .header__logo.mc-logo-sello{height:22px!important;width:auto!important}
 @media (min-width:992px){
   /* Barra de 84 px (antes 72) para que el sello se lea: Beer recalcula --header-height solo. */
   html body header.header{--mc-logo-gap:220px;height:84px!important}
@@ -125,14 +125,14 @@ html body .mc-guia__nota a{color:#fff!important;font-weight:700;text-decoration:
   html body .mc-guia__panel{grid-template-columns:1fr}
 }
 @media (max-width:767.98px){
-  html body .mc-guia__tabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:0 -16px 14px;padding:2px 16px 6px;scrollbar-width:none}
+  html body .mc-guia__tabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:0 -16px 14px 0;padding:2px 16px 6px 0;scrollbar-width:none}
   html body .mc-guia__tabs::-webkit-scrollbar{display:none}
   html body .mc-guia__tab{flex:0 0 auto;scroll-snap-align:start;padding:10px 14px 10px 10px;border-radius:999px}
   html body .mc-guia__ico{flex-basis:34px;width:34px;height:34px}
   html body .mc-guia__tab small{display:none}
   html body .mc-guia__tab b{font-size:14px;white-space:nowrap}
   html body .mc-guia__stage{border-radius:14px;padding:22px 16px 20px;margin:0 -4px;min-height:0}
-  html body .mc-guia__cafes,html body .mc-guia__cafes.is-uno{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
+  html body .mc-guia__cafes,html body .mc-guia__cafes.is-uno{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px 0 0;padding:0 16px 6px 0;scrollbar-width:none}
   html body .mc-guia__cafes::-webkit-scrollbar{display:none}
   html body a.mc-guia__cafe.mc-guia__cafe{flex:0 0 72%;scroll-snap-align:start}
   html body .mc-guia__nota{flex:0 0 72%}
@@ -192,7 +192,7 @@ html body a.mc-colec__item:hover::after{opacity:.22;transform:rotate(-4deg) tran
 html body a.mc-colec__item:hover .mc-colec__cta i{transform:translateX(4px)}
 html body a.mc-colec__item:focus-visible{outline:3px solid #39433A;outline-offset:4px}
 @media (max-width:991.98px){
-  html body .mc-colec__grid{display:flex;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}
+  html body .mc-colec__grid{display:flex;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px 0 0;padding:0 16px 8px 0;scrollbar-width:none}
   html body .mc-colec__grid::-webkit-scrollbar{display:none}
   html body a.mc-colec__item.mc-colec__item{flex:0 0 80%;height:440px;scroll-snap-align:start}
   html body .mc-colec__item::after{opacity:.18;transform:none}
