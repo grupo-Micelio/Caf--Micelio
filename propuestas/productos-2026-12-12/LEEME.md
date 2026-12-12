@@ -29,6 +29,12 @@ Las tres cierran con una tarjeta verde: "¿Tienes una cafetería, restaurante u 
 
 **Grupos de sabor de B (deducidos de las notas publicadas, confirmar con los socios):** Frutales = Huila, Gaseke A1. Dulces y achocolatados = Manzanares, Micorriza. Florales = Geisha Montaña Azul. Sin cafeína = La Secreta Decaf.
 
+## Ajustes 12-dic noche (comentarios del dueño sobre las capturas)
+
+- **A · "agrega un carrito"**: cada café lleva un botón terracota "Agregar" con ícono de carrito (en celular, solo el ícono). Al tocarlo se abre un selector rápido dentro de la tarjeta: formato (250 g / 500 g / 1 kg, o 200 g / 400 g en Geisha) y molienda (grano entero, fino, medio, grueso), con "Agregar al carro · $X" que cambia el precio según el formato. En celular el selector sube como hoja desde abajo. Los accesorios llevan un botón redondo de carrito. Opciones elegidas en verde, acción en terracota (igual que la ficha). Capturas: propuesta-A-1920-carrito.jpg y propuesta-A-390-carrito.jpg.
+  - En la maqueta el botón no toca el carro real. En vivo usaría `Jumpseller.addProductToCart` con la variante elegida y actualizaría el contador de la barra.
+- **B · "en móvil debe ser un menú horizontal"**: en celular los cafés pasan a un carrusel horizontal (deslizar, con la siguiente ficha asomando y puntos abajo que marcan cuál se ve y permiten saltar). Los chips de sabor siguen filtrando y el carrusel vuelve al inicio. En escritorio no cambia. La página en celular baja de ~4.600 a ~2.800 px de alto. Captura: propuesta-B-390-carrusel.jpg.
+
 ## SEO común a las 3
 
 1. h1 visible: "Café de especialidad y accesorios".
