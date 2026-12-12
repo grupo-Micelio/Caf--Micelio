@@ -1,0 +1,3 @@
+/* Ajuste en vivo: el tema Beer pinta todos los títulos oscuros y deja 17 px de crema bajo la barra */
+html body .mxb h1,html body .mxb h2,html body .mxb h3{color:inherit}
+html body div.main-container.main-container.main-container.main-container.main-container:has(.mxb),html body div.main-container.main-container.main-container.main-container.main-container:has(.mc-ab){padding-top:var(--header-height,72px)!important}
