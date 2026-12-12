@@ -13,3 +13,10 @@ Verificado en vivo a 1024, 1920 y 390 px: sin scroll lateral, 9/9 fotos de guía
 - header_logo: borrar el bloque mc_logo, el `{% if mc_logo %}` de las fuentes y la clase.
 - 97334: volver al ítem "Top 100 Best Coffee Shops" (web/pantallas-grandes/custom-code-97334-publicado.html).
 - 39493: volver a web/mc-home-bottom.html (con enlaces /cafes y /all?sorting=position-asc).
+
+## Paleta 1 · Bosque + crema + terracota (publicada 12 dic ~02:25 Chile, pedido de los socios)
+- layout.liquid: bloque "PALETA 1 · Bosque + crema + terracota" pegado justo después de "FIN portada 12 dic", dentro de `<style id="micelio-ux">` (108760 → 112694 caracteres). Copia exacta: paleta-bosque.css (commit 74e7a35).
+- Qué cambia: portada en crema #F4EFE6; vitrina de cafés sobre bosque #39433A con tarjetas #FBF8F3; precios en terracota #A84A35, 20 px en la vitrina; "Nuevo" y botones "Elegir tu café", "Ver los cafés" y "Ver café" en terracota; hojas y flor en blanco al 10 % sobre el verde.
+- Alcance: el fondo crema solo en portada (body:has(#component-showcase-42961)); el precio terracota y "Nuevo" en todas las tarjetas de producto.
+- Deshacer: borrar desde "/* ===== PALETA 1" hasta "/* ===== FIN paleta bosque ===== */" y Guardar.
+- Verificado en vivo a 1920 y 390, sin scroll horizontal. Captura: paleta-bosque-publicada-1920.jpg.
