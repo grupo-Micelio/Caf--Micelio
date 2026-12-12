@@ -20,3 +20,10 @@ Verificado en vivo a 1024, 1920 y 390 px: sin scroll lateral, 9/9 fotos de guía
 - Alcance: el fondo crema solo en portada (body:has(#component-showcase-42961)); el precio terracota y "Nuevo" en todas las tarjetas de producto.
 - Deshacer: borrar desde "/* ===== PALETA 1" hasta "/* ===== FIN paleta bosque ===== */" y Guardar.
 - Verificado en vivo a 1920 y 390, sin scroll horizontal. Captura: paleta-bosque-publicada-1920.jpg.
+
+## Terracota en todo el sitio (publicado 12 dic ~02:40 Chile, pedido del dueño)
+- Mismo bloque "PALETA 1", reemplazado entero por la versión del commit fc08e66 (112694 → 115215 caracteres en layout.liquid).
+- Nuevo: carrito de la barra en círculo terracota (44 px, ícono blanco 22 px, contador crema); "Agregar al Carro" de la ficha, "Proceder al pago" del carro lateral y de /cart, "Enviar" de /contact y botones de la página Mayoristas actual en terracota; precio de la ficha en terracota 26 px negrita.
+- Las opciones seleccionadas (molienda, tamaño) siguen en verde: el terracota queda solo para comprar.
+- Verificado en vivo: portada, ficha /huila-natural, /cart, /contact, /mayoristas y /all; ficha a 390 px sin scroll horizontal.
+- Deshacer: igual que arriba (borrar el bloque PALETA 1) o volver a la versión 74e7a35 del archivo.
