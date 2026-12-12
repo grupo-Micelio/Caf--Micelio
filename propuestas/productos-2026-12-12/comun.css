@@ -29,18 +29,21 @@ html body.mc-tienda-on #theme-section-template-image-1,html body.mc-tienda-on #t
 .mc-t-badge{display:inline-block;padding:4px 10px;border:1px solid #CFC6B8;border-radius:999px;font:700 10.5px/1.2 Lato,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#515E52}
 .mc-t-foto--vacia{display:flex;align-items:center;justify-content:center;font:700 22px/1 Lato,sans-serif;letter-spacing:.1em;color:#9CA195;background:#E9EAE5}
 /* Cierre */
-.mc-t-cierre{background:#39433A;color:#fff;padding:56px 0 40px}
-.mc-t-cierre > .mc-t-eje:first-child{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.mc-t-cierre{padding:0 0 88px}
+.mc-tienda--a .mc-t-cierre,.mc-tienda--b .mc-t-cierre{background:#EEF0EC}
+.mc-t-cierre__caja{position:relative;overflow:hidden;padding:44px 48px 30px;border-radius:24px;background:#39433A;color:#fff}
+.mc-t-cierre__fila{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .mc-t-cierre .mc-t-kicker{color:#C9CDC3}
 .mc-t-cierre__t{margin-top:8px!important;font:700 clamp(22px,2vw,30px)/1.2 Lato,sans-serif;color:#fff}
-.mc-t-confianza{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:32px!important;padding-top:24px!important;border-top:1px solid rgba(255,255,255,.14);font:400 14px/1.4 Lato,sans-serif;color:#DCE0D6}
+.mc-tienda .mc-t-confianza{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font:400 14px/1.4 Lato,sans-serif;color:#DCE0D6}
 .mc-t-confianza li{position:relative;padding-left:18px}
 .mc-t-confianza li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:#A84A35}
 @media(max-width:575.98px){
   .mc-t-eje{padding:0 16px}
   .mc-t-lead{font-size:16px}
   .mc-t-precio{font-size:18px}
-  .mc-t-cierre{padding:40px 0 32px}
+  .mc-t-cierre{padding:0 0 52px}
+  .mc-t-cierre__caja{padding:28px 20px 22px;border-radius:18px}
   .mc-t-cierre .mc-t-btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.mc-tienda *{transition:none!important;scroll-behavior:auto!important}}
