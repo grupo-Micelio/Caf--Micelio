@@ -49,6 +49,7 @@ Archivos: `d.js` (parte de a.js) y `d.css` (= a.css + b.css + d-propio.css). Cap
   - Acidez leída de cada imagen: Huila media, Manzanares cítrica, Micorriza suave, Gaseke A1 media, La Secreta fina. Geisha no indica acidez (no se inventa).
   - Para que el enlace baje a la ficha al publicarlo: agregar `id="ficha-tecnica"` al bloque `.mc-ficha` de cada descripción, o un script corto en layout que baje a `.mc-ficha` cuando la dirección termina en `#ficha-tecnica`. **Micorriza aún no tiene ficha técnica** en su página: hay que crearla o el enlace queda en la parte de arriba.
   - En vivo, las imágenes de sabor se subirían como activos del tema (o como imagen extra del producto) y se leerían por Liquid.
+- **Granos de café en el margen izquierdo** (pedido 12-dic noche): ilustración de cerezas (planta 01, la misma de la portada) a la altura de la 2.ª fila de cafés, solo desde 1200 px.
 - **Accesorios por método (de B)**: AeroPress, Chemex y Hario V60 en tarjetas, cada fila con foto, nombre, precio y botón de carrito redondo (con el mismo efecto).
 - **Menú horizontal en celular (de B)**: cafés y métodos se deslizan de lado, con puntos abajo.
 
