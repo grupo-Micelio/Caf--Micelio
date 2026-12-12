@@ -1,0 +1,206 @@
+/* =====================================================================
+   PROPUESTA 12 dic 2026 · Portada por partes (NO PUBLICADA)
+   1) Hojas más grandes  2) Reconocimiento SA100 según su manual
+   3) Logo sello en la barra  4) Carrito junto a los enlaces
+   5) Guía de elección (opción A: por método · opción B: mapa de sabor)
+   6) Colecciones con foto
+   Todo con prefijo .mc-*, pensado para ir AL FINAL de <style id="micelio-ux">.
+   Para deshacer: borrar desde esta línea hasta "FIN propuesta 12 dic".
+   ===================================================================== */
+
+/* ---------- 3 · LOGO SELLO EN LA BARRA ---------- */
+html body header.header .header__logo.mc-logo-sello{height:26px!important;width:auto!important}
+@media (min-width:992px){
+  html body header.header{--mc-logo-gap:220px}
+  html body header.header .header__logo.mc-logo-sello{height:60px!important}
+}
+
+/* ---------- 4 · CARRITO JUNTO AL MENÚ ----------
+   Antes: pegado al borde derecho del eje de 1280 px, lejos del grupo centrado.
+   Ahora: a la derecha de CONTACTO, con el mismo ritmo que el resto. */
+@media (min-width:992px){
+  html body header.header .header__item--cart{right:auto!important;
+    left:calc(50% + var(--mc-logo-gap)/2 + 2*var(--mc-nav-item) + 4px)!important}
+  html body header.header .header__item--cart .header__icon{font-size:24px!important;width:24px!important;height:24px!important;display:block}
+}
+
+/* ---------- 2 · RECONOCIMIENTO SOUTH AMERICA'S 100 BEST COFFEE SHOPS ----------
+   Sello oficial sin alterar (versión en blanco para fondo oscuro, manual p. 3),
+   con aire alrededor (área de seguridad) y el nombre completo del premio. */
+html body .mc-home-trust .mc-sa100{display:flex;align-items:center;gap:14px}
+html body .mc-sa100__sellos{display:flex;gap:10px;flex:0 0 auto;padding:4px}
+html body .mc-sa100__sellos img{width:52px;height:52px;display:block;border-radius:50%}
+html body .mc-sa100 .mc-home-trust-title{line-height:1.25}
+html body .mc-sa100 .mc-home-trust-sub b{color:#fff;font-weight:700}
+@media (max-width:575.98px){
+  html body .mc-sa100__sellos img{width:46px;height:46px}
+}
+
+/* ---------- 1 · HOJAS MÁS GRANDES ----------
+   Mismas ilustraciones ya cargadas (--mc-planta-0X), detrás del contenido. */
+html body{--mc-deco-op:.15}
+@media (min-width:992px){
+  html body .mc-cafes-head::before{width:clamp(200px,16vw,340px)!important;left:clamp(16px,4vw,140px)!important}
+}
+@media (max-width:991.98px){
+  html body .mc-cafes-head{position:relative;overflow:clip}
+  html body .mc-cafes-head>*{position:relative;z-index:1}
+  html body .mc-cafes-head::before{content:"";position:absolute;z-index:0;pointer-events:none;
+    right:-28px;top:-6px;width:150px;aspect-ratio:640/544;transform:scaleX(-1) rotate(-6deg);
+    background:var(--mc-planta-04) no-repeat center/contain;opacity:.14}
+}
+html body .mc-home-bottom{position:relative;overflow-x:clip}
+html body .mc-home-bottom>*{position:relative;z-index:1}
+@media (min-width:1200px){
+  html body .mc-home-bottom::before,
+  html body .mc-home-bottom::after{content:"";position:absolute;z-index:0;pointer-events:none;
+    background-repeat:no-repeat;background-size:contain;opacity:var(--mc-deco-op)}
+  html body .mc-home-bottom::before{left:calc(50% - 640px - clamp(160px,15vw,560px) + 40px);top:10px;
+    width:clamp(260px,20vw,600px);aspect-ratio:595/640;background-image:var(--mc-planta-02);background-position:right top}
+  html body .mc-home-bottom::after{right:calc(50% - 640px - clamp(160px,15vw,560px) + 40px);bottom:30%;
+    width:clamp(240px,19vw,580px);aspect-ratio:640/601;background-image:var(--mc-planta-01);background-position:left bottom}
+}
+@media (min-width:1440px){
+  html body .mc-split::after{width:clamp(220px,calc((100vw - 1280px)/2 + 120px),640px)!important;opacity:.15!important}
+}
+
+/* ---------- 5 · GUÍA DE ELECCIÓN ---------- */
+html body .mc-guia{--g-dark:#39433A;--g-mid:#515E52;--g-sage:#667667;--g-mist:#9CA195;--g-bg:#EEF0EC;--g-cream:#F6F4EF}
+html body .mc-guia__tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:1080px;margin:0 auto 18px}
+html body .mc-guia__tab{appearance:none;border:1px solid rgba(57,67,58,.22);background:#fff;color:var(--g-dark);
+  border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;
+  font:inherit;transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .25s ease}
+html body .mc-guia__tab:hover{border-color:var(--g-sage);transform:translateY(-2px)}
+html body .mc-guia__tab[aria-selected="true"]{background:var(--g-dark);color:#fff;border-color:var(--g-dark)}
+html body .mc-guia__tab:focus-visible{outline:3px solid #9CA195;outline-offset:3px}
+html body .mc-guia__ico{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:var(--g-bg);color:var(--g-dark);transition:background-color .25s ease,color .25s ease}
+html body .mc-guia__tab[aria-selected="true"] .mc-guia__ico{background:rgba(255,255,255,.12);color:#fff}
+html body .mc-guia__tab b{display:block;font-size:15px;font-weight:700;line-height:1.25}
+html body .mc-guia__tab small{display:block;font-size:12.5px;opacity:.75;margin-top:2px}
+
+html body .mc-guia__stage{position:relative;isolation:isolate;background:var(--g-dark);color:#fff;border-radius:16px;
+  padding:clamp(24px,3.4vw,48px);overflow:hidden;min-height:440px}
+html body .mc-guia__red{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+html body .mc-guia__red path{fill:none;stroke:#9CA195;stroke-width:1.1;stroke-linecap:round;opacity:.28;
+  stroke-dasharray:1400;stroke-dashoffset:0}
+html body .mc-guia__red circle{fill:#9CA195;opacity:.4}
+html body .mc-guia__stage.is-growing .mc-guia__red path{animation:mcGrow 1.4s ease-out both}
+@keyframes mcGrow{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+html body .mc-guia__panel{display:none;grid-template-columns:minmax(240px,.8fr) 2fr;gap:clamp(20px,3vw,44px);align-items:center}
+html body .mc-guia__panel.is-on{display:grid;animation:mcFade .45s ease both}
+@keyframes mcFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+html body .mc-guia__kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#C9CDC3;margin:0 0 10px}
+html body .mc-guia__intro h3{font-size:clamp(24px,2.2vw,32px);line-height:1.15;font-weight:700;color:#fff;margin:0 0 12px}
+html body .mc-guia__intro p{font-size:15px;line-height:1.6;color:#DDE0D8;margin:0 0 18px}
+html body .mc-guia__metodos{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+html body .mc-guia__metodos li{font-size:12px;font-weight:700;letter-spacing:.04em;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 10px;color:#E9ECE5}
+
+html body .mc-guia__cafes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+html body .mc-guia__cafes.is-uno{grid-template-columns:minmax(190px,280px) 1fr}
+html body a.mc-guia__cafe.mc-guia__cafe{display:flex;flex-direction:column;background:var(--g-cream);color:var(--g-dark)!important;
+  border-radius:12px;overflow:hidden;text-decoration:none!important;transition:transform .3s ease,box-shadow .3s ease}
+html body a.mc-guia__cafe:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.28)}
+html body a.mc-guia__cafe:focus-visible{outline:3px solid #fff;outline-offset:3px}
+html body .mc-guia__foto{display:block;aspect-ratio:1/1;background:#E9EAE5;overflow:hidden}
+html body .mc-guia__foto img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform .5s ease}
+html body a.mc-guia__cafe:hover .mc-guia__foto img{transform:scale(1.05)}
+html body .mc-guia__txt{display:flex;flex-direction:column;gap:3px;padding:14px 16px 6px}
+html body .mc-guia__txt b{font-size:17px;font-weight:700;line-height:1.2}
+html body .mc-guia__txt small{font-size:12.5px;color:#515E52;font-weight:700;letter-spacing:.02em}
+html body .mc-guia__txt em{font-style:normal;font-size:13.5px;line-height:1.45;color:#515E52;margin-top:4px}
+html body .mc-guia__pie{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px 16px;margin-top:auto}
+html body .mc-guia__precio{font-size:17px;font-weight:700;color:var(--g-dark)}
+html body .mc-guia__precio span{font-size:12px;font-weight:400;color:#667667;margin-right:3px}
+html body .mc-guia__cta{font-size:13px;font-weight:700;color:#fff;background:var(--g-dark);border-radius:999px;padding:7px 12px;white-space:nowrap;transition:background-color .25s ease}
+html body a.mc-guia__cafe:hover .mc-guia__cta{background:#2A322B}
+html body .mc-guia__nota{border:1px dashed rgba(255,255,255,.3);border-radius:12px;padding:22px;color:#DDE0D8;font-size:14.5px;line-height:1.6;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:10px}
+html body .mc-guia__nota b{color:#fff;font-size:16px}
+html body .mc-guia__nota a{color:#fff!important;font-weight:700;text-decoration:underline!important;text-underline-offset:3px}
+
+@media (max-width:991.98px){
+  html body .mc-guia__panel{grid-template-columns:1fr}
+}
+@media (max-width:767.98px){
+  html body .mc-guia__tabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:0 -16px 14px;padding:2px 16px 6px;scrollbar-width:none}
+  html body .mc-guia__tabs::-webkit-scrollbar{display:none}
+  html body .mc-guia__tab{flex:0 0 auto;scroll-snap-align:start;padding:10px 14px 10px 10px;border-radius:999px}
+  html body .mc-guia__ico{flex-basis:34px;width:34px;height:34px}
+  html body .mc-guia__tab small{display:none}
+  html body .mc-guia__tab b{font-size:14px;white-space:nowrap}
+  html body .mc-guia__stage{border-radius:14px;padding:22px 16px 20px;margin:0 -4px;min-height:0}
+  html body .mc-guia__cafes,html body .mc-guia__cafes.is-uno{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
+  html body .mc-guia__cafes::-webkit-scrollbar{display:none}
+  html body a.mc-guia__cafe.mc-guia__cafe{flex:0 0 72%;scroll-snap-align:start}
+  html body .mc-guia__nota{flex:0 0 72%}
+  html body .mc-guia__foto{aspect-ratio:5/4}
+}
+
+/* Opción B · Mapa de sabor: un hilo de micelio con los 6 cafés como nodos */
+html body .mc-mapa{position:relative;background:var(--g-dark);color:#fff;border-radius:16px;padding:clamp(24px,3.4vw,48px);overflow:hidden;isolation:isolate}
+html body .mc-mapa__ejes{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#C9CDC3;margin-bottom:8px}
+html body .mc-mapa__hilo{position:relative;height:190px}
+html body .mc-mapa__hilo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+html body .mc-mapa__hilo path{fill:none;stroke:#9CA195;stroke-width:1.2;opacity:.45;stroke-linecap:round}
+html body .mc-mapa__hilo path.is-main{stroke-width:2;opacity:.7}
+html body .mc-mapa__nodo{position:absolute;transform:translate(-50%,-50%);appearance:none;border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;font:inherit}
+html body .mc-mapa__nodo .mc-mapa__img{width:78px;height:78px;border-radius:50%;overflow:hidden;background:#E9EAE5;box-shadow:0 0 0 3px rgba(255,255,255,.18);transition:transform .3s ease,box-shadow .3s ease}
+html body .mc-mapa__nodo img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+html body .mc-mapa__nodo b{font-size:13px;font-weight:700;white-space:nowrap}
+html body .mc-mapa__nodo:hover .mc-mapa__img,html body .mc-mapa__nodo[aria-pressed="true"] .mc-mapa__img{transform:scale(1.12);box-shadow:0 0 0 3px #fff,0 0 0 9px rgba(255,255,255,.14)}
+html body .mc-mapa__nodo:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:12px}
+html body .mc-mapa__detalle{margin-top:26px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:var(--g-cream);color:var(--g-dark);border-radius:14px;padding:16px 22px 16px 16px;animation:mcFade .4s ease both}
+html body .mc-mapa__detalle img{width:110px;height:110px;object-fit:cover;object-position:center 25%;border-radius:10px;background:#E9EAE5}
+html body .mc-mapa__detalle h3{font-size:22px;font-weight:700;margin:0 0 4px;color:var(--g-dark)}
+html body .mc-mapa__detalle p{margin:0;color:#515E52;font-size:14.5px;line-height:1.5}
+html body .mc-mapa__detalle .mc-mapa__meta{font-size:12.5px;font-weight:700;letter-spacing:.03em}
+html body .mc-mapa__accion{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+html body a.mc-mapa__btn.mc-mapa__btn{background:var(--g-dark);color:#fff!important;border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px;text-decoration:none!important;white-space:nowrap}
+html body .mc-mapa__nota{font-size:12px;color:#C9CDC3;margin:14px 0 0;text-align:center}
+@media (max-width:767.98px){
+  html body .mc-mapa{padding:22px 0 20px;border-radius:14px}
+  html body .mc-mapa__ejes{padding:0 16px}
+  html body .mc-mapa__scroll{overflow-x:auto;scrollbar-width:none}
+  html body .mc-mapa__scroll::-webkit-scrollbar{display:none}
+  html body .mc-mapa__hilo{width:720px;height:170px}
+  html body .mc-mapa__nodo .mc-mapa__img{width:64px;height:64px}
+  html body .mc-mapa__detalle{grid-template-columns:84px 1fr;margin:18px 16px 0;padding:14px;gap:14px}
+  html body .mc-mapa__detalle img{width:84px;height:84px}
+  html body .mc-mapa__accion{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
+}
+
+/* ---------- 6 · COLECCIONES CON FOTO ---------- */
+html body .mc-colec__grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:18px;height:clamp(380px,30vw,560px)}
+html body a.mc-colec__item.mc-colec__item{position:relative;display:block;border-radius:16px;overflow:hidden;color:#fff!important;text-decoration:none!important;isolation:isolate;background:#39433A}
+html body .mc-colec__item>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+html body .mc-colec__item::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(30,38,32,.05) 25%,rgba(30,38,32,.55) 60%,rgba(30,38,32,.92) 100%);transition:background-color .4s ease}
+html body .mc-colec__item::after{content:"";position:absolute;z-index:-1;right:-26px;top:-20px;width:46%;aspect-ratio:640/559;
+  background:var(--mc-planta-05) no-repeat center/contain;filter:brightness(0) invert(1);opacity:0;transform:rotate(-10deg) translateY(-8px);transition:opacity .5s ease,transform .6s ease}
+html body .mc-colec__body{position:absolute;left:0;right:0;bottom:0;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:8px}
+html body .mc-colec__num{font-size:12px;font-weight:700;letter-spacing:.16em;color:#D6D9D2}
+html body .mc-colec__item h3{font-size:clamp(21px,1.8vw,28px);line-height:1.15;font-weight:700;color:#fff;margin:0}
+html body .mc-colec__item p{font-size:14.5px;line-height:1.5;color:#E3E5DF;margin:0;max-width:40ch}
+html body .mc-colec__cta{display:inline-flex;align-items:center;gap:10px;margin-top:8px;font-size:14px;font-weight:700;align-self:flex-start;
+  background:#fff;color:#39433A;border-radius:999px;padding:9px 16px}
+html body .mc-colec__cta i{font-style:normal;transition:transform .3s ease}
+html body a.mc-colec__item:hover>img{transform:scale(1.06)}
+html body a.mc-colec__item:hover::after{opacity:.22;transform:rotate(-4deg) translateY(0)}
+html body a.mc-colec__item:hover .mc-colec__cta i{transform:translateX(4px)}
+html body a.mc-colec__item:focus-visible{outline:3px solid #39433A;outline-offset:4px}
+@media (max-width:991.98px){
+  html body .mc-colec__grid{display:flex;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}
+  html body .mc-colec__grid::-webkit-scrollbar{display:none}
+  html body a.mc-colec__item.mc-colec__item{flex:0 0 80%;height:440px;scroll-snap-align:start}
+  html body .mc-colec__item::after{opacity:.18;transform:none}
+}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion:reduce){
+  html body .mc-guia__tab,html body a.mc-guia__cafe,html body .mc-guia__foto img,html body .mc-mapa__img,
+  html body .mc-colec__item>img,html body .mc-colec__item::after,html body .mc-colec__cta i{transition:none!important}
+  html body .mc-guia__panel.is-on,html body .mc-mapa__detalle,html body .mc-guia__stage.is-growing .mc-guia__red path{animation:none!important}
+  html body a.mc-guia__cafe:hover,html body .mc-guia__tab:hover{transform:none}
+  html body a.mc-colec__item:hover>img,html body a.mc-guia__cafe:hover .mc-guia__foto img{transform:none}
+}
+/* ===== FIN propuesta 12 dic ===== */
