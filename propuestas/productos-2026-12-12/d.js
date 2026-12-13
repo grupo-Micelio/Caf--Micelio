@@ -30,7 +30,7 @@
     var chips=notas(it.notas,3);
     return '<li><article class="mc-a-card mc-d-card" data-i="'+i+'">'+
       '<div class="mc-a-card__foto mc-d-foto"><a class="mc-d-foto__a" href="'+it.href+'" tabindex="-1" aria-hidden="true">'+T.img(it,'(max-width:575px) 80vw, (max-width:991px) 33vw, 400px','mc-t-foto')+'</a>'+(tags?'<span class="mc-d-tags">'+tags+'</span>':'')+
-        +'</div>'+
+        '</div>'+
       '<div class="mc-a-card__txt"><div class="mc-d-cab"><div class="mc-d-cab__t"><h3 class="mc-a-card__t"><a href="'+it.href+'" data-ficha="'+i+'" aria-haspopup="dialog">'+it.nombre+'</a></h3>'+
         '<span class="mc-d-sub">'+esc(bajada(it))+'</span></div>'+(sb?'<button type="button" class="mc-d-mini" data-ficha="'+i+'" aria-haspopup="dialog"><span class="mc-d-mini__img" aria-hidden="true" style="background-image:url('+BASE+'sabor/mini-'+sb[0]+'.webp)"></span><span class="mc-d-mini__txt">Ficha técnica<span class="mc-vh"> de '+it.nombre+'</span></span></button>':'')+'</div>'+
         (chips.length?'<ul class="mc-d-chips" aria-label="Notas de sabor">'+chips.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>':'')+
