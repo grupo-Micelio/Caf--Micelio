@@ -2,8 +2,10 @@
    - "Agregar" con selector de formato y molienda dentro de la tarjeta (en celular, hoja que sube), con precio real de cada variante;
    - "Ficha técnica" (miniatura redonda de la tabla de sabor, a la derecha del nombre) que abre la ficha en una ventana sin cambiar de página.
    Formatos, moliendas y precios se leen de la página de cada café (variantes de Jumpseller). La ficha se lee de .mc-ficha de esa página.
-   MAQUETA: "Agregar al carro" no toca el carro real (solo muestra el efecto). En producción: Jumpseller.addProductToCart(id, 1, {opción: valor}). */
+   PUBLICADO 13-dic-2026 en Beer: "Agregar al carro" usa Jumpseller.addProductToCart(id, 1, {opción: valor}) y el aviso nativo del tema.
+   Imágenes: activos del tema mc-sabor-<slug>.webp y mc-mini-<slug>.webp (mapa window.mcSabor en layout.liquid). */
 (function(){
+  if(window.mcCatalogoListo||!document.querySelector('.mc-cat .mc-card[data-slug]'))return;window.mcCatalogoListo=true;
   var IMG=window.mcSabor||{};function img(k,slug){var x=IMG[slug];return x?x[k]:''}
   var CARRO='<svg class="mc-e-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2.2l2.1 10.1a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.5-1.2L20.6 8H6.1"/><circle cx="9.6" cy="19.4" r="1.4"/><circle cx="16.9" cy="19.4" r="1.4"/></svg>';
   /* Tablas de sabor del dueño (fotos-web/<café>/c1.webp): acidez y notas leídas de la imagen. */
