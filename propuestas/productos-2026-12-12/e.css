@@ -127,6 +127,11 @@ html.mc-e-sin-scroll{overflow:hidden}
   .mc-card .mc-e-chips li:nth-child(3){display:none}
 }
 @media (prefers-reduced-motion:reduce){.mc-e-q,.mc-e-ficha[open]{animation:none}.mc-e-mini__img,.mc-e-agregar{transition:none}}
+/* Ficha más larga con recetas: el texto se desplaza dentro y el pie queda fijo abajo */
+@media (min-width:768px){
+  .mc-e-ficha__txt{max-height:min(780px,calc(100dvh - 64px))}
+  .mc-e-ficha__pie{position:sticky;bottom:-28px;margin:0 -40px -28px;padding:14px 40px 22px;background:#FBF8F3;z-index:1}
+}
 /* Recetas con íconos en la ficha (13 dic) */
 .mc-e-rec{margin:0;padding:16px;border:1px solid #E6DED1;border-radius:16px;background:#FBF8F3}
 .mc-e-rec__k{margin:0 0 10px;font:700 11px/1.2 Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#667667}
