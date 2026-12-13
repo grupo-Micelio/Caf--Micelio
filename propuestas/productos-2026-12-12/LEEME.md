@@ -40,15 +40,19 @@ Las tres cierran con una tarjeta verde: "¿Tienes una cafetería, restaurante u 
 
 ## Propuesta D · Combinada (pedido del dueño 12-dic noche, "haz una combinación de estas")
 
-Archivos: `d.js` (parte de a.js) y `d.css` (= a.css + b.css + d-propio.css). Capturas: propuesta-D-1920.jpg, propuesta-D-390.jpg y propuesta-D-efecto-carrito.jpg.
+Archivos: `d.js` (parte de a.js) y `d.css` (= a.css + b.css + d-propio.css). Capturas: propuesta-D-1920.jpg, propuesta-D-390.jpg, propuesta-D-efecto-carrito.jpg y las de la ficha (abajo).
 
 - **Base de A**: cabecera verde con los 3 pasos, rama de cafeto y flores en los márgenes, tarjetas de café con precio terracota.
 - **Carrito**: botón "Agregar" con selector rápido de formato y molienda (precio cambia con el formato). Al agregar, la foto del producto vuela hasta el carrito de la barra, el carrito salta y el contador suma 1. Con movimiento reducido solo cambia el contador. En la maqueta no toca el carro real.
-- **Tabla de sabor y acidez como botón a la ficha técnica** (pedido del dueño): cada café tiene "Sabor y acidez" sobre la foto. En computador aparece al pasar el mouse por la foto; en celular, al tocar el botón. La tabla es un enlace a `/<café>#ficha-tecnica` con el botón "Ver ficha técnica →". Bajo el nombre va una etiqueta corta "Acidez media/cítrica/suave/fina".
-  - Imágenes: `fotos-web/<café>/c1.webp` del dueño (Gaseke trae `c2.webp`), reducidas a 800 × 1067 px webp (25 a 93 KB) en `sabor/`.
-  - Acidez leída de cada imagen: Huila media, Manzanares cítrica, Micorriza suave, Gaseke A1 media, La Secreta fina. Geisha no indica acidez (no se inventa).
-  - Para que el enlace baje a la ficha al publicarlo: agregar `id="ficha-tecnica"` al bloque `.mc-ficha` de cada descripción, o un script corto en layout que baje a `.mc-ficha` cuando la dirección termina en `#ficha-tecnica`. **Micorriza aún no tiene ficha técnica** en su página: hay que crearla o el enlace queda en la parte de arriba.
-  - En vivo, las imágenes de sabor se subirían como activos del tema (o como imagen extra del producto) y se leerían por Liquid.
+- **Tarjeta de café según el ejemplo del dueño** (12-dic ~21:00): distintivo en etiqueta oscura sobre la foto (y "Nuevo" en terracota), nombre, bajada corta (origen · proceso; en Micorriza "Blend espresso · 70 % lavado · 30 % natural"), hasta 3 chips de notas en vez del texto largo, línea, precio terracota con "CLP · 250 g" y botón "Agregar". Notas y bajada salen del campo Perfil que ya imprime la tarjeta.
+- **Ficha técnica** (pedido del dueño): se abre desde el **nombre del café** y desde la **miniatura redonda rotulada "Ficha técnica"** en la esquina de la foto (sin botón de texto abajo). La foto sigue llevando a la página del café, y el nombre conserva su enlace para buscadores (clic con Ctrl o rueda abre la página).
+  - Ventana (`<dialog>` nativo, sin librerías): a la izquierda la tabla de sabor del dueño; a la derecha puntaje SCA, notas, perfil (cuerpo, acidez...), tabla (origen, finca, varietal, altitud, proceso), métodos de receta, "Ver ficha completa y recetas →" (`/<café>#ficha-tecnica`) y "Agregar al carro" (cierra la ficha y abre el selector de formato y molienda). Escape o clic fuera la cierran y el foco vuelve al botón. En celular es una hoja que sube desde abajo, con "Agregar al carro" fijo al pie.
+  - Los datos se leen de la ficha publicada en la página de cada café (`.mc-ficha`) al abrirla; no hay datos escritos a mano salvo la acidez y la composición del blend, que vienen de las imágenes del dueño.
+  - Miniaturas: recorte del centro de cada tabla de sabor, 160 × 160 webp de 3 a 7 KB (`sabor/mini-*.webp`). Tablas completas: `fotos-web/<café>/c1.webp` (Gaseke `c2.webp`), 800 × 1067 webp en `sabor/`, se bajan solo al abrir la ficha.
+  - **Micorriza no tiene ficha técnica** en su página: la ventana muestra la tabla de sabor, composición y acidez, y el aviso "Ficha técnica pendiente"; su enlace dice "Ver página del café".
+  - **Datos que no calzan**: Huila dice "Acidez Cítrica" en su ficha publicada y "Acidez Media" en la imagen del dueño. La tarjeta de Huila dice "cacao blanco" (campo Perfil) y la ficha "chocolate blanco". Geisha no indica acidez en su imagen.
+  - Al publicar: `id="ficha-tecnica"` en el bloque `.mc-ficha` de cada descripción; tablas y miniaturas como activos del tema.
+  - Capturas: propuesta-D-1920.jpg, propuesta-D-390.jpg, propuesta-D-1920-ficha-huila.jpg, propuesta-D-1920-ficha-micorriza.jpg, propuesta-D-390-ficha.jpg.
 - **Granos de café en el margen izquierdo** (pedido 12-dic noche): ilustración de cerezas (planta 01, la misma de la portada) a la altura de la 2.ª fila de cafés, solo desde 1200 px.
 - **Accesorios por método (de B)**: AeroPress, Chemex y Hario V60 en tarjetas, cada fila con foto, nombre, precio y botón de carrito redondo (con el mismo efecto).
 - **Menú horizontal en celular (de B)**: cafés y métodos se deslizan de lado, con puntos abajo.
