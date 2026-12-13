@@ -127,3 +127,24 @@ html.mc-e-sin-scroll{overflow:hidden}
   .mc-card .mc-e-chips li:nth-child(3){display:none}
 }
 @media (prefers-reduced-motion:reduce){.mc-e-q,.mc-e-ficha[open]{animation:none}.mc-e-mini__img,.mc-e-agregar{transition:none}}
+/* Recetas con íconos en la ficha (13 dic) */
+.mc-e-rec{margin:0;padding:16px;border:1px solid #E6DED1;border-radius:16px;background:#FBF8F3}
+.mc-e-rec__k{margin:0 0 10px;font:700 11px/1.2 Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#667667}
+.mc-e-rec__tabs{display:flex;gap:8px;flex-wrap:wrap}
+.mc-e-rec__tab{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px 8px 10px;border:1px solid #CFD5CB;border-radius:999px;background:#fff;color:#39433A;font:700 14px/1 Lato,sans-serif;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.mc-e-rec__tab:hover{border-color:#39433A}
+.mc-e-rec__tab[aria-selected="true"]{background:#39433A;border-color:#39433A;color:#fff}
+.mc-e-rec__tab:focus-visible{outline:2px solid #39433A;outline-offset:2px}
+.mc-e-rec__pasos{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.mc-e-rec__pasos[hidden]{display:none}
+.mc-e-rec__pasos li{display:flex;align-items:flex-start;gap:10px;font:400 14.5px/1.4 Lato,sans-serif;color:#39433A}
+.mc-e-rec__ico{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#ECEFE9;color:#515E52}
+.mc-e-rec__ico svg{width:20px;height:20px}
+.mc-e-rec__pasos li>span:last-child{padding-top:8px}
+@media (max-width:767px){
+  .mc-e-rec{padding:14px}
+  .mc-e-rec__tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .mc-e-rec__tab{flex:none;padding:8px 12px 8px 8px;font-size:13.5px}
+  .mc-e-rec__pasos{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.mc-e-rec__tab{transition:none}}

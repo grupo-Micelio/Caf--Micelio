@@ -89,12 +89,35 @@
 
   /* ---- Ficha técnica ---- */
   var dlg=document.createElement('dialog');dlg.className='mc-e-ficha';dlg.setAttribute('aria-labelledby','mc-e-ficha-t');
-  dlg.innerHTML='<button type="button" class="mc-e-ficha__x" aria-label="Cerrar ficha técnica">×</button><figure class="mc-e-ficha__img"></figure><div class="mc-e-ficha__txt"><div class="mc-e-ficha__cab"><div><p class="mc-e-ficha__k">Ficha técnica</p><h2 class="mc-e-ficha__t" id="mc-e-ficha-t" tabindex="-1"></h2><p class="mc-e-ficha__sub"></p></div><span class="mc-e-sca" hidden></span></div><div class="mc-e-ficha__cuerpo" aria-live="polite"></div><div class="mc-e-ficha__pie"><a class="mc-e-ficha__link" href="#">Ver ficha completa y recetas <span aria-hidden="true">→</span></a><button type="button" class="mc-e-ficha__carro">'+CARRO+'<span>Agregar al carro</span></button></div></div>';
+  dlg.innerHTML='<button type="button" class="mc-e-ficha__x" aria-label="Cerrar ficha técnica">×</button><figure class="mc-e-ficha__img"></figure><div class="mc-e-ficha__txt"><div class="mc-e-ficha__cab"><div><p class="mc-e-ficha__k">Ficha técnica</p><h2 class="mc-e-ficha__t" id="mc-e-ficha-t" tabindex="-1"></h2><p class="mc-e-ficha__sub"></p></div><span class="mc-e-sca" hidden></span></div><div class="mc-e-ficha__cuerpo" aria-live="polite"></div><div class="mc-e-ficha__pie"><a class="mc-e-ficha__link" href="#">Ver ficha completa <span aria-hidden="true">→</span></a><button type="button" class="mc-e-ficha__carro">'+CARRO+'<span>Agregar al carro</span></button></div></div>';
   document.body.appendChild(dlg);
   var fImg=dlg.querySelector('.mc-e-ficha__img'),fT=dlg.querySelector('.mc-e-ficha__t'),fSub=dlg.querySelector('.mc-e-ficha__sub'),fC=dlg.querySelector('.mc-e-ficha__cuerpo'),fL=dlg.querySelector('.mc-e-ficha__link'),fSca=dlg.querySelector('.mc-e-sca');
   var actual=null,volver=null;
   function tx(e){return e?e.textContent.replace(/\s+/g,' ').trim():''}
   function lista(cls,pares){return pares.length?'<dl class="'+cls+'">'+pares.map(function(p){return '<div><dt>'+esc(p[0])+'</dt><dd>'+esc(p[1])+'</dd></div>'}).join('')+'</dl>':''}
+  function svg(d){return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+d+'</svg>'}
+  var ICO={
+    v60:'<path d="M4 6h16l-5 9H9z"/><path d="M9 15v2h6v-2"/><path d="M6 20h12"/><path d="M20 8h1.5a1.5 1.5 0 0 1 0 3H18.5"/>',
+    aero:'<rect x="9" y="2.5" width="6" height="5" rx="1"/><rect x="7" y="7.5" width="10" height="11" rx="1"/><path d="M7 12h10"/><path d="M5 21h14"/><path d="M9 18.5V21M15 18.5V21"/>',
+    prensa:'<path d="M12 2.5v5"/><circle cx="12" cy="2.5" r=".8"/><rect x="6" y="7.5" width="12" height="13" rx="1.5"/><path d="M6 11.5h12"/><path d="M18 10h1.5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H18"/>',
+    cafe:'<ellipse cx="12" cy="12" rx="6" ry="8.5" transform="rotate(30 12 12)"/><path d="M15.5 4.8c-3 2.5-1 6.5-3.5 7.7s-4 3.3-3.6 6.7"/>',
+    agua:'<path d="M12 3c3.2 4.4 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.8-6.6 6-11z"/><path d="M9.2 14.5a2.8 2.8 0 0 0 2.8 2.8"/>',
+    tiempo:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M12 13.5l2.5 1.5M10 3h4"/>',
+    paso:'<path d="M5 9c3-4 11-4 14 0"/><path d="M19 9l.5-3.5M19 9l-3.4-.6"/><path d="M5 15c3 4 11 4 14 0"/><path d="M5 15l-.5 3.5M5 15l3.4.6"/>'
+  };
+  function icoMetodo(n){return /aero/i.test(n)?ICO.aero:/prensa|french/i.test(n)?ICO.prensa:ICO.v60}
+  function icoPaso(t){return /de café|café,/i.test(t)?ICO.cafe:/agua/i.test(t)?ICO.agua:/tiempo|min\b|\d:\d\d|espera/i.test(t)?ICO.tiempo:ICO.paso}
+  var nRec=0;
+  function recetas(slug,rec){
+    if(!rec.length)return '';
+    var id='mc-e-rec-'+(++nRec);
+    var tabs=rec.map(function(r,i){return '<button type="button" role="tab" class="mc-e-rec__tab" id="'+id+'-t'+i+'" aria-controls="'+id+'-p'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'">'+svg(icoMetodo(r.n))+'<span>'+esc(r.n)+'</span></button>'}).join('');
+    var pans=rec.map(function(r,i){return '<ol class="mc-e-rec__pasos" role="tabpanel" id="'+id+'-p'+i+'" aria-labelledby="'+id+'-t'+i+'"'+(i===0?'':' hidden')+'>'+r.p.map(function(t){return '<li><span class="mc-e-rec__ico">'+svg(icoPaso(t))+'</span><span>'+esc(t)+'</span></li>'}).join('')+'</ol>'}).join('');
+    return '<section class="mc-e-rec" aria-label="Recetas"><p class="mc-e-rec__k">Recetas</p><div class="mc-e-rec__tabs" role="tablist" aria-label="Método de preparación">'+tabs+'</div>'+pans+'</section>';
+  }
+  function recTab(b){
+    var box=b.closest('.mc-e-rec');[].forEach.call(box.querySelectorAll('.mc-e-rec__tab'),function(t){var on=t===b;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});
+  }
   function cuerpo(slug,doc){
     var f=doc&&doc.querySelector('.mc-ficha'),sb=SAB[slug]||['',''],h='';
     if(!f){
@@ -107,11 +130,10 @@
     var perfil=[].map.call(f.querySelectorAll('.mc-ficha-perfil > div'),function(x){return [tx(x.querySelector('dt')),tx(x.querySelector('dd'))]}).filter(function(p){return p[0]&&p[1]});
     if(sb[0]&&!perfil.some(function(p){return /acidez/i.test(p[0])}))perfil.push(['Acidez',sb[0]]);
     var tabla=[].map.call(f.querySelectorAll('.mc-ficha-tabla tr'),function(r){return [tx(r.querySelector('th')),tx(r.querySelector('td'))]}).filter(function(p){return p[0]&&p[1]});
-    var rec=[].map.call(f.querySelectorAll('.mc-ficha-recetas > summary'),tx).filter(Boolean);
+    var rec=[].map.call(f.querySelectorAll('.mc-ficha-recetas'),function(d){return {n:tx(d.querySelector('summary')),p:[].map.call(d.querySelectorAll('li'),tx).filter(Boolean)}}).filter(function(r){return r.n&&r.p.length});
     var m=sello.match(/^\s*([\d.,+]+)\s*(.*)$/);fSca.hidden=!sello;fSca.innerHTML=sello?(m?'<b>'+esc(m[1])+'</b><small>'+esc(m[2]||'SCA')+'</small>':'<small>'+esc(sello)+'</small>'):'';fSca.setAttribute('aria-label','Puntaje '+sello);
     h+='<div class="mc-e-ficha__fila">'+(ns.length?'<ul class="mc-e-chips" aria-label="Notas de sabor">'+ns.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>':'')+'</div>';
-    h+=lista('mc-e-perfil',perfil)+lista('mc-e-tabla',tabla);
-    if(rec.length)h+='<p class="mc-e-ficha__rec">Recetas en la ficha completa: '+rec.map(esc).join(' · ')+'</p>';
+    h+=recetas(slug,rec)+lista('mc-e-perfil',perfil)+lista('mc-e-tabla',tabla);
     return h;
   }
   function abrirFicha(card,desde){
@@ -122,13 +144,15 @@
     fSca.hidden=true;fL.href='/'+slug+'#ficha-tecnica';fC.innerHTML='<p class="mc-e-ficha__carga">Cargando ficha técnica…</p>';
     if(!dlg.open){dlg.showModal();document.documentElement.classList.add('mc-e-sin-scroll')}
     fT.focus({preventScroll:true});dlg.querySelector('.mc-e-ficha__txt').scrollTop=0;
-    pagina(slug).then(function(d){if(actual!==card)return;var tiene=!!d.doc.querySelector('.mc-ficha');fC.innerHTML=cuerpo(slug,d.doc);fL.firstChild.textContent=tiene?'Ver ficha completa y recetas ':'Ver página del café '},function(){if(actual===card)fC.innerHTML='<p class="mc-e-ficha__carga">No se pudo cargar aquí. Ábrela en la página del café.</p>'});
+    pagina(slug).then(function(d){if(actual!==card)return;var tiene=!!d.doc.querySelector('.mc-ficha');fC.innerHTML=cuerpo(slug,d.doc);fL.firstChild.textContent=tiene?'Ver ficha completa ':'Ver página del café '},function(){if(actual===card)fC.innerHTML='<p class="mc-e-ficha__carga">No se pudo cargar aquí. Ábrela en la página del café.</p>'});
   }
   dlg.addEventListener('close',function(){document.documentElement.classList.remove('mc-e-sin-scroll');if(volver&&volver.isConnected)volver.focus({preventScroll:true});actual=null});
   dlg.addEventListener('click',function(e){
     if(e.target===dlg||e.target.closest('.mc-e-ficha__x')){dlg.close();return}
+    var rt=e.target.closest('.mc-e-rec__tab');if(rt){recTab(rt);return}
     if(e.target.closest('.mc-e-ficha__carro')){var c=actual;volver=null;dlg.close();var b=c&&c.querySelector('.mc-e-agregar');if(b){var r=c.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)c.scrollIntoView({block:'center',behavior:quieto?'auto':'smooth'});abrir(b)}}
   });
+  dlg.addEventListener('keydown',function(e){var t=e.target.closest&&e.target.closest('.mc-e-rec__tab');if(!t||!/^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key))return;var ts=[].slice.call(t.parentNode.children),i=ts.indexOf(t),n=e.key==='Home'?0:e.key==='End'?ts.length-1:(i+(e.key==='ArrowRight'?1:-1)+ts.length)%ts.length;e.preventDefault();recTab(ts[n]);ts[n].focus()});
   document.addEventListener('click',function(e){
     if(dlg.contains(e.target))return;
     var fi=e.target.closest('.mc-cat [data-mc-e-ficha]');
