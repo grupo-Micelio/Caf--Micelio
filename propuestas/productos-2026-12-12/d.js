@@ -1,8 +1,8 @@
 /* Propuesta D · Combinada (pedido del dueño 12-dic noche): cabecera de A, selector rápido de formato y molienda, efecto que sube al carrito,
    accesorios por método de B, rama y flores de fondo, y menú horizontal en celular.
    Tarjeta de café rehecha según el ejemplo del dueño (12-dic, ~21:00): distintivo oscuro sobre la foto, miniatura redonda de la tabla de sabor,
-   nombre, bajada, chips de notas, precio con formato y "Agregar", y abajo un botón "Ficha técnica" que abre la ficha en una ventana
-   (en celular, hoja que sube desde abajo). La ficha se lee de la página de cada café (.mc-ficha); las tablas de sabor son las imágenes c1 del dueño.
+   nombre, bajada y chips de notas en vez del texto largo, precio con formato y "Agregar". La miniatura rotulada "Ficha técnica" y el nombre del café
+   abren la ficha en una ventana (en celular, hoja que sube desde abajo); la foto sigue llevando a la página del café. La ficha se lee de la página de cada café (.mc-ficha); las tablas de sabor son las imágenes c1 del dueño.
    Maqueta: los botones de carro no tocan el carro real. En vivo: Jumpseller.addProductToCart con la variante elegida; la tabla como imagen del producto
    o activo del tema; en la ficha, un id="ficha-tecnica" para el enlace "Ver ficha completa". */
 (function(T){if(!T)return;
@@ -29,13 +29,12 @@
     var tags=(it.badge?'<span class="mc-d-tag">'+esc(it.badge)+'</span>':'')+(it.nuevo?'<span class="mc-t-nuevo">Nuevo</span>':'');
     var chips=notas(it.notas,3);
     return '<li><article class="mc-a-card mc-d-card" data-i="'+i+'">'+
-      '<div class="mc-a-card__foto mc-d-foto">'+T.img(it,'(max-width:575px) 80vw, (max-width:991px) 33vw, 400px','mc-t-foto')+(tags?'<span class="mc-d-tags">'+tags+'</span>':'')+
-        (sb?'<button type="button" class="mc-d-mini" data-ficha="'+i+'" aria-haspopup="dialog" style="background-image:url('+BASE+'sabor/mini-'+sb[0]+'.webp)"><span class="mc-vh">Ver tabla de sabor y ficha técnica de '+it.nombre+'</span></button>':'')+'</div>'+
-      '<div class="mc-a-card__txt"><h3 class="mc-a-card__t"><a href="'+it.href+'">'+it.nombre+'</a></h3>'+
+      '<div class="mc-a-card__foto mc-d-foto"><a class="mc-d-foto__a" href="'+it.href+'" tabindex="-1" aria-hidden="true">'+T.img(it,'(max-width:575px) 80vw, (max-width:991px) 33vw, 400px','mc-t-foto')+'</a>'+(tags?'<span class="mc-d-tags">'+tags+'</span>':'')+
+        (sb?'<button type="button" class="mc-d-mini" data-ficha="'+i+'" aria-haspopup="dialog"><span class="mc-d-mini__txt">Ficha técnica<span class="mc-vh"> de '+it.nombre+'</span></span><span class="mc-d-mini__img" aria-hidden="true" style="background-image:url('+BASE+'sabor/mini-'+sb[0]+'.webp)"></span></button>':'')+'</div>'+
+      '<div class="mc-a-card__txt"><h3 class="mc-a-card__t"><a href="'+it.href+'" data-ficha="'+i+'" aria-haspopup="dialog">'+it.nombre+'</a></h3>'+
         '<span class="mc-d-sub">'+esc(bajada(it))+'</span>'+
         (chips.length?'<ul class="mc-d-chips" aria-label="Notas de sabor">'+chips.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>':'')+
         '<div class="mc-a-card__pie">'+precio+boton+'</div>'+
-        '<button type="button" class="mc-d-ficha-btn" data-ficha="'+i+'" aria-haspopup="dialog">'+HOJA+'<span>Ficha técnica<span class="mc-vh"> de '+it.nombre+'</span></span><span class="mc-d-ficha-btn__fl" aria-hidden="true">→</span></button>'+
       '</div>'+q+'</article></li>';
   }
   var grupos={};T.acc.forEach(function(it){var g=it.marca||'Otros';(grupos[g]=grupos[g]||[]).push(it)});
@@ -126,7 +125,7 @@
 
   w.addEventListener('click',function(e){
     if(dlg.contains(e.target))return;
-    var fi=e.target.closest('[data-ficha]');if(fi){e.preventDefault();abrirFicha(+fi.getAttribute('data-ficha'),fi);return}
+    var fi=e.target.closest('[data-ficha]');if(fi&&!(fi.tagName==='A'&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button))){e.preventDefault();abrirFicha(+fi.getAttribute('data-ficha'),fi);return}
     var b=e.target.closest('.mc-a-carro');
     if(b){if(b.getAttribute('aria-expanded')==='true')cerrar(document.getElementById(b.getAttribute('aria-controls')));else abrir(b);return}
     var x=e.target.closest('.mc-a-q__x');if(x){cerrar(x.closest('.mc-a-q')).focus();return}
