@@ -153,3 +153,9 @@ html.mc-e-sin-scroll{overflow:hidden}
   .mc-e-rec__pasos{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.mc-e-rec__tab{transition:none}}
+/* Selector de escritorio alineado al borde inferior de la foto: cubre todo el texto de la tarjeta (13 dic) */
+@media (min-width:768px){
+  .mc-e-q{display:flex;flex-direction:column;gap:12px;border-radius:0 0 14px 14px;box-shadow:none;border-top:1px solid #E6DED1}
+  .mc-e-q__ok{margin-top:auto}
+  .mc-e-q__n{font-size:19px}
+}

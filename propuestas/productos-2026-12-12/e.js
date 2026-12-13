@@ -74,7 +74,7 @@
   });
 
   function cerrar(q){var b=document.querySelector('[aria-controls="'+q.id+'"]');q.hidden=true;velo.hidden=true;b.setAttribute('aria-expanded','false');return b}
-  function abrir(b){[].forEach.call(document.querySelectorAll('.mc-e-q:not([hidden])'),cerrar);var q=document.getElementById(b.getAttribute('aria-controls'));q.hidden=false;if(matchMedia('(max-width:767.98px)').matches)velo.hidden=false;b.setAttribute('aria-expanded','true');var f=q.querySelector('input:checked');if(f)f.focus({preventScroll:true})}
+  function abrir(b){[].forEach.call(document.querySelectorAll('.mc-e-q:not([hidden])'),cerrar);var q=document.getElementById(b.getAttribute('aria-controls'));q.hidden=false;if(matchMedia('(max-width:767.98px)').matches){velo.hidden=false;q.style.top=''}else{var cd=q.closest('.mc-card'),im=cd&&cd.querySelector('.mc-card__img');if(im){var t=im.getBoundingClientRect().bottom-cd.getBoundingClientRect().top;q.style.top=Math.round(t)+'px'}}b.setAttribute('aria-expanded','true');var f=q.querySelector('input:checked');if(f)f.focus({preventScroll:true})}
   function carroBarra(){return [].filter.call(document.querySelectorAll('.header__item--cart'),function(e){return e.getBoundingClientRect().width>0})[0]}
   function volar(img){
     var meta=carroBarra();if(!meta||quieto||!img||!img.animate)return;
