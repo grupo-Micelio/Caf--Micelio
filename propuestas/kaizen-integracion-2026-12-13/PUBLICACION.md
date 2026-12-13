@@ -68,4 +68,4 @@ Orden nuevo:
 ## Commits
 - 0b0113c: paquete Mayoristas y Productos.
 - 67296d3: contraste de la ficha rápida.
-- Este registro y el ajuste de la foto de Geisha: commit siguiente.
+- 9ab5f00: este registro y el ajuste de la foto de Geisha.
