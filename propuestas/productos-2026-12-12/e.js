@@ -89,9 +89,9 @@
 
   /* ---- Ficha técnica ---- */
   var dlg=document.createElement('dialog');dlg.className='mc-e-ficha';dlg.setAttribute('aria-labelledby','mc-e-ficha-t');
-  dlg.innerHTML='<button type="button" class="mc-e-ficha__x" aria-label="Cerrar ficha técnica">×</button><figure class="mc-e-ficha__img"></figure><div class="mc-e-ficha__txt"><div><p class="mc-e-ficha__k">Ficha técnica</p><h2 class="mc-e-ficha__t" id="mc-e-ficha-t" tabindex="-1"></h2><p class="mc-e-ficha__sub"></p></div><div class="mc-e-ficha__cuerpo" aria-live="polite"></div><div class="mc-e-ficha__pie"><a class="mc-e-ficha__link" href="#">Ver ficha completa y recetas <span aria-hidden="true">→</span></a><button type="button" class="mc-e-ficha__carro">'+CARRO+'<span>Agregar al carro</span></button></div></div>';
+  dlg.innerHTML='<button type="button" class="mc-e-ficha__x" aria-label="Cerrar ficha técnica">×</button><figure class="mc-e-ficha__img"></figure><div class="mc-e-ficha__txt"><div class="mc-e-ficha__cab"><div><p class="mc-e-ficha__k">Ficha técnica</p><h2 class="mc-e-ficha__t" id="mc-e-ficha-t" tabindex="-1"></h2><p class="mc-e-ficha__sub"></p></div><span class="mc-e-sca" hidden></span></div><div class="mc-e-ficha__cuerpo" aria-live="polite"></div><div class="mc-e-ficha__pie"><a class="mc-e-ficha__link" href="#">Ver ficha completa y recetas <span aria-hidden="true">→</span></a><button type="button" class="mc-e-ficha__carro">'+CARRO+'<span>Agregar al carro</span></button></div></div>';
   document.body.appendChild(dlg);
-  var fImg=dlg.querySelector('.mc-e-ficha__img'),fT=dlg.querySelector('.mc-e-ficha__t'),fSub=dlg.querySelector('.mc-e-ficha__sub'),fC=dlg.querySelector('.mc-e-ficha__cuerpo'),fL=dlg.querySelector('.mc-e-ficha__link');
+  var fImg=dlg.querySelector('.mc-e-ficha__img'),fT=dlg.querySelector('.mc-e-ficha__t'),fSub=dlg.querySelector('.mc-e-ficha__sub'),fC=dlg.querySelector('.mc-e-ficha__cuerpo'),fL=dlg.querySelector('.mc-e-ficha__link'),fSca=dlg.querySelector('.mc-e-sca');
   var actual=null,volver=null;
   function tx(e){return e?e.textContent.replace(/\s+/g,' ').trim():''}
   function lista(cls,pares){return pares.length?'<dl class="'+cls+'">'+pares.map(function(p){return '<div><dt>'+esc(p[0])+'</dt><dd>'+esc(p[1])+'</dd></div>'}).join('')+'</dl>':''}
@@ -108,7 +108,8 @@
     if(sb[0]&&!perfil.some(function(p){return /acidez/i.test(p[0])}))perfil.push(['Acidez',sb[0]]);
     var tabla=[].map.call(f.querySelectorAll('.mc-ficha-tabla tr'),function(r){return [tx(r.querySelector('th')),tx(r.querySelector('td'))]}).filter(function(p){return p[0]&&p[1]});
     var rec=[].map.call(f.querySelectorAll('.mc-ficha-recetas > summary'),tx).filter(Boolean);
-    h+='<div class="mc-e-ficha__fila">'+(sello?'<span class="mc-e-sello">'+esc(sello)+'</span>':'')+(ns.length?'<ul class="mc-e-chips" aria-label="Notas de sabor">'+ns.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>':'')+'</div>';
+    var m=sello.match(/^\s*([\d.,+]+)\s*(.*)$/);fSca.hidden=!sello;fSca.innerHTML=sello?(m?'<b>'+esc(m[1])+'</b><small>'+esc(m[2]||'SCA')+'</small>':'<small>'+esc(sello)+'</small>'):'';fSca.setAttribute('aria-label','Puntaje '+sello);
+    h+='<div class="mc-e-ficha__fila">'+(ns.length?'<ul class="mc-e-chips" aria-label="Notas de sabor">'+ns.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>':'')+'</div>';
     h+=lista('mc-e-perfil',perfil)+lista('mc-e-tabla',tabla);
     if(rec.length)h+='<p class="mc-e-ficha__rec">Recetas en la ficha completa: '+rec.map(esc).join(' · ')+'</p>';
     return h;
@@ -118,7 +119,7 @@
     actual=card;volver=desde;
     fImg.innerHTML=sb?'<img src="'+BASE+'sabor/sabor-'+slug+'.webp" alt="Tabla de sabor de '+esc(nombre)+': '+esc(sb[1])+(sb[0]?'. Acidez '+sb[0].toLowerCase():'')+'" width="800" height="1067" decoding="async">':'';
     fT.textContent=nombre;fSub.textContent=(card.querySelector('.mc-e-sub')||{}).textContent||'';
-    fL.href='/'+slug+'#ficha-tecnica';fC.innerHTML='<p class="mc-e-ficha__carga">Cargando ficha técnica…</p>';
+    fSca.hidden=true;fL.href='/'+slug+'#ficha-tecnica';fC.innerHTML='<p class="mc-e-ficha__carga">Cargando ficha técnica…</p>';
     if(!dlg.open){dlg.showModal();document.documentElement.classList.add('mc-e-sin-scroll')}
     fT.focus({preventScroll:true});dlg.querySelector('.mc-e-ficha__txt').scrollTop=0;
     pagina(slug).then(function(d){if(actual!==card)return;var tiene=!!d.doc.querySelector('.mc-ficha');fC.innerHTML=cuerpo(slug,d.doc);fL.firstChild.textContent=tiene?'Ver ficha completa y recetas ':'Ver página del café '},function(){if(actual===card)fC.innerHTML='<p class="mc-e-ficha__carga">No se pudo cargar aquí. Ábrela en la página del café.</p>'});
