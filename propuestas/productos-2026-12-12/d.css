@@ -190,15 +190,16 @@
 .mc-tienda--d .mc-a-card__t a::after{content:none}
 .mc-tienda--d .mc-a-card__t a{position:relative;z-index:2}
 .mc-tienda--d .mc-a-card__t a:hover{text-decoration:underline!important;text-underline-offset:4px;text-decoration-thickness:1.5px}
-/* Miniatura de la tabla de sabor, rotulada: es el botón de la ficha técnica */
-.mc-d-mini{position:absolute;right:12px;bottom:12px;z-index:2;display:flex;align-items:center;padding:0;border:0;background:none;color:#fff;cursor:pointer}
-.mc-d-mini__txt{display:flex;align-items:center;gap:7px;height:36px;margin-right:-26px;padding:0 36px 0 12px;border-radius:999px;background:#2F3730;font:700 12.5px/1 Lato,sans-serif;white-space:nowrap;box-shadow:0 8px 18px -10px rgba(20,26,22,.7);transition:background-color .2s ease}
-.mc-d-mini__txt .mc-d-ico{width:16px;height:16px}
-.mc-d-mini__img{position:relative;width:66px;height:66px;flex:none;border:3px solid #fff;border-radius:50%;background:#F6F4F0 center/cover no-repeat;box-shadow:0 10px 20px -10px rgba(20,26,22,.7);transition:transform .2s ease}
-.mc-d-mini:hover .mc-d-mini__txt{background:#515E52}
+/* Botón Ficha técnica a la derecha del nombre (pedido 12-dic 21:28): miniatura de la tabla de sabor con rótulo */
+.mc-d-cab{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:14px;align-self:stretch;width:100%}
+.mc-d-cab__t{display:flex;flex-direction:column;gap:4px;min-width:0}
+.mc-d-cab .mc-d-sub{margin-top:0}
+.mc-d-mini{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:-4px;padding:0;border:0;background:none;color:#39433A;cursor:pointer}
+.mc-d-mini__img{width:56px;height:56px;border:3px solid #fff;border-radius:50%;background:#F6F4F0 center/cover no-repeat;box-shadow:0 0 0 1px #E6DED1,0 10px 18px -12px rgba(20,26,22,.7);transition:transform .2s ease}
+.mc-d-mini__txt{font:700 11.5px/1.1 Lato,sans-serif;color:#39433A;white-space:nowrap;text-decoration:underline;text-decoration-color:rgba(57,67,58,.35);text-underline-offset:3px}
 .mc-d-mini:hover .mc-d-mini__img{transform:scale(1.08)}
-.mc-d-mini:focus-visible{outline:none}
-.mc-d-mini:focus-visible .mc-d-mini__txt,.mc-d-mini:focus-visible .mc-d-mini__img{outline:3px solid #A84A35;outline-offset:2px}
+.mc-d-mini:hover .mc-d-mini__txt{text-decoration-color:currentColor}
+.mc-d-mini:focus-visible{outline:2px solid #A84A35;outline-offset:4px;border-radius:12px}
 .mc-d-tags{position:absolute;top:14px;left:14px;right:14px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
 .mc-d-tag{padding:7px 11px;border-radius:8px;background:#2F3730;color:#fff;font:700 12.5px/1.1 Lato,sans-serif;box-shadow:0 6px 14px -8px rgba(20,26,22,.6)}
 .mc-d-tags .mc-t-nuevo{position:static;padding:7px 10px;border-radius:8px;font-size:11px}
@@ -284,8 +285,8 @@ html.mc-d-sin-scroll{overflow:hidden!important}
   .mc-tienda--d .mc-a-card__m{font-size:13.5px}
   .mc-tienda--d .mc-a-card .mc-t-precio{font-size:19px}
   .mc-d-precio b{font-size:21px}
-  .mc-d-mini__img{width:58px;height:58px}
-  .mc-d-mini__txt{height:32px;font-size:12px}
+  .mc-d-mini__img{width:50px;height:50px}
+  .mc-d-mini__txt{font-size:11px}
   .mc-d-tags{top:12px;left:12px}
   .mc-d-sub{font-size:13.5px}
   .mc-tienda--d .mc-a-carro{width:auto;height:40px;padding:0 16px 0 12px}

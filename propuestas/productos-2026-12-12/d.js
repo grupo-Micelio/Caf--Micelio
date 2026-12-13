@@ -1,7 +1,7 @@
 /* Propuesta D · Combinada (pedido del dueño 12-dic noche): cabecera de A, selector rápido de formato y molienda, efecto que sube al carrito,
    accesorios por método de B, rama y flores de fondo, y menú horizontal en celular.
    Tarjeta de café rehecha según el ejemplo del dueño (12-dic, ~21:00): distintivo oscuro sobre la foto, miniatura redonda de la tabla de sabor,
-   nombre, bajada y chips de notas en vez del texto largo, precio con formato y "Agregar". La miniatura rotulada "Ficha técnica" y el nombre del café
+   nombre, bajada y chips de notas en vez del texto largo, precio con formato y "Agregar". El botón "Ficha técnica" (miniatura de la tabla de sabor, a la derecha del nombre, pedido 12-dic 21:28) y el nombre del café
    abren la ficha en una ventana (en celular, hoja que sube desde abajo); la foto sigue llevando a la página del café. La ficha se lee de la página de cada café (.mc-ficha); las tablas de sabor son las imágenes c1 del dueño.
    Maqueta: los botones de carro no tocan el carro real. En vivo: Jumpseller.addProductToCart con la variante elegida; la tabla como imagen del producto
    o activo del tema; en la ficha, un id="ficha-tecnica" para el enlace "Ver ficha completa". */
@@ -30,9 +30,9 @@
     var chips=notas(it.notas,3);
     return '<li><article class="mc-a-card mc-d-card" data-i="'+i+'">'+
       '<div class="mc-a-card__foto mc-d-foto"><a class="mc-d-foto__a" href="'+it.href+'" tabindex="-1" aria-hidden="true">'+T.img(it,'(max-width:575px) 80vw, (max-width:991px) 33vw, 400px','mc-t-foto')+'</a>'+(tags?'<span class="mc-d-tags">'+tags+'</span>':'')+
-        (sb?'<button type="button" class="mc-d-mini" data-ficha="'+i+'" aria-haspopup="dialog"><span class="mc-d-mini__txt">'+HOJA+'Ficha técnica<span class="mc-vh"> de '+it.nombre+'</span></span><span class="mc-d-mini__img" aria-hidden="true" style="background-image:url('+BASE+'sabor/mini-'+sb[0]+'.webp)"></span></button>':'')+'</div>'+
-      '<div class="mc-a-card__txt"><h3 class="mc-a-card__t"><a href="'+it.href+'" data-ficha="'+i+'" aria-haspopup="dialog">'+it.nombre+'</a></h3>'+
-        '<span class="mc-d-sub">'+esc(bajada(it))+'</span>'+
+        +'</div>'+
+      '<div class="mc-a-card__txt"><div class="mc-d-cab"><div class="mc-d-cab__t"><h3 class="mc-a-card__t"><a href="'+it.href+'" data-ficha="'+i+'" aria-haspopup="dialog">'+it.nombre+'</a></h3>'+
+        '<span class="mc-d-sub">'+esc(bajada(it))+'</span></div>'+(sb?'<button type="button" class="mc-d-mini" data-ficha="'+i+'" aria-haspopup="dialog"><span class="mc-d-mini__img" aria-hidden="true" style="background-image:url('+BASE+'sabor/mini-'+sb[0]+'.webp)"></span><span class="mc-d-mini__txt">Ficha técnica<span class="mc-vh"> de '+it.nombre+'</span></span></button>':'')+'</div>'+
         (chips.length?'<ul class="mc-d-chips" aria-label="Notas de sabor">'+chips.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>':'')+
         '<div class="mc-a-card__pie">'+precio+boton+'</div>'+
       '</div>'+q+'</article></li>';
