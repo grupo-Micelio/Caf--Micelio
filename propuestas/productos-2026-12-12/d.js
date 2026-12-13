@@ -115,7 +115,7 @@
     fCuerpo.innerHTML='<p class="mc-d-ficha__carga">Cargando ficha técnica…</p>';
     if(!dlg.open){dlg.showModal();document.documentElement.classList.add('mc-d-sin-scroll')}fT.focus({preventScroll:true});
     dlg.querySelector('.mc-d-ficha__txt').scrollTop=0;dlg.scrollTop=0;
-    leer(it.href).then(function(d){if(actual===i)fCuerpo.innerHTML=cuerpo(it,sb,d)},function(){if(actual===i)fCuerpo.innerHTML='<p class="mc-d-ficha__carga">No se pudo cargar aquí. Ábrela en la página del café.</p>'});
+    leer(it.href).then(function(d){if(actual!==i)return;fCuerpo.innerHTML=cuerpo(it,sb,d);fLink.firstChild.textContent=d?'Ver ficha completa y recetas ':'Ver página del café '},function(){if(actual===i)fCuerpo.innerHTML='<p class="mc-d-ficha__carga">No se pudo cargar aquí. Ábrela en la página del café.</p>'});
   }
   dlg.addEventListener('close',function(){document.documentElement.classList.remove('mc-d-sin-scroll');actual=-1;if(volver&&volver.isConnected)volver.focus({preventScroll:true})});
   dlg.addEventListener('click',function(e){
