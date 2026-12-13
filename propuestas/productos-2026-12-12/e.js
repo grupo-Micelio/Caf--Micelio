@@ -14,7 +14,7 @@
   function notas(t,n){return t?t.split(/,\s*|\s+y\s+/).filter(Boolean).map(may).slice(0,n||3):[]}
   function pesos(n){return '$'+Math.round(n).toLocaleString('es-CL')}
   function molCorta(m){m=m.replace(/^molido\s+/i,'').toLowerCase();return m.charAt(0).toUpperCase()+m.slice(1)}
-  function corto(f){return f.replace(/\s*gr$/i,' g').replace(/^1\s*kilo$/i,'1 kg')}
+  function corto(f){return f.replace(/\s*grs?$/i,' g').replace(/^1\s*kilo$/i,'1 kg')}
   var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Datos de la grilla nativa (oculta): bajada y notas del campo Perfil */
@@ -38,7 +38,7 @@
     var ops={};
     v.forEach(function(x){(x.values||[]).forEach(function(o){var k=o.value.option;(ops[k]=ops[k]||{id:k,vals:{}}).vals[o.value.id]=o.value.name})});
     var lista=Object.keys(ops).map(function(k){return ops[k]});
-    var fmt=lista.filter(function(o){return Object.keys(o.vals).some(function(id){return /\d\s*(gr|g|kilo|kg)\b/i.test(o.vals[id])})})[0];
+    var fmt=lista.filter(function(o){return Object.keys(o.vals).some(function(id){return /\d\s*(grs?|g|kilos?|kg)\b/i.test(o.vals[id])})})[0];
     var mol=lista.filter(function(o){return o!==fmt})[0];
     function precio(fid){var p=1e12;v.forEach(function(x){if((x.values||[]).some(function(o){return o.value.id==fid}))p=Math.min(p,x.variant.price)});return p}
     var fmts=fmt?Object.keys(fmt.vals).map(function(id){return {id:id,n:fmt.vals[id],p:precio(id)}}).sort(function(a,b){return a.p-b.p}):[];
