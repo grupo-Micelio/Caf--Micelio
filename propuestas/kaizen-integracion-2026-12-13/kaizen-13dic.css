@@ -69,4 +69,10 @@
 .mc-qty__c button{width:44px;height:44px;border:0;background:transparent;font-size:20px;line-height:1;color:#39433A;border-radius:999px;cursor:pointer}
 .mc-qty__c button:focus-visible{outline:2px solid #A84A35;outline-offset:2px}
 .mc-qty__c output{min-width:34px;text-align:center;font-weight:700;color:#1E2620}
+/* Beer 13 dic: contraste en la ficha rápida. El panel usa el esquema Dark del tema (igual que en Kaizen) y estos textos quedaban gris sobre verde */
+#product-quick-view .product-quick-view__header{background:#39433A;border-bottom-color:rgba(244,239,230,.16)}
+#product-quick-view .product-options__title,#product-quick-view .mc-qty__t{color:#C9D0C4}
+#product-quick-view .mc-elige__msg{color:#DDE3D8}
+#product-quick-view .mc-elige--alerta .mc-elige__msg{color:#F2B8A6}
+#product-quick-view .product-form .mc-elige--alerta .product-options__selector--button{border-color:#F2B8A6!important}
 /* ===== FIN KAIZEN 13 dic ===== */
