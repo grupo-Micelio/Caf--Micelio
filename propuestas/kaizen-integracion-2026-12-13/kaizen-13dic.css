@@ -75,4 +75,6 @@
 #product-quick-view .mc-elige__msg{color:#DDE3D8}
 #product-quick-view .mc-elige--alerta .mc-elige__msg{color:#F2B8A6}
 #product-quick-view .product-form .mc-elige--alerta .product-options__selector--button{border-color:#F2B8A6!important}
+/* Beer 13 dic: Geisha (tarjeta grande) llena su recuadro en escritorio; con contain quedaba una franja de otro gris arriba y abajo de la foto */
+@media (min-width:992px){.mc-catblock .mc-card--reserva .mc-card__img img{object-fit:cover;object-position:50% 50%}}
 /* ===== FIN KAIZEN 13 dic ===== */
