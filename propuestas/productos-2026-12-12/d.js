@@ -42,7 +42,7 @@
   function metodo(g){return '<li class="mc-b-met"><h3 class="mc-b-met__t">'+(NOMBRE[g]||g)+'</h3><ul>'+grupos[g].map(function(it){return '<li class="mc-d-fila"><a class="mc-b-met__foto" href="'+it.href+'" tabindex="-1" aria-hidden="true">'+T.img(it,'72px','mc-t-foto')+'</a><a class="mc-b-met__n" href="'+it.href+'">'+it.nombre+'</a><span class="mc-t-precio">'+it.precio+'</span><button type="button" class="mc-a-acc__carro" aria-label="Agregar '+it.nombre+' al carro">'+CARRO+'</button></li>'}).join('')+'</ul></li>'}
   /* Ventana de la ficha técnica (una sola para todos los cafés). <dialog> nativo: Escape, foco atrapado y fondo inerte sin librerías. */
   var DLG='<dialog class="mc-d-ficha" aria-labelledby="mc-d-ficha-t"><button type="button" class="mc-d-ficha__x" aria-label="Cerrar ficha técnica">×</button>'+
-    '<figure class="mc-d-ficha__img"></figure><div class="mc-d-ficha__txt"><div class="mc-d-ficha__cab"><p class="mc-d-ficha__k">Ficha técnica</p><h2 class="mc-d-ficha__t" id="mc-d-ficha-t"></h2><p class="mc-d-ficha__sub"></p></div><div class="mc-d-ficha__cuerpo" aria-live="polite"></div>'+
+    '<figure class="mc-d-ficha__img"></figure><div class="mc-d-ficha__txt"><div class="mc-d-ficha__cab"><p class="mc-d-ficha__k">Ficha técnica</p><h2 class="mc-d-ficha__t" id="mc-d-ficha-t" tabindex="-1"></h2><p class="mc-d-ficha__sub"></p></div><div class="mc-d-ficha__cuerpo" aria-live="polite"></div>'+
     '<div class="mc-d-ficha__pie"><a class="mc-d-ficha__link" href="#">Ver ficha completa y recetas <span aria-hidden="true">→</span></a><button type="button" class="mc-d-ficha__carro">'+CARRO+'<span>Agregar al carro</span></button></div></div></dialog>';
   var html='<section class="mc-a-cab">'+T.red+T.rama(2,'#FFFFFF','mc-a-rama-cab')+'<div class="mc-t-eje mc-a-cab__in"><div class="mc-a-cab__a"><p class="mc-t-kicker">Tienda · Puerto Varas</p><h1 class="mc-t-h1">Café de especialidad y accesorios</h1><p class="mc-t-lead">Cafés de Colombia, Ruanda y Perú tostados en pequeños lotes en Puerto Varas, en grano o molido a tu gusto. Envío a todo Chile o retiro en Los Tilos 669.</p><nav class="mc-t-chips" aria-label="Secciones de la tienda"><a class="mc-t-chip" href="#mc-cafes">Cafés <b>'+T.cafes.length+'</b></a><a class="mc-t-chip" href="#mc-preparar">Para preparar <b>'+T.acc.length+'</b></a></nav></div>'+
     '<ol class="mc-a-pasos"><li><b>1</b><span>Elige tu café</span></li><li><b>2</b><span>Grano entero o molido fino, medio o grueso</span></li><li><b>3</b><span>Envío a todo Chile o retiro en la cafetería</span></li></ol></div></section>'+
@@ -113,7 +113,7 @@
     fT.textContent=it.nombre;fSub.textContent=bajada(it)+(it.badge?' · '+it.badge:'');
     fLink.href=it.href+'#ficha-tecnica';fCarro.hidden=!(it.tam&&it.tam.length);
     fCuerpo.innerHTML='<p class="mc-d-ficha__carga">Cargando ficha técnica…</p>';
-    if(!dlg.open){dlg.showModal();document.documentElement.classList.add('mc-d-sin-scroll')}
+    if(!dlg.open){dlg.showModal();document.documentElement.classList.add('mc-d-sin-scroll')}fT.focus({preventScroll:true});
     dlg.querySelector('.mc-d-ficha__txt').scrollTop=0;dlg.scrollTop=0;
     leer(it.href).then(function(d){if(actual===i)fCuerpo.innerHTML=cuerpo(it,sb,d)},function(){if(actual===i)fCuerpo.innerHTML='<p class="mc-d-ficha__carga">No se pudo cargar aquí. Ábrela en la página del café.</p>'});
   }
