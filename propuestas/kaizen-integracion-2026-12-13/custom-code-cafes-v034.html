@@ -1,0 +1,94 @@
+<!-- Micelio v0.3.4 · Productos: cafés arriba, modalidades confirmadas, accesorios abajo. Solo /all y /cafes. "Ver ficha" abre la vista rápida nativa del tema. Precios: se leen de la grilla nativa (oculta); el valor escrito aquí es solo respaldo. -->
+<style>.mc-cat,.mc-formas,.mc-accs{--d:#39433A;--n:#1E2620;--c:#F4EFE6;--k:#FBF8F3;--b:#E8E0D3;--t:#515E52;--e:#5B6A5C;--a:#A84A35;--g:#C9B98F;--ph:#E9EAE5;font-family:Lato,sans-serif;color:var(--d)}
+.mc-cat__wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.mc-cat{background:var(--c);padding:88px 0 64px}
+.mc-eyebrow{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--e)}
+.mc-cat__head{max-width:640px;margin:0 0 36px}
+.mc-cat__head h2{margin:0;font-size:44px;line-height:1.08;font-weight:300;letter-spacing:-.01em;color:var(--d);text-transform:none}
+.mc-cat__head p:not(.mc-eyebrow){margin:14px 0 0;font-size:17px;line-height:1.6;color:var(--t)}
+.mc-cat__head--fila{max-width:none;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.mc-cat__grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:24px}
+.mc-card{background:var(--k);border:1px solid var(--b);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.mc-card__img{display:block;background:var(--ph);aspect-ratio:4/4.2;overflow:hidden}
+.mc-card__img img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block;transition:transform .5s ease}
+.mc-card:hover .mc-card__img img{transform:scale(1.03)}
+.mc-card__body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
+.mc-card__o{margin:0;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--e)}
+.mc-card__n{margin:2px 0 0;font-size:21px;font-weight:900;line-height:1.2;text-transform:none}
+.mc-card__n a{color:inherit;text-decoration:none}
+.mc-card__row{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mc-card__p{margin:0;font-size:19px;font-weight:900;color:var(--a);white-space:nowrap}
+.mc-card__p small{font-size:13px;font-weight:400;color:var(--t)}
+.mc-btn-ficha{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--d);background:transparent;color:var(--d);font:700 14px Lato,sans-serif;white-space:nowrap;cursor:pointer}
+.mc-btn-ficha:hover{background:var(--d);color:#fff}
+.mc-card--reserva{grid-row:span 2;background:var(--n);border-color:var(--n);color:var(--c)}
+.mc-card--reserva .mc-card__img{aspect-ratio:auto;flex:1;min-height:420px;background:#2a332c}
+.mc-card--reserva .mc-card__img img{object-position:50% 45%}
+.mc-card--reserva .mc-card__o{color:#D3DACF}.mc-card--reserva .mc-card__n{font-size:28px;color:#fff}
+.mc-card--reserva .mc-card__d{margin:4px 0 0;color:#D3DACF;font-size:15px;line-height:1.5}
+.mc-card--reserva .mc-card__p{color:#fff}.mc-card--reserva .mc-card__p small{color:#D3DACF}
+.mc-card--reserva .mc-btn-ficha{border-color:var(--c);color:var(--c)}
+.mc-card__tag{margin:0 0 6px;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
+.mc-sello-mini{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--g);font-size:15px;font-weight:900;line-height:1;letter-spacing:0;color:var(--g)}
+.mc-sello-mini small{font-size:8px;letter-spacing:.08em;margin-top:2px}
+/* más formas de comprar */
+.mc-formas{background:var(--c);padding:0 0 72px}
+.mc-formas__t{margin:0 0 16px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--e)}
+.mc-formas__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mc-forma{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:start;padding:20px 22px;border-radius:12px;background:#fff;border:1px solid var(--b);text-decoration:none;color:var(--d)}
+.mc-forma>i{grid-row:span 2;font-size:26px;width:46px;height:46px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;color:var(--d)}
+.mc-forma span{font-size:14px;line-height:1.5;color:var(--t)}.mc-forma b{display:block;font-size:16px;color:var(--d);margin-bottom:2px}
+.mc-forma em{font-style:normal;font-weight:700;font-size:14px;color:var(--a);display:inline-flex;gap:6px;align-items:center}
+/* accesorios */
+.mc-accs{background:#EEF0EC;padding:64px 0 80px}
+.mc-accs .mc-cat__head{margin-bottom:24px}.mc-accs .mc-cat__head h2{font-size:32px}
+.mc-link{font-weight:700;font-size:15px;color:var(--d,#39433A);text-decoration:underline;text-underline-offset:6px;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.mc-accs__grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.mc-acc{display:flex;flex-direction:column;text-decoration:none;color:var(--d);background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--b)}
+.mc-acc__img{display:block;aspect-ratio:4/3;background:var(--ph);overflow:hidden}
+.mc-acc__img img{width:100%;height:100%;object-fit:cover;display:block}
+.mc-acc__sin{display:flex;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;color:#7d867e}.mc-acc__sin i{font-size:22px}
+.mc-acc__n{padding:12px 14px 2px;font-size:14px;font-weight:700;line-height:1.35}
+.mc-acc__p{padding:0 14px 14px;font-size:15px;font-weight:900;color:var(--a)}
+@media (max-width:1199.98px){.mc-accs__grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:991.98px){
+ .mc-cat__grid{grid-template-columns:1fr 1fr}.mc-card--reserva{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:1fr 1fr}
+ .mc-card--reserva .mc-card__img{min-height:360px}
+ .mc-formas__grid{grid-template-columns:1fr}
+}
+@media (max-width:767.98px){
+ .mc-cat{padding:56px 0 40px}.mc-cat__wrap{padding:0 20px}
+ .mc-cat__head h2{font-size:34px}.mc-cat__head p:not(.mc-eyebrow){font-size:16px}
+ .mc-cat__grid{grid-template-columns:1fr 1fr;gap:12px}
+ .mc-card--reserva{display:flex}.mc-card--reserva .mc-card__img{min-height:0;aspect-ratio:4/3.4}
+ .mc-card__body{padding:12px 12px 14px}.mc-card__n{font-size:17px}.mc-card--reserva .mc-card__n{font-size:24px}
+ .mc-card__o{font-size:10.5px;letter-spacing:.06em}
+ .mc-card__row{flex-direction:column;align-items:stretch;gap:10px}.mc-card__p{font-size:17px}
+ .mc-card--reserva .mc-card__row{flex-direction:row;align-items:center}
+ .mc-accs{padding:48px 0 56px}.mc-cat__head--fila{flex-direction:column;align-items:flex-start;gap:8px}
+ .mc-accs__grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 8px}
+ .mc-acc{flex:0 0 46%;scroll-snap-align:start}
+}
+@media (max-width:767.98px){#component-footer .footer__logo img{height:30px!important}}
+.mc-formas__grid{grid-template-columns:repeat(2,1fr)}
+.mc-card--reserva .mc-card__img{background:#E9EAE5}
+.mc-card--reserva .mc-card__img img{object-fit:contain;object-position:50% 50%}
+.mc-card--reserva .mc-card__body{flex:0 0 auto}.mc-card--reserva .mc-card__row{margin-top:14px}
+html.mc-hero-on #theme-section-product-feed{display:none!important}
+</style>
+<div class="mc-catblock">
+<section class="mc-cat" id="cafes"><div class="mc-cat__wrap"><div class="mc-cat__head"><p class="mc-eyebrow">Cafés de especialidad</p><h2>Elige tu café</h2><p>Cinco cafés tostados en pequeños lotes. Abre la ficha para ver notas, cuerpo y métodos.</p></div>
+<div class="mc-cat__grid"><article class="mc-card mc-card--reserva" data-slug="geisha-montana-azul"><a class="mc-card__img" href="/geisha-montana-azul"><img src="https://assets.jumpseller.com/store/micelio-cafe/themes/996583/mc-p-geisha.jpg" alt="Geisha Montaña Azul, bolsa Micelio Coffee Roaster Co. Edición Reserva" loading="lazy"></a><div class="mc-card__body"><p class="mc-card__tag"><span class="mc-sello-mini">89<small>SCA</small></span> Edición Reserva</p><p class="mc-card__o">Perú · Cajamarca · Lavado</p><h3 class="mc-card__n"><a href="/geisha-montana-azul">Geisha Montaña Azul</a></h3><p class="mc-card__d">Un lote pequeño para ocasiones especiales. Bolsas de 200 g y 400 g.</p><div class="mc-card__row"><p class="mc-card__p"><small>desde</small> <span data-mc-precio>$20.990</span></p><button type="button" class="mc-btn-ficha" data-mc-qv="geisha-montana-azul"><i class="ph ph-list-bullets"></i> Ver ficha</button></div></div></article><article class="mc-card" data-slug="manzanares"><a class="mc-card__img" href="/manzanares"><img src="https://assets.jumpseller.com/store/micelio-cafe/themes/996583/mc-p-manzanares.jpg" alt="Manzanares, bolsa Micelio Coffee Roaster Co." loading="lazy"></a><div class="mc-card__body"><p class="mc-card__o">Colombia · Caldas · Lavado</p><h3 class="mc-card__n"><a href="/manzanares">Manzanares</a></h3><div class="mc-card__row"><p class="mc-card__p"><small>desde</small> <span data-mc-precio>$14.490</span></p><button type="button" class="mc-btn-ficha" data-mc-qv="manzanares"><i class="ph ph-list-bullets"></i> Ver ficha</button></div></div></article><article class="mc-card" data-slug="huila-natural"><a class="mc-card__img" href="/huila-natural"><img src="https://assets.jumpseller.com/store/micelio-cafe/themes/996583/mc-p-huila.jpg" alt="Huila Natural, bolsa Micelio Coffee Roaster Co." loading="lazy"></a><div class="mc-card__body"><p class="mc-card__o">Colombia · Huila · Natural</p><h3 class="mc-card__n"><a href="/huila-natural">Huila Natural</a></h3><div class="mc-card__row"><p class="mc-card__p"><small>desde</small> <span data-mc-precio>$20.990</span></p><button type="button" class="mc-btn-ficha" data-mc-qv="huila-natural"><i class="ph ph-list-bullets"></i> Ver ficha</button></div></div></article><article class="mc-card" data-slug="gaseke-a1"><a class="mc-card__img" href="/gaseke-a1"><img src="https://assets.jumpseller.com/store/micelio-cafe/themes/996583/mc-p-gaseke.jpg" alt="Gaseke A1, bolsa Micelio Coffee Roaster Co." loading="lazy"></a><div class="mc-card__body"><p class="mc-card__o">Ruanda · Nyakabuye · Lavado</p><h3 class="mc-card__n"><a href="/gaseke-a1">Gaseke A1</a></h3><div class="mc-card__row"><p class="mc-card__p"><small>desde</small> <span data-mc-precio>$16.490</span></p><button type="button" class="mc-btn-ficha" data-mc-qv="gaseke-a1"><i class="ph ph-list-bullets"></i> Ver ficha</button></div></div></article><article class="mc-card" data-slug="la-secreta-decaf"><a class="mc-card__img" href="/la-secreta-decaf"><img src="https://assets.jumpseller.com/store/micelio-cafe/themes/996583/mc-p-decaf.jpg" alt="La Secreta Decaf, bolsa Micelio Coffee Roaster Co." loading="lazy"></a><div class="mc-card__body"><p class="mc-card__o">Colombia · Antioquia · Descafeinado</p><h3 class="mc-card__n"><a href="/la-secreta-decaf">La Secreta Decaf</a></h3><div class="mc-card__row"><p class="mc-card__p"><small>desde</small> <span data-mc-precio>$17.990</span></p><button type="button" class="mc-btn-ficha" data-mc-qv="la-secreta-decaf"><i class="ph ph-list-bullets"></i> Ver ficha</button></div></div></article></div></div></section>
+<section class="mc-formas"><div class="mc-cat__wrap"><h2 class="mc-formas__t">Más formas de comprar</h2><div class="mc-formas__grid">
+<a class="mc-forma" href="#cafes"><i class="ph ph-package"></i><span><b>Compra por kilo</b>Bolsa de 1 kg en Manzanares, Huila Natural, Gaseke A1 y La Secreta Decaf.</span><em>Elegir café <i class="ph ph-arrow-right"></i></em></a>
+<a class="mc-forma" href="/mayoristas"><i class="ph ph-storefront"></i><span><b>Cafeterías y oficinas</b>Abastecimiento de café tostado para tu negocio.</span><em>Canal mayorista <i class="ph ph-arrow-right"></i></em></a>
+</div></div></section>
+<section class="mc-accs"><div class="mc-cat__wrap"><div class="mc-cat__head mc-cat__head--fila"><div><p class="mc-eyebrow">Accesorios</p><h2>Para preparar en casa</h2></div></div><div class="mc-accs__grid"><a class="mc-acc" href="/kit-v60-hario" data-slug="kit-v60-hario"><span class="mc-acc__img"><img src="https://assets.jumpseller.com/store/micelio-cafe/themes/996583/mc-p-kit-v60.jpg" alt="Kit V60 Hario" loading="lazy"></span><span class="mc-acc__n">Kit V60 Hario</span><span class="mc-acc__p" data-mc-precio>$46.990</span></a><a class="mc-acc" href="/aeropress-clear" data-slug="aeropress-clear"><span class="mc-acc__img"><img src="https://assets.jumpseller.com/store/micelio-cafe/themes/996583/mc-p-aeropress-clear.jpg" alt="AeroPress Clear" loading="lazy"></span><span class="mc-acc__n">AeroPress Clear</span><span class="mc-acc__p" data-mc-precio>$74.990</span></a><a class="mc-acc" href="/filtros-de-papel-chemex" data-slug="filtros-de-papel-chemex"><span class="mc-acc__img"><img src="https://assets.jumpseller.com/store/micelio-cafe/themes/996583/mc-p-filtros-chemex.jpg" alt="Filtros de papel Chemex" loading="lazy"></span><span class="mc-acc__n">Filtros de papel Chemex</span><span class="mc-acc__p" data-mc-precio>$19.990</span></a><a class="mc-acc" href="/filtros-de-papel-aeropress" data-slug="filtros-de-papel-aeropress"><span class="mc-acc__img"><img src="https://assets.jumpseller.com/store/micelio-cafe/themes/996583/mc-p-filtros-aeropress.jpg" alt="Filtros de papel AeroPress" loading="lazy"></span><span class="mc-acc__n">Filtros de papel AeroPress</span><span class="mc-acc__p" data-mc-precio>$14.990</span></a><a class="mc-acc" href="/filtros-de-papel-v60-100-unidades" data-slug="filtros-de-papel-v60-100-unidades"><span class="mc-acc__img"><span class="mc-acc__sin"><i class="ph ph-image"></i>Foto pendiente</span></span><span class="mc-acc__n">Filtros de papel V60 (100 unidades)</span><span class="mc-acc__p" data-mc-precio>$13.200</span></a><a class="mc-acc" href="/filtros-de-papel-v60-50-unidades" data-slug="filtros-de-papel-v60-50-unidades"><span class="mc-acc__img"><span class="mc-acc__sin"><i class="ph ph-image"></i>Foto pendiente</span></span><span class="mc-acc__n">Filtros de papel V60 (50 unidades)</span><span class="mc-acc__p" data-mc-precio>$6.200</span></a></div></div></section>
+</div>
+<script>(function(){var r=document.querySelector('.mc-catblock'),p=location.pathname.replace(/\/+$/,'');if(!r)return;
+if(p!=='/all'&&p!=='/cafes'){r.remove();return;}
+function precio(n){var a=document.querySelector('#theme-section-product-feed .product-block a[href$="/'+n+'"]');return a?a.closest('.product-block'):null;}
+r.querySelectorAll('[data-slug]').forEach(function(c){var b=precio(c.getAttribute('data-slug'));if(!b)return;var m=(b.textContent||'').match(/\$\s?[\d.]+/),t=c.querySelector('[data-mc-precio]');if(m&&t)t.textContent=m[0].replace(/\s/,'');});
+r.addEventListener('click',function(e){var x=e.target.closest('[data-mc-qv]');if(!x)return;var b=precio(x.getAttribute('data-mc-qv')),q=b&&b.querySelector('.product-block__quick-view');
+if(q){e.preventDefault();q.click();}else{location.href='/'+x.getAttribute('data-mc-qv');}});
+})();</script>

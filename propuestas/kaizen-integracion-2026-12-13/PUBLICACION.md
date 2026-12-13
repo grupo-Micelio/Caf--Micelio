@@ -69,3 +69,13 @@ Orden nuevo:
 - 0b0113c: paquete Mayoristas y Productos.
 - 67296d3: contraste de la ficha rápida.
 - 9ab5f00: este registro y el ajuste de la foto de Geisha.
+
+## Actualización 13-dic ~18:50 Chile: catálogo de 6 cafés (pedido del dueño)
+Pedido: "se subió una nueva actualización, ve a ese link y actualiza la plantilla de precios" (borrador Kaizen, plantilla Categoría).
+
+- Qué cambió en Kaizen: solo el bloque de cafés (custom-code-cafes). Suma **Micorriza** (foto del producto en la tienda, imagen 85543722; precio desde $17.990), las 6 tarjetas pasan a 3 columnas parejas con foto 3:4 (Geisha ya no ocupa dos filas), texto "Seis cafés…" y "Compra por kilo" incluye Micorriza.
+- En Beer: custom-code-18819 reemplazado por ese bloque, con las rutas de fotos de Kaizen cambiadas a Beer. Copia exacta: `custom-code-cafes.html` (la anterior quedó en `custom-code-cafes-v034.html`).
+- No se tomó de Kaizen: su portada (custom-code-22502) y "Tu café de siempre" (custom-code-76482) siguen en la versión anterior v0.3.3. En vivo quedan las de v0.3.4, que tienen las correcciones del dueño: botón "Elegir mi café" que baja a los cafés (en Kaizen apunta a la lista oculta), "Escríbenos →" sin WhatsApp y "Vuelve a tu café favorito" en vez de "Tu pedido cada mes".
+- Verificado en vivo: /all y /cafes con 6 cafés y precios de la tienda, foto de Micorriza carga, sin scroll lateral a 1920 y 390 px. "Ver ficha" de Micorriza abre la ficha rápida con molienda obligatoria y "Agregar al Carro" activo (stock ilimitado).
+- El ajuste de Geisha en layout (cover ≥992 px) queda; con el recuadro 3:4 no cambia nada.
+- Deshacer: abrir custom-code-18819 en Beer y pegar `custom-code-cafes-v034.html`.
