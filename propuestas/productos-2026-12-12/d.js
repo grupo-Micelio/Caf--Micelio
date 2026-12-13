@@ -9,7 +9,6 @@
   var BASE=(function(){try{return window.parent.mcBase||''}catch(e){return ''}})();
   /* Tabla de sabor: textos leídos de las imágenes del dueño (fotos-web/<café>/c1.webp; Gaseke trae c2.webp). Geisha no indica acidez. Micorriza aún no tiene ficha técnica en su página. */
   var SAB={'/huila-natural':['huila-natural','Media','frutos rojos, chocolate blanco, vainilla y caramelo'],'/manzanares':['manzanares','Cítrica','chocolate dulce, caramelo, frutos secos y manjar blanco'],'/micorriza':['micorriza','Suave','buen cuerpo, dulzor, perfil redondo y retrogusto largo; 70 % lavado y 30 % natural'],'/gaseke-a1':['gaseke-a1','Media','durazno, flor de jamaica y naranja'],'/la-secreta-decaf':['la-secreta-decaf','Fina','azúcar morena y naranja'],'/geisha-montana-azul':['geisha-montana-azul','','jazmín, frutas del bosque, frambuesa, cereza y moris']};
-  var HOJA='<svg class="mc-a-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15Z"/><path d="M5 19 13 11"/></svg>';
   function grupo(nombre,leyenda,ops){return '<fieldset class="mc-a-q__ops"><legend class="mc-a-q__l">'+leyenda+'</legend>'+ops.map(function(o,j){return '<label class="mc-a-op"><input type="radio" name="'+nombre+'" value="'+o[0]+'"'+(o[1]?' data-precio="'+o[1]+'"':'')+(j===0?' checked':'')+'><span>'+o[0]+'</span></label>'}).join('')+'</fieldset>'}
   function tarjeta(it,i){
     var id='mc-a-q-'+i,tam=it.tam||[],sb=SAB[it.href],ficha=it.href+'#ficha-tecnica';
@@ -17,7 +16,7 @@
       grupo('mc-a-tam-'+i,'Formato',tam)+grupo('mc-a-mol-'+i,'Molienda',MOL.map(function(m){return [m]}))+
       '<button type="button" class="mc-a-q__ok">'+CARRO+'<span class="mc-a-q__ok-t">Agregar al carro · <span class="mc-a-q__p">'+T.pesos(tam[0][1])+'</span></span></button></div>':'';
     var boton=tam.length?'<button type="button" class="mc-a-carro" aria-expanded="false" aria-controls="'+id+'">'+CARRO+'<span class="mc-a-carro__txt" aria-hidden="true">Agregar</span><span class="mc-vh">Agregar '+it.nombre+' al carro</span></button>':'';
-    return '<li><article class="mc-a-card">'+(it.nuevo?'<span class="mc-t-nuevo">Nuevo</span>':'')+'<span class="mc-a-card__foto mc-d-foto">'+T.img(it,'(max-width:575px) 80vw, (max-width:991px) 33vw, 400px','mc-t-foto')+'</span>'+(sb?'<a class="mc-d-sabor" href="'+ficha+'" tabindex="-1"><img src="'+BASE+'sabor/sabor-'+sb[0]+'.webp" alt="Tabla de sabor de '+it.nombre+': '+sb[2]+(sb[1]?'. Acidez '+sb[1].toLowerCase():'')+'" loading="lazy" decoding="async" width="800" height="1067"><span class="mc-d-sabor__ir">Ver ficha técnica <span aria-hidden="true">→</span></span></a><button type="button" class="mc-d-ver" aria-pressed="false">'+HOJA+'<span>Sabor y acidez</span></button>':'')+'<div class="mc-a-card__txt">'+(it.badge?'<span class="mc-t-badge">'+it.badge+'</span>':'')+'<h3 class="mc-a-card__t"><a href="'+it.href+'">'+it.nombre+'</a></h3><span class="mc-a-card__m">'+it.meta+'</span>'+(sb&&sb[1]?'<span class="mc-d-acidez"><i aria-hidden="true"></i>Acidez '+sb[1].toLowerCase()+'</span>':'')+'<div class="mc-a-card__pie">'+T.precioCorto(it)+boton+'</div></div>'+q+'</article></li>';
+    return '<li><article class="mc-a-card">'+(it.nuevo?'<span class="mc-t-nuevo">Nuevo</span>':'')+'<span class="mc-a-card__foto mc-d-foto">'+T.img(it,'(max-width:575px) 80vw, (max-width:991px) 33vw, 400px','mc-t-foto')+'</span>'+(sb?'<a class="mc-d-sabor" href="'+ficha+'"><img src="'+BASE+'sabor/sabor-'+sb[0]+'.webp" alt="Tabla de sabor de '+it.nombre+': '+sb[2]+(sb[1]?'. Acidez '+sb[1].toLowerCase():'')+'" loading="lazy" decoding="async" width="800" height="1067"><span class="mc-d-sabor__ir">Ver ficha técnica <span aria-hidden="true">→</span></span></a>':'')+'<div class="mc-a-card__txt">'+(it.badge?'<span class="mc-t-badge">'+it.badge+'</span>':'')+'<h3 class="mc-a-card__t"><a href="'+it.href+'">'+it.nombre+'</a></h3><span class="mc-a-card__m">'+it.meta+'</span>'+(sb&&sb[1]?'<span class="mc-d-acidez"><i aria-hidden="true"></i>Acidez '+sb[1].toLowerCase()+'</span>':'')+'<div class="mc-a-card__pie">'+T.precioCorto(it)+boton+'</div></div>'+q+'</article></li>';
   }
   var grupos={};T.acc.forEach(function(it){var g=it.marca||'Otros';(grupos[g]=grupos[g]||[]).push(it)});
   var NOMBRE={'Hario':'Hario V60'};
@@ -30,7 +29,7 @@
   function cerrar(q){var b=w.querySelector('[aria-controls="'+q.id+'"]');q.hidden=true;velo.hidden=true;b.setAttribute('aria-expanded','false');q.parentNode.classList.remove('is-q');return b}
   function abrir(b){var q=document.getElementById(b.getAttribute('aria-controls'));[].forEach.call(w.querySelectorAll('.mc-a-q:not([hidden])'),cerrar);q.hidden=false;velo.hidden=false;b.setAttribute('aria-expanded','true');q.parentNode.classList.add('is-q');var f=q.querySelector('input:checked');if(f)f.focus({preventScroll:true})}
   /* Efecto "sube al carrito" (pedido 12-dic noche): copia de la foto que vuela en arco hasta el carrito de la barra; el carrito salta y el contador sube. Con movimiento reducido solo cambia el contador. */
-  var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches,tactil=matchMedia('(hover: none)');
   function carroBarra(){return [].filter.call(document.querySelectorAll('.header__item--cart'),function(e){return e.getBoundingClientRect().width>0})[0]}
   function sumar(meta){var c=meta&&meta.querySelector('.theme-cart-counter');if(c)c.textContent=(parseInt(c.textContent,10)||0)+1}
   function volar(img){
@@ -55,7 +54,8 @@
     var x=e.target.closest('.mc-a-q__x');if(x){cerrar(x.closest('.mc-a-q')).focus();return}
     if(e.target===velo){var q=w.querySelector('.mc-a-q:not([hidden])');if(q)cerrar(q).focus();return}
     var ok=e.target.closest('.mc-a-q__ok');if(ok){var q1=ok.closest('.mc-a-q');listo(ok,'Agregado al carro ✓');setTimeout(function(){if(!q1.hidden)cerrar(q1)},700);volar(fotoDe(ok));return}
-    var vs=e.target.closest('.mc-d-ver');if(vs){var on=vs.getAttribute('aria-pressed')!=='true',cd=vs.closest('.mc-a-card');vs.setAttribute('aria-pressed',on);cd.classList.toggle('is-sabor',on);cd.querySelector('.mc-d-sabor').tabIndex=on?0:-1;return}
+    /* Sin botón (pedido 12-dic): en computador la tabla aparece al pasar el mouse por la foto; en pantallas táctiles el 1.er toque la muestra y el 2.º lleva a la ficha técnica. */
+    var sa=e.target.closest('.mc-d-sabor');if(sa&&tactil.matches){var cd=sa.closest('.mc-a-card');if(!cd.classList.contains('is-sabor')){e.preventDefault();[].forEach.call(w.querySelectorAll('.mc-a-card.is-sabor'),function(c){c.classList.remove('is-sabor')});cd.classList.add('is-sabor');return}}
     var ac=e.target.closest('.mc-a-acc__carro');if(ac){listo(ac,'');volar(fotoDe(ac))}
   });
   w.addEventListener('change',function(e){var r=e.target;if(r.hasAttribute('data-precio'))r.closest('.mc-a-q').querySelector('.mc-a-q__p').textContent=T.pesos(+r.getAttribute('data-precio'))});
