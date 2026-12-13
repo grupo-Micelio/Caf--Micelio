@@ -183,16 +183,77 @@
   .mc-b-met{padding:16px}
 }
 /* ===== Propuesta D · Combinada (12 dic noche). d.css = a.css + b.css + este archivo. En producción se dejaría solo lo que se usa. ===== */
-/* Tabla de sabor sobre la foto: botón a la ficha técnica */
+/* Tarjeta de café según el ejemplo del dueño (12 dic ~21:00): distintivo sobre la foto, miniatura de la tabla de sabor, chips, precio con formato y botón Ficha técnica abajo */
 .mc-tienda--d .mc-a-card{isolation:isolate}
-.mc-d-sabor{position:absolute;left:0;right:0;top:0;z-index:2;display:block;aspect-ratio:4/4.2;overflow:hidden;background:#F6F4F0;opacity:0;transition:opacity .35s ease}
-.mc-d-sabor img{display:block;width:100%;height:100%;object-fit:contain;transform:scale(1.02)}
-.mc-d-sabor__ir{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;background:#39433A;color:#fff;font:700 13.5px/1 Lato,sans-serif;white-space:nowrap;box-shadow:0 10px 20px -12px rgba(30,38,32,.6)}
-.mc-d-sabor:focus-visible{outline:3px solid #39433A;outline-offset:-3px}
-@media(hover:hover){.mc-d-sabor:hover,.mc-d-sabor:focus-visible,.mc-a-card.is-sabor .mc-d-sabor{opacity:1}}
-@media(hover:none){.mc-a-card.is-sabor .mc-d-sabor,.mc-d-sabor:focus-visible{opacity:1}}
-.mc-d-acidez{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:999px;background:#EEF0EC;font:700 12px/1.2 Lato,sans-serif;color:#515E52}
-.mc-d-acidez i{width:6px;height:6px;border-radius:50%;background:#667667}
+.mc-d-foto{position:relative}
+.mc-d-tags{position:absolute;top:14px;left:14px;right:14px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.mc-d-tag{padding:7px 11px;border-radius:8px;background:#2F3730;color:#fff;font:700 12.5px/1.1 Lato,sans-serif;box-shadow:0 6px 14px -8px rgba(20,26,22,.6)}
+.mc-d-tags .mc-t-nuevo{position:static;padding:7px 10px;border-radius:8px;font-size:11px}
+.mc-d-mini{position:absolute;right:14px;bottom:14px;z-index:2;width:66px;height:66px;padding:0;border:3px solid #fff;border-radius:50%;background:#F6F4F0 center/cover no-repeat;box-shadow:0 10px 20px -10px rgba(20,26,22,.7);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.mc-d-mini:hover{transform:scale(1.08);box-shadow:0 12px 24px -10px rgba(20,26,22,.8)}
+.mc-d-mini:focus-visible{outline:3px solid #A84A35;outline-offset:2px}
+.mc-tienda--d .mc-a-card__txt{gap:10px}
+.mc-d-sub{font:400 14.5px/1.4 Lato,sans-serif;color:#667667;margin-top:-4px}
+.mc-tienda .mc-d-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mc-d-chips li{padding:5px 11px;border-radius:999px;background:#E9ECE5;color:#515E52;font:700 12.5px/1.2 Lato,sans-serif}
+.mc-tienda--d .mc-a-card__pie{padding-top:14px;margin-top:auto}
+.mc-d-precio{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.mc-d-precio b{font:700 23px/1.1 Lato,sans-serif;color:#A84A35}
+.mc-d-precio small{font:400 12.5px/1.2 Lato,sans-serif;color:#667667}
+.mc-d-ficha-btn{position:relative;z-index:2;display:flex;align-items:center;gap:10px;width:100%;height:46px;margin-top:2px;padding:0 18px;border:1.5px solid #39433A;border-radius:999px;background:transparent;color:#39433A;font:700 14.5px/1 Lato,sans-serif;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.mc-d-ficha-btn:hover{background:#39433A;color:#fff}
+.mc-d-ficha-btn:focus-visible{outline:2px solid #A84A35;outline-offset:3px}
+.mc-d-ficha-btn__fl{margin-left:auto;font-size:17px;transition:transform .2s ease}
+.mc-d-ficha-btn:hover .mc-d-ficha-btn__fl{transform:translateX(3px)}
+.mc-d-ico{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* Ventana de la ficha técnica */
+html.mc-d-sin-scroll{overflow:hidden!important}
+.mc-d-ficha{padding:0;border:0;border-radius:24px;width:min(980px,calc(100vw - 64px));max-width:none;max-height:min(760px,calc(100dvh - 64px));overflow:hidden;background:#FBF8F3;color:#39433A;font-family:Lato,sans-serif;box-shadow:0 40px 90px -30px rgba(20,26,22,.6)}
+.mc-d-ficha::backdrop{background:rgba(30,38,32,.58)}
+.mc-d-ficha[open]{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);animation:mc-d-entra .28s ease-out}
+@keyframes mc-d-entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mc-d-ficha__x{position:absolute;top:14px;right:14px;z-index:3;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:#fff;color:#39433A;font:400 28px/1 Lato,sans-serif;cursor:pointer;box-shadow:0 6px 16px -8px rgba(20,26,22,.5)}
+.mc-d-ficha__x:hover{background:#39433A;color:#fff}
+.mc-d-ficha__x:focus-visible,.mc-d-ficha__carro:focus-visible,.mc-d-ficha__link:focus-visible{outline:2px solid #A84A35;outline-offset:3px}
+.mc-d-ficha__img{margin:0;min-height:0;display:flex;align-items:center;justify-content:center;background:#F6F4F0}
+.mc-d-ficha__img img{display:block;width:100%;height:100%;max-height:min(760px,calc(100dvh - 64px));object-fit:contain}
+.mc-d-ficha__txt{display:flex;flex-direction:column;gap:18px;min-height:0;overflow:auto;padding:38px 40px 28px;overscroll-behavior:contain}
+.mc-tienda .mc-d-ficha__k{font:700 12px/1.2 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#A84A35}
+.mc-tienda .mc-d-ficha__t{margin:6px 0 4px!important;font:700 32px/1.12 Lato,sans-serif!important;color:#39433A!important;text-transform:none!important;letter-spacing:0!important}
+.mc-tienda .mc-d-ficha__sub{font:400 15px/1.4 Lato,sans-serif;color:#667667}
+.mc-d-ficha__cuerpo{display:flex;flex-direction:column;gap:16px}
+.mc-d-ficha__fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mc-d-sello{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;background:#39433A;color:#fff;font:700 12.5px/1 Lato,sans-serif;letter-spacing:.04em}
+.mc-d-chips--ficha li{background:#EEF0EC}
+.mc-d-perfil{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}
+.mc-d-perfil div{padding:12px 14px;border-radius:14px;background:#EEF0EC}
+.mc-d-perfil dt{font:700 11px/1.2 Lato,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#667667}
+.mc-d-perfil dd{margin:5px 0 0;font:700 15.5px/1.3 Lato,sans-serif;color:#39433A}
+.mc-d-tabla{margin:0;border-top:1px solid #E6DED1}
+.mc-d-tabla div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #ECE4D8}
+.mc-d-tabla dt{font:700 13px/1.4 Lato,sans-serif;color:#667667}
+.mc-d-tabla dd{margin:0;font:400 15px/1.4 Lato,sans-serif;color:#39433A}
+.mc-tienda .mc-d-ficha__rec,.mc-tienda .mc-d-ficha__carga{font:400 13.5px/1.45 Lato,sans-serif;color:#667667}
+.mc-tienda .mc-d-ficha__pend{padding:12px 14px;border:1px dashed #C7A58C;border-radius:12px;background:#fff;font:400 14px/1.45 Lato,sans-serif;color:#7A3F2C}
+.mc-d-ficha__pie{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 18px;margin-top:auto;padding-top:16px;border-top:1px solid #ECE4D8}
+.mc-tienda .mc-d-ficha__link{color:#39433A;font:700 14.5px/1.3 Lato,sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.mc-tienda .mc-d-ficha__link:hover{color:#A84A35}
+.mc-d-ficha__carro{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px 0 16px;border:0;border-radius:999px;background:#A84A35;color:#fff;font:700 14.5px/1 Lato,sans-serif;cursor:pointer}
+.mc-d-ficha__carro:hover{background:#8F3D2B}
+.mc-d-ficha__carro[hidden]{display:none}
+@media(max-width:767.98px){
+  .mc-d-ficha{width:100%;max-width:100%;margin:auto 0 0;max-height:92dvh;border-radius:22px 22px 0 0}
+  .mc-d-ficha[open]{display:flex;flex-direction:column;animation-name:mc-d-sube}
+  @keyframes mc-d-sube{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+  .mc-d-ficha__img{flex:none;height:min(86vw,330px);padding:8px 0 0}
+  .mc-d-ficha__img img{width:auto;max-width:100%;max-height:100%}
+  .mc-d-ficha__txt{flex:1 1 auto;padding:20px 20px 24px;gap:16px}
+  .mc-tienda .mc-d-ficha__t{font-size:26px!important}
+  .mc-d-tabla div{grid-template-columns:96px minmax(0,1fr)}
+  .mc-d-perfil{grid-template-columns:1fr 1fr}
+  .mc-d-ficha__pie{flex-direction:column-reverse;align-items:stretch;text-align:center;position:sticky;bottom:-24px;margin:0 -20px -24px;padding:14px 20px 18px;background:#FBF8F3}
+  .mc-d-ficha__carro{justify-content:center;height:50px}
+}
 /* Cerezas de café (planta 01 de la portada) en el margen izquierdo de los cafés, a la altura de la 2.ª fila. Pedido 12 dic noche. */
 @media(min-width:1200px){
   .mc-tienda--d #mc-cafes::before{content:"";position:absolute;z-index:0;pointer-events:none;right:calc(50% + 640px + 4px);top:50%;width:clamp(180px,calc((100vw - 1280px)/2 - 12px),480px);aspect-ratio:640/601;background:var(--mc-planta-01) no-repeat right top/contain;opacity:var(--mc-deco-op,.15);transform:rotate(-10deg)}
@@ -217,6 +278,10 @@
   .mc-tienda--d .mc-a-card__t{font-size:19px!important}
   .mc-tienda--d .mc-a-card__m{font-size:13.5px}
   .mc-tienda--d .mc-a-card .mc-t-precio{font-size:19px}
+  .mc-d-precio b{font-size:21px}
+  .mc-d-mini{width:58px;height:58px;right:12px;bottom:12px}
+  .mc-d-tags{top:12px;left:12px}
+  .mc-d-sub{font-size:13.5px}
   .mc-tienda--d .mc-a-carro{width:auto;height:40px;padding:0 16px 0 12px}
   .mc-tienda--d .mc-a-carro__txt{display:inline}
   .mc-tienda--d .mc-b-met{padding:16px}
@@ -227,4 +292,4 @@
   .mc-d-fila .mc-t-precio{grid-area:precio;align-self:start;font-size:16px}
   .mc-d-fila .mc-a-acc__carro{grid-area:carro}
 }
-@media(prefers-reduced-motion:reduce){.mc-d-sabor{transition:none}}
+@media(prefers-reduced-motion:reduce){.mc-d-mini,.mc-d-ficha-btn,.mc-d-ficha-btn__fl{transition:none}.mc-d-ficha[open]{animation:none}}
