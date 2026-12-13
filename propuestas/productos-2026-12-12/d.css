@@ -190,7 +190,7 @@
 .mc-d-sabor__ir{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;background:#39433A;color:#fff;font:700 13.5px/1 Lato,sans-serif;white-space:nowrap;box-shadow:0 10px 20px -12px rgba(30,38,32,.6)}
 .mc-d-sabor:focus-visible{outline:3px solid #39433A;outline-offset:-3px}
 @media(hover:hover){.mc-d-sabor:hover,.mc-d-sabor:focus-visible,.mc-a-card.is-sabor .mc-d-sabor{opacity:1}}
-@media(hover:none){.mc-a-card.is-sabor .mc-d-sabor{opacity:1}}
+@media(hover:none){.mc-a-card.is-sabor .mc-d-sabor,.mc-d-sabor:focus-visible{opacity:1}}
 .mc-d-acidez{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:999px;background:#EEF0EC;font:700 12px/1.2 Lato,sans-serif;color:#515E52}
 .mc-d-acidez i{width:6px;height:6px;border-radius:50%;background:#667667}
 /* Cerezas de café (planta 01 de la portada) en el margen izquierdo de los cafés, a la altura de la 2.ª fila. Pedido 12 dic noche. */
@@ -227,4 +227,4 @@
   .mc-d-fila .mc-t-precio{grid-area:precio;align-self:start;font-size:16px}
   .mc-d-fila .mc-a-acc__carro{grid-area:carro}
 }
-@media(prefers-reduced-motion:reduce){.mc-d-sabor,
+@media(prefers-reduced-motion:reduce){.mc-d-sabor{transition:none}}
