@@ -116,6 +116,6 @@ html.mc-e-sin-scroll{overflow:hidden}
   .mc-e-sub{font-size:13px}
   .mc-e-mini{flex-direction:row;align-self:flex-start;gap:8px;margin:0;padding:0;font-size:12px}
   .mc-e-mini__img{width:34px;height:34px}
-  .mc-e-chips li:nth-child(3){display:none}
+  .mc-card .mc-e-chips li:nth-child(3){display:none}
 }
 @media (prefers-reduced-motion:reduce){.mc-e-q,.mc-e-ficha[open]{animation:none}.mc-e-mini__img,.mc-e-agregar{transition:none}}
