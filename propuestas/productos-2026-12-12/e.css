@@ -143,8 +143,8 @@ html.mc-e-sin-scroll{overflow:hidden}
 .mc-e-rec__pasos li>span:last-child{padding-top:8px}
 @media (max-width:767px){
   .mc-e-rec{padding:14px}
-  .mc-e-rec__tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  .mc-e-rec__tab{flex:none;padding:8px 12px 8px 8px;font-size:13.5px}
+  .mc-e-rec__tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .mc-e-rec__tab{flex-direction:column;justify-content:center;gap:4px;min-height:62px;padding:8px 4px;border-radius:14px;font-size:12.5px;line-height:1.15;text-align:center}
   .mc-e-rec__pasos{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.mc-e-rec__tab{transition:none}}
