@@ -13,6 +13,7 @@
   function may(s){s=s.trim();return s.charAt(0).toUpperCase()+s.slice(1)}
   function notas(t,n){return t?t.split(/,\s*|\s+y\s+/).filter(Boolean).map(may).slice(0,n||3):[]}
   function pesos(n){return '$'+Math.round(n).toLocaleString('es-CL')}
+  function molCorta(m){m=m.replace(/^molido\s+/i,'').toLowerCase();return m.charAt(0).toUpperCase()+m.slice(1)}
   function corto(f){return f.replace(/\s*gr$/i,' g').replace(/^1\s*kilo$/i,'1 kg')}
   var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -67,7 +68,7 @@
     pagina(slug).then(function(d){
       var op=opciones(d.v),q=card.querySelector('.mc-e-q__in');card._op=op;
       if(op.fmts.length){var f=op.fmts[0];card.querySelector('.mc-e-precio').innerHTML='<b>'+pesos(f.p)+'</b><small>CLP · '+esc(corto(f.n))+'</small>'}
-      q.outerHTML=(op.fmts.length?grupo('mc-e-f-'+i,'Formato',op.fmts,corto):'')+(op.mols.length?grupo('mc-e-m-'+i,'Molienda',op.mols):'')+
+      q.outerHTML=(op.fmts.length?grupo('mc-e-f-'+i,'Formato',op.fmts,corto):'')+(op.mols.length?grupo('mc-e-m-'+i,'Molienda',op.mols,molCorta):'')+
         '<button type="button" class="mc-e-q__ok">'+CARRO+'<span class="mc-e-q__ok-t">Agregar al carro · <span class="mc-e-q__p">'+(op.fmts[0]?pesos(op.fmts[0].p):'')+'</span></span></button>';
     });
   });
