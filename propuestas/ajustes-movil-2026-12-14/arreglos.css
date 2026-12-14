@@ -11,7 +11,8 @@ body .theme-share .theme-share__button.button--bordered:hover,body .theme-share 
 body .theme-share .theme-share__button.button--bordered:hover,body .theme-share .theme-share__button.button--bordered:hover *,body .theme-share .theme-share__button.button--bordered:focus-visible,body .theme-share .theme-share__button.button--bordered:focus-visible *{color:#fff!important;-webkit-text-fill-color:#fff}
 @media (max-width:575.98px){
   /* 1 · Ficha técnica: la imagen se desplaza junto con el texto */
-  body .mc-e-ficha[open]{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  body .mc-e-ficha[open]{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+  body .mc-e-ficha[open]::-webkit-scrollbar{display:none;width:0;height:0}
   body .mc-e-ficha .mc-e-ficha__img{flex:none}
   body .mc-e-ficha .mc-e-ficha__txt{flex:none;overflow:visible;max-height:none}
   body .mc-e-ficha .mc-e-ficha__pie{bottom:0}
