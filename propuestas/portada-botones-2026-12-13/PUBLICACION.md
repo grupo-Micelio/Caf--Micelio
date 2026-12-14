@@ -44,3 +44,9 @@ OK: el dueño eligió B en la tarjeta y luego "perfecto vamos con el cambio" / "
 - Editor visual, diapositiva slide-02772: Descripción = "Pequeños lotes, recién tostados en Puerto Varas."
 - Solo cambia la 1.ª diapositiva; las otras dos siguen igual. La foto original de la diapositiva (cascada) sigue cargada pero oculta: si el dueño sube la foto de bolsas a la diapositiva, se puede quitar ese peso.
 Deshacer: borrar el bloque PANEL BOLSAS y las dos líneas de precarga; borrar la descripción de la diapositiva en el editor visual.
+
+## 13-dic ~23:35 Chile (02:35 UTC): franja de confianza "C con los gestos de B" PUBLICADA (elegida por el dueño en la tarjeta)
+- layout.liquid: bloque "FRANJA ICONOS 14 dic" ... "FIN FRANJA ICONOS 14 dic" justo después de "FIN PANEL BOLSAS 14 dic" (código: propuestas/franja-iconos-2026-12-14/franja-publicado.css). Respaldo previo: asset respaldo-layout-2026-12-14-franja.txt.
+- Tarjetas con ícono terracota que se elevan al pasar; gestos: camión avanza, pin salta, tarjeta gira, sello se inclina. Solo sello 2025 (el 2026 oculto por CSS). Sello de 44 px como los íconos, títulos con el mismo interlineado y en una línea desde 1200 px. Celular: grilla 2×2. Sin movimiento con prefers-reduced-motion.
+- El sello ya enlazaba a /nosotros (sin cambio).
+Deshacer: borrar el bloque FRANJA ICONOS.
