@@ -6,6 +6,7 @@ html body .mc-home-trust .mc-home-trust-icon,html body .mc-home-trust .mc-sa100_
 html body .mc-home-trust .mc-home-trust-icon{background:#A84A35!important;color:#fff!important}
 html body .mc-home-trust .mc-home-trust-icon svg{width:20px!important;height:20px!important}
 html body .mc-home-trust .mc-home-trust-link{gap:12px!important}
+html body .mc-home-trust .mc-home-trust-title{line-height:1.35!important;margin:0!important}
 html body .mc-home-trust .mc-home-trust-item:hover,html body .mc-home-trust .mc-home-trust-item:focus-within{transform:translateY(-3px);border-color:rgba(211,218,207,.45);background:rgba(238,240,236,.09);box-shadow:0 12px 24px -16px rgba(0,0,0,.6)}
 html body .mc-home-trust .mc-home-trust-item:hover .mc-home-trust-icon,html body .mc-home-trust .mc-home-trust-item:focus-within .mc-home-trust-icon{box-shadow:0 0 0 6px rgba(168,74,53,.2)}
 html body .mc-home-trust .mc-home-trust-item:nth-child(1):hover svg,html body .mc-home-trust .mc-home-trust-item:nth-child(1):active svg{animation:mcRuta .9s ease}
