@@ -7,6 +7,7 @@ function init(){
 
 var P='B',d=document,g=d.querySelector('.mc-guia');if(!g||g.classList.contains('mc-g2'))return;
 var U='https://assets.jumpseller.com/store/micelio-cafe/themes/996583/mc-sabor-';
+['micorriza','manzanares','gaseke-a1','huila-natural','geisha-montana-azul','la-secreta-decaf'].forEach(function(s){var i=new Image();i.decoding='async';i.src=U+s+'.webp'});
 g.classList.add('mc-g2','mc-g2--'+P);
 var tabs=g.querySelector('.mc-guia__tabs');
 if(tabs&&!tabs.querySelector('.mc-g2-ind')){var ind=d.createElement('span');ind.className='mc-g2-ind';ind.setAttribute('aria-hidden','true');tabs.appendChild(ind);}
