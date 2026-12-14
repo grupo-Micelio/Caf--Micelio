@@ -41,7 +41,7 @@ var v={
 A:'',
 B:
 '.mc-g2--B .mc-card__img{position:relative}'+
-'.mc-g2--B .mc-g2-rueda{position:absolute;inset:0;background:#F7F5F0 center/86% no-repeat;transition:opacity .45s,transform .45s;z-index:1}.mc-g2--B .mc-card__img>*:not(img):not(.mc-g2-rueda){position:relative;z-index:3}'+
+'.mc-g2--B .mc-g2-rueda{position:absolute;inset:0;background:#F7F5F0 center/86% no-repeat;transition:opacity .45s,transform .45s;z-index:1}.mc-g2--B .mc-card__img>*:not(img):not(.mc-g2-rueda){z-index:3}'+
 '.mc-g2--B .mc-card:hover .mc-g2-rueda,.mc-g2--B .mc-card:focus-within .mc-g2-rueda{opacity:0;transform:scale(1.06)}',
 C:
 '.mc-g2--C .mc-g2-cat{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;scrollbar-width:none;border-radius:16px}.mc-g2--C .mc-g2-cat::-webkit-scrollbar{display:none}'+
