@@ -50,8 +50,8 @@ html body .product-page .mc-ficha-frescura{margin-top:16px!important;padding:12p
 .mc-d-extra summary::after{content:" +";color:#A84A35}
 .mc-d-extra[open] summary::after{content:" –"}
 .mc-d-extra p{font-size:14.5px!important;line-height:1.6!important;color:#515E52!important}
-.mc-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
-.mc-chips li{border:1px solid #cfd4cb;border-radius:99px;padding:5px 12px;font:600 12.5px/1 Lato,sans-serif;color:#39433A;background:#fff}
+html body .product-page ul.mc-chips{display:flex!important;flex-wrap:wrap;gap:6px;margin:0 0 14px!important;padding:0!important;list-style:none!important}
+html body .product-page ul.mc-chips>li{display:inline-block!important;margin:0!important;width:auto!important;list-style:none!important;border:1px solid #cfd4cb;border-radius:99px;padding:5px 12px;font:600 12.5px/1 Lato,sans-serif;color:#39433A;background:#fff}
 /* ---- A: pestañas ---- */
 .mc-tabs{margin:4px 0 0}
 .mc-tabs [role=tablist]{display:flex;gap:4px;border-bottom:1px solid #d6dbd2;margin-bottom:14px}
