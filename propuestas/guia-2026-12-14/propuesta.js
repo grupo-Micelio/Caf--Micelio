@@ -49,7 +49,7 @@ C:
 '.mc-g2--C .mc-g2-cat .mc-card .mc-card__img{aspect-ratio:auto!important;height:100%!important;min-height:300px}'+
 '.mc-g2--C .mc-g2-cat .mc-card .mc-card__body{padding:22px!important;justify-content:center}'+
 '.mc-g2--C .mc-g2-cat .mc-card .mc-card__n{font-size:24px!important}'+
-'.mc-g2--C .mc-g2-cat .mc-card .mc-e-chips{max-height:none!important}'+
+'.mc-g2--C .mc-g2-cat .mc-card .mc-e-chips{max-height:none!important}.mc-g2--C .mc-g2-cat .mc-card .mc-e-mini{margin-top:6px!important}.mc-g2--C .mc-g2-cat .mc-card .mc-e-pie{margin-top:18px!important}.mc-g2--C .mc-g2-cat .mc-card .mc-card__body{padding:32px!important}'+
 '.mc-g2--C .mc-g2-dots{display:flex;gap:8px;justify-content:center;margin-top:14px}.mc-g2--C .mc-g2-dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:rgba(238,240,236,.4);transition:width .3s,background .3s;cursor:pointer}.mc-g2--C .mc-g2-dots button[aria-current]{width:26px;background:'+T+'}'+
 '@media (max-width:767.98px){.mc-g2--C .mc-g2-cat .mc-card{grid-template-columns:1fr;flex-basis:100%!important}.mc-g2--C .mc-g2-cat .mc-card .mc-card__img{min-height:0;aspect-ratio:4/3!important}.mc-g2--C .mc-g2-cat .mc-card .mc-card__n{font-size:19px!important}}'
 };
