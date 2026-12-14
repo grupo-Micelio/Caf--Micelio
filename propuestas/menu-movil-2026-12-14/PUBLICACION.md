@@ -17,3 +17,8 @@ OK del dueño: eligió "C · Tarjeta flotante" en la tarjeta de decisión, y pid
 ## Verificado en vivo
 - /all y /manzanares a 390 px: script presente, 6 cafés, abre y cierra bien.
 - Portada a 1366 px: sin cambios y sin scroll horizontal.
+
+## Ajuste 14-dic ~01:50: los cafés aparecían desfasados
+- Qué veía el dueño: al abrir el menú, los cafés se veían, desaparecían a los ~280 ms y volvían recién a los ~550–750 ms. La causa fue la animación escalonada, que partía con la clase .show y no con .showing.
+- Arreglo: quité las animaciones escalonadas (mcMmIn) y dejé solo la entrada de la tarjeta, con fundido y desplazamiento de 0,3 s. Ahora todo aparece junto en ~250 ms.
+- El layout quedó con 304.626 caracteres. Verificado en vivo en /huila-natural a 390 px.
