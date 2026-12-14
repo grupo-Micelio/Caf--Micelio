@@ -17,8 +17,8 @@ var MOL={fino:{svg:dots(40,.95,7),hint:'Espresso y moka'},medio:{svg:dots(18,1.6
 function molKey(t){t=t.toLowerCase();if(/entero|grano/.test(t))return'grano';if(/fino/.test(t))return'fino';if(/medio/.test(t))return'medio';if(/grueso/.test(t))return'grueso';return null}
 function molCorta(m){m=m.replace(/^molido\s+/i,'').toLowerCase();return m.charAt(0).toUpperCase()+m.slice(1)}
 /* datos de la página del café */
-var pags={};
-function pagina(slug){if(!pags[slug])pags[slug]=fetch('/'+slug,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw r.status;return r.text()}).then(function(html){var i=html.indexOf('[{"variant":'),v=[];if(i>=0){var dd=0,j=i;for(;j<html.length;j++){var c=html[j];if(c==='[')dd++;else if(c===']'){dd--;if(!dd)break}}try{v=JSON.parse(html.slice(i,j+1))}catch(e){}}return {v:v,doc:new DOMParser().parseFromString(html,'text/html')}});return pags[slug]}
+var pags={},listos={};
+function pagina(slug){if(!pags[slug])pags[slug]=fetch('/'+slug,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw r.status;return r.text()}).then(function(html){var i=html.indexOf('[{"variant":'),v=[];if(i>=0){var dd=0,j=i;for(;j<html.length;j++){var c=html[j];if(c==='[')dd++;else if(c===']'){dd--;if(!dd)break}}try{v=JSON.parse(html.slice(i,j+1))}catch(e){}}var r={v:v,doc:new DOMParser().parseFromString(html,'text/html')};listos[slug]=r;return r});pags[slug].catch(function(){delete pags[slug]});return pags[slug]}
 function opciones(v){var ops={};v.forEach(function(x){(x.values||[]).forEach(function(o){var k=o.value.option;(ops[k]=ops[k]||{id:k,vals:{},orden:[]});if(!ops[k].vals[o.value.id]){ops[k].vals[o.value.id]=o.value.name;ops[k].orden.push(o.value.id)}})});
  var l=Object.keys(ops).map(function(k){return ops[k]});
  var fmt=l.filter(function(o){return o.orden.some(function(id){return /\d\s*(grs?|g|kilos?|kg)\b/i.test(o.vals[id])})})[0],mol=l.filter(function(o){return o!==fmt})[0];
@@ -41,7 +41,7 @@ function abrir(card,desde){
  inn.innerHTML='<div class="mc-fr__cab">'+(src?'<span class="mc-fr__mini" style="background-image:url(\''+esc(src)+'\')" aria-hidden="true"></span>':'')+'<div><p class="mc-fr__k">'+esc(sub)+'</p><h2 class="mc-fr__t" id="mc-fr-t" tabindex="-1">'+esc(n)+'</h2><p class="mc-fr__p"><b></b><small></small></p></div></div><p class="mc-fr__carga">Cargando formatos…</p>';
  if(!dlg.open){dlg.showModal();d.documentElement.classList.add('mc-fr-sin-scroll')}
  inn.scrollTop=0;dlg.querySelector('#mc-fr-t').focus({preventScroll:true});
- pagina(slug).then(function(pg){if(!act||act.card!==card)return;var op=opciones(pg.v);act.op=op;var h='';
+ var pintar=function(pg){if(!act||act.card!==card)return;var op=opciones(pg.v);act.op=op;var h='';
   if(op.fmts.length)h+='<fieldset class="mc-fr__g"><legend class="mc-fr__l">'+'Formato'+'</legend><div class="mc-fr__ops mc-fr__ops--fmt">'+op.fmts.map(function(f,i){return '<label class="mc-fr__op"><input type="radio" name="mc-fr-f" value="'+f.id+'" data-precio="'+f.p+'" data-n="'+esc(f.n)+'"'+(i?'':' checked')+'><span>'+esc(corto(f.n))+'</span></label>'}).join('')+'</div></fieldset>';
   if(op.mols.length){var def=op.mols.filter(function(m){return molKey(m.n)==='grano'})[0]||op.mols[0];
    h+='<fieldset class="mc-fr__g"><legend class="mc-fr__l">Molienda</legend><div class="mc-fr__ops mc-fr__ops--mol">'+op.mols.map(function(m){var k=molKey(m.n);return '<label class="mc-fr__op"><input type="radio" name="mc-fr-m" value="'+m.id+'" data-n="'+esc(m.n)+'"'+(m===def?' checked':'')+'><span>'+(k?'<svg class="mc-mol-ic" viewBox="0 0 34 34" aria-hidden="true">'+MOL[k].svg+'</svg>':'')+esc(molCorta(m.n))+'</span></label>'}).join('')+'</div><p class="mc-fr__hint" aria-live="polite"></p></fieldset>'}
@@ -56,7 +56,8 @@ function abrir(card,desde){
    (tabla.length?'<details class="mc-fr__mas"><summary>Ficha técnica</summary><dl class="mc-fr__tabla">'+tabla.map(function(p){return '<dt>'+esc(p[0])+'</dt><dd>'+esc(p[1])+'</dd>'}).join('')+'</dl></details>':'')+
    '<a class="mc-fr__link" href="/'+esc(slug)+'">Ver página del café <span aria-hidden="true">→</span></a></div>';
   inn.querySelector('.mc-fr__carga').outerHTML=h;pinta();hint();
- },function(){if(act&&act.card===card){var c=inn.querySelector('.mc-fr__carga');if(c)c.innerHTML='No se pudo cargar. <a href="/'+esc(slug)+'">Abrir la página del café</a>'}});
+ };
+ if(listos[slug])pintar(listos[slug]);else pagina(slug).then(pintar,function(){if(act&&act.card===card){var c=inn.querySelector('.mc-fr__carga');if(c)c.innerHTML='No se pudo cargar. <a href="/'+esc(slug)+'">Abrir la página del café</a>'}});
 }
 function cerrar(){if(dlg.open)dlg.close()}
 dlg.addEventListener('close',function(){d.documentElement.classList.remove('mc-fr-sin-scroll');if(volver&&volver.isConnected)volver.focus({preventScroll:true});act=null});
@@ -73,6 +74,12 @@ function agregar(){
   if(bien){if(typeof window.normalAddToCartCallback==='function'){try{normalAddToCartCallback(data,n,qty)}catch(e){}}else if(typeof window.updateHeaderCartCounter==='function'){try{updateHeaderCartCounter(data.products_count)}catch(e){}}fin(true)}
   else{var msg=data&&(data.message||(data.errors&&[].concat(data.errors)[0]));fin(false,typeof msg==='string'&&msg.length<90?msg:'')}}})}catch(e){fin(false)}
 }
+/* precarga: los datos de cada café se leen al cargar la página, para que la ficha abra al instante */
+(function(){var sl=[].map.call(d.querySelectorAll('.mc-cat .mc-card[data-slug]'),function(c){return c.getAttribute('data-slug')}).filter(function(x,i,a){return a.indexOf(x)===i}),i=0;
+ function sig(){if(i>=sl.length)return;var x=sl[i++];pagina(x).then(sig,sig)}
+ function go(){sig();sig()}
+ if(d.readyState==='complete')setTimeout(go,300);else addEventListener('load',function(){setTimeout(go,300)})})();
+d.addEventListener('pointerover',function(e){var c=e.target.closest&&e.target.closest('.mc-cat .mc-card[data-slug]');if(c)pagina(c.getAttribute('data-slug'))},{passive:true});
 /* intercepta antes que el catálogo */
 d.addEventListener('click',function(e){
  var b=e.target.closest&&e.target.closest('.mc-cat .mc-e-agregar');
