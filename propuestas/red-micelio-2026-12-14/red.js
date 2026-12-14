@@ -23,7 +23,7 @@
   var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CH = 900, BANDA = 60, PASO = 2.4;
   var tramos = [], hifas = [], semillas = [], densidad = [], oscuros = [];
-  var zonas = [], inicio = 0, W = 0, alto = 0, RES = 1, maxDens = 0, limite = 0, anchoPrevio = 0;
+  var libres = [], zonas = [], inicio = 0, W = 0, alto = 0, RES = 1, maxDens = 0, limite = 0, anchoPrevio = 0;
 
   function $$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
   function luz(c){ var m = c.match(/[\d.]+/g); if(!m) return -1; if(m.length > 3 && +m[3] === 0) return -1; return (.299*m[0] + .587*m[1] + .114*m[2]) / 255; }
@@ -67,8 +67,18 @@
       var z = [r.left - 3, r.top + scrollY - 3, r.right + 3, r.bottom + scrollY + 3];
       for(var k = franja(z[1]); k <= franja(z[3]); k++){ (zonas[k] = zonas[k] || []).push(z); }
     });
+    libres = [];
+    zonas.forEach(function(l, k){
+      if(!l) return;
+      var t = l.map(function(z){ return [Math.max(0, z[0]), Math.min(W, z[2])]; }).sort(function(a, b){ return a[0] - b[0]; });
+      var tapado = 0, x0 = -1, x1 = -1;
+      t.forEach(function(iv){ if(iv[0] > x1){ if(x1 > x0) tapado += x1 - x0; x0 = iv[0]; x1 = iv[1]; } else x1 = Math.max(x1, iv[1]); });
+      if(x1 > x0) tapado += x1 - x0;
+      libres[k] = Math.max(.15, 1 - tapado / Math.max(1, W));
+    });
   }
   function enZona(x, y){ var l = zonas[franja(y)]; if(!l) return false; for(var i=0;i<l.length;i++){ var z = l[i]; if(x >= z[0] && x <= z[2] && y >= z[1] && y <= z[3]) return true; } return false; }
+  function tope(b){ return maxDens * (libres[b] == null ? 1 : libres[b]); }
   var esperaLimpiar = 0;
   function limpiarLuego(){ clearTimeout(esperaLimpiar); esperaLimpiar = setTimeout(limpiar, 300); }
 
@@ -107,8 +117,8 @@
   /* Cuando una hifa termina, renace desde la red ya tejida, en la zona menos tupida de lo que se ve */
   function renacer(h){
     var lim = Math.min(limite, alto), arriba = Math.max(inicio, scrollY - 120), mejor = null, md = Infinity;
-    var b = franja(arriba); while(b*BANDA < lim && densidad[b] >= maxDens) b++;
-    if(b*BANDA >= lim){ b = franja(inicio); while(b*BANDA < lim && densidad[b] >= maxDens) b++; }
+    var b = franja(arriba); while(b*BANDA < lim && densidad[b] >= tope(b)) b++;
+    if(b*BANDA >= lim){ b = franja(inicio); while(b*BANDA < lim && densidad[b] >= tope(b)) b++; }
     if(b*BANDA >= lim){ h.x = Math.random()*W; h.y = lim + 1; h.a = Math.PI/2 + (Math.random() - .5)*1.4; h.vida = 0; h.quieta = true; return; }
     var y0 = b*BANDA;
     for(var k=0;k<12;k++){
@@ -117,7 +127,7 @@
       var d = densidad[franja(q[1])] + Math.abs(q[1] - y0)*2;
       if(d < md){ md = d; mejor = q; }
     }
-    if(mejor && densidad[franja(mejor[1])] < maxDens*1.3){ h.x = mejor[0]; h.y = mejor[1]; h.a = Math.random()*Math.PI*2; }
+    if(mejor && densidad[franja(mejor[1])] < tope(franja(mejor[1]))*1.3){ h.x = mejor[0]; h.y = mejor[1]; h.a = Math.random()*Math.PI*2; }
     else { h.x = Math.random()*W; h.y = Math.max(inicio, y0 - 30 - Math.random()*60); h.a = Math.PI/2 + (Math.random() - .5)*1.2; }
     h.vida = 0; h.max = 500 + Math.random()*1100; h.quieta = false;
   }
@@ -142,7 +152,7 @@
     }
     h.x = nx; h.y = ny; h.vida++;
     if(libre && h.vida % 14 === 0){ if(semillas.length < 6000) semillas.push([nx, ny]); else semillas[(Math.random()*6000) | 0] = [nx, ny]; }
-    if(h.vida > h.max || ny > alto || densidad[b] > maxDens*1.6) renacer(h);
+    if(h.vida > h.max || ny > alto || densidad[b] > tope(b)*1.6) renacer(h);
     return true;
   }
   function correr(pasos){ var n = 0; for(var s=0;s<pasos;s++){ for(var i=0;i<hifas.length;i++){ if(!hifas[i].quieta && avanzar(hifas[i])) n++; } } return n; }

@@ -18,3 +18,5 @@ section.container-fluid.theme-section.product-page,section.container-fluid.theme
 /* Bloques subidos por el script (tarjetas, fotos, botones con fondo) */
 .mc-red-encima{position:relative;z-index:2}
 .mc-red-z{z-index:2}
+/* Inicio: la cabecera "Cafés recién tostados" (z-index 2, mismo verde que su contenedor) dejaba un hueco sin red */
+#component-custom-code-97334 .mc-cafes-head{background-color:transparent}
