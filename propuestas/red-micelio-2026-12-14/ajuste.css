@@ -1,2 +1,6 @@
 /* Ajuste Micelio: la red pasa POR DETRÁS de tarjetas, fotos de producto y paneles (regla: nunca tapar producto) */
-.mc-card,.mc-acc,.mc-forma,.mc-guia__panel,.mc-guia__tabs,.product-block,.product-page__gallery,.product-gallery,.mc-ficha,.mc-cat__head,.mc-formas__t,.theme-section__title{position:relative;z-index:2}
+.mc-card,.mc-acc,.mc-forma,.mc-guia__panel,.mc-guia__tabs,.product-block,.product-page__gallery,.product-gallery,.mc-ficha{position:relative;z-index:2}
+/* Fichas de producto: la sección trae fondo #EEF0EC (igual al body) y, al subir a z-index 2, tapaba toda la red.
+   Se deja transparente (no cambia el color) y la foto del producto lleva fondo propio, porque su PNG es transparente. */
+section.container-fluid.theme-section.product-page,section.container-fluid.theme-section.mc-rec-sec{background-color:transparent}
+.product-gallery__picture,.product-gallery__thumbs img{background-color:#EEF0EC}
