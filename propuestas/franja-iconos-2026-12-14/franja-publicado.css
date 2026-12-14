@@ -1,0 +1,21 @@
+/* ===== FRANJA ICONOS 14 dic: tarjetas con gestos (opción C + B elegida por el dueño). Deshacer: borrar hasta FIN FRANJA ICONOS ===== */
+html body .mc-home-trust .mc-sa100__sello--2026{display:none!important}
+html body .mc-home-trust .mc-home-trust-grid{gap:16px!important}
+html body .mc-home-trust .mc-home-trust-item{background:rgba(238,240,236,.05);border:1px solid rgba(211,218,207,.18);border-radius:16px;padding:14px 18px!important;transition:transform .25s ease,border-color .25s ease,background .25s ease,box-shadow .25s ease}
+html body .mc-home-trust .mc-home-trust-icon,html body .mc-home-trust .mc-sa100__sello--2025{width:44px!important;height:44px!important;flex:0 0 44px!important;transition:transform .25s ease,box-shadow .25s ease}
+html body .mc-home-trust .mc-home-trust-icon{background:#A84A35!important;color:#fff!important}
+html body .mc-home-trust .mc-home-trust-icon svg{width:20px!important;height:20px!important}
+html body .mc-home-trust .mc-home-trust-link{gap:12px!important}
+html body .mc-home-trust .mc-home-trust-item:hover,html body .mc-home-trust .mc-home-trust-item:focus-within{transform:translateY(-3px);border-color:rgba(211,218,207,.45);background:rgba(238,240,236,.09);box-shadow:0 12px 24px -16px rgba(0,0,0,.6)}
+html body .mc-home-trust .mc-home-trust-item:hover .mc-home-trust-icon,html body .mc-home-trust .mc-home-trust-item:focus-within .mc-home-trust-icon{box-shadow:0 0 0 6px rgba(168,74,53,.2)}
+html body .mc-home-trust .mc-home-trust-item:nth-child(1):hover svg,html body .mc-home-trust .mc-home-trust-item:nth-child(1):active svg{animation:mcRuta .9s ease}
+html body .mc-home-trust .mc-home-trust-item:nth-child(2):hover svg,html body .mc-home-trust .mc-home-trust-item:nth-child(2):active svg{animation:mcSalto .7s ease}
+html body .mc-home-trust .mc-home-trust-item:nth-child(3):hover svg,html body .mc-home-trust .mc-home-trust-item:nth-child(3):active svg{animation:mcGiro .8s ease}
+html body .mc-home-trust .mc-home-trust-item:hover .mc-sa100__sello,html body .mc-home-trust .mc-home-trust-item:focus-within .mc-sa100__sello{transform:rotate(-8deg) scale(1.08)}
+@keyframes mcRuta{0%,100%{transform:none}40%{transform:translateX(5px)}70%{transform:translateX(-2px)}}
+@keyframes mcSalto{0%,100%{transform:none}35%{transform:translateY(-6px)}60%{transform:translateY(1px)}}
+@keyframes mcGiro{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@media (min-width:1200px){html body .mc-home-trust .mc-home-trust-grid{grid-template-columns:1fr 1.15fr .9fr 1.45fr!important}html body .mc-home-trust .mc-home-trust-title{white-space:nowrap}}
+@media (max-width:767.98px){html body .mc-home-trust .mc-home-trust-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}html body .mc-home-trust .mc-home-trust-item,html body .mc-home-trust .mc-home-trust-link{flex-direction:column;align-items:flex-start!important;gap:10px!important}html body .mc-home-trust .mc-home-trust-item{padding:14px!important}}
+@media (prefers-reduced-motion:reduce){html body .mc-home-trust *{animation:none!important;transition:none!important;transform:none!important}}
+/* ===== FIN FRANJA ICONOS 14 dic ===== */
