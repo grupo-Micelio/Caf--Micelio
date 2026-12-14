@@ -13,6 +13,7 @@ dialog.mc-fr[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.0
 .mc-fr__x{position:absolute;right:16px;top:16px;z-index:3;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#fff;color:#39433A;cursor:pointer;box-shadow:0 2px 10px rgba(57,67,58,.15)}
 .mc-fr__x svg{width:18px;height:18px}
 .mc-fr__k{margin:0 48px 6px 0;font:700 11px/1.3 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#667667}
+.mc-fr__t:focus{outline:none}
 .mc-fr__t{margin:0 48px 6px 0;font:700 30px/1.1 Lato,sans-serif;color:#39433A;letter-spacing:-.01em}
 .mc-fr__p{margin:0 0 18px;display:flex;align-items:baseline;gap:8px}
 .mc-fr__p b{font:800 24px/1 Lato,sans-serif;color:#A84A35}.mc-fr__p small{font:400 13px/1 Lato,sans-serif;color:#667667}
