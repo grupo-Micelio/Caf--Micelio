@@ -14,6 +14,7 @@
       im.className = 'mc-card__img2'; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.loading = 'lazy'; im.decoding = 'async';
       im.src = 'https://cdnx.jumpseller.com/micelio-cafe/image/' + id + '/resize/900/1200';
       var cs = getComputedStyle(img1); im.style.objectFit = cs.objectFit; im.style.objectPosition = cs.objectPosition;
+      if(cs.objectFit === 'contain'){ im.style.transformOrigin = cs.objectPosition; im.style.transform = 'scale(1.2)'; }   // el reverso viene con la bolsa más lejos
       a.appendChild(im);
       if(tactil && !quieto && io) io.observe(c);
     });
