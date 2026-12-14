@@ -23,6 +23,8 @@ body .mc-formas .mc-forma:active{transform:scale(.98)}
   body footer.footer .footer__wrapper>.footer__column:has(.footer__logo){order:-1;margin:0 0 22px}
   body footer.footer .footer__logo{max-height:52px;width:auto}
   /* contacto: dos botones y la dirección */
+  body footer.footer .mc-pie-contacto .footer__title,body footer.footer .mc-pie-legal .footer__title{display:none}
+  body footer.footer .mc-pie-contacto{margin-top:0}
   body footer.footer .mc-pie-contacto .footer__menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0}
   body footer.footer .mc-pie-contacto .footer__item{margin:0;padding:0}
   body footer.footer .mc-pie-contacto .footer__link{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:#fff;font:700 14px/1.2 Lato,sans-serif;text-decoration:none;transition:background-color .2s,border-color .2s}
