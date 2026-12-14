@@ -1,0 +1,2 @@
+/* Ajuste Micelio: la red pasa POR DETRÁS de tarjetas, fotos de producto y paneles (regla: nunca tapar producto) */
+.mc-card,.mc-acc,.mc-forma,.mc-guia__panel,.mc-guia__tabs,.product-block,.product-page__gallery,.product-gallery,.mc-ficha,.mc-cat__head,.mc-formas__t,.theme-section__title{position:relative;z-index:2}
