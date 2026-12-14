@@ -17,7 +17,7 @@ window.MC_REC=async function(P){
  A.forEach(function(s){if(cafes.indexOf(s)<0&&s!==actual)cafes.push(s)});
  var accs=recs.filter(function(s){return A.indexOf(s)<0});
  var old=d.querySelector('.mc-rec');if(old)old.remove();
- var n=P==='B'?cafes.length:3;cafes=cafes.slice(0,n);
+ var n=P==='B'?cafes.length:4;cafes=cafes.slice(0,n);
  var w=d.createElement('div');w.className='mc-rec mc-rec--'+P;
  var html='<section class="mc-cat mc-rec-cat"><div class="mc-cat__wrap"><div class="mc-cat__head mc-cat__head--fila mc-rec__head"><div><p class="mc-eyebrow">Sigue explorando</p><h2 class="mc-rec__t">También te puede gustar</h2></div>'+(P==='B'?'<div class="mc-rec__nav"><button type="button" class="mc-rec__btn" data-dir="-1" aria-label="Anterior"><i class="ph ph-arrow-left"></i></button><button type="button" class="mc-rec__btn" data-dir="1" aria-label="Siguiente"><i class="ph ph-arrow-right"></i></button></div>':'<a class="mc-rec__todo" href="/all">Ver todo el catálogo <i class="ph ph-arrow-right"></i></a>')+'</div><div class="mc-cat__grid mc-rec__grid">';
  cafes.forEach(function(s){var c=doc.querySelector('.mc-cat .mc-card[data-slug="'+s+'"]');if(c)html+=c.outerHTML});
