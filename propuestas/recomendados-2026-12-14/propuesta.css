@@ -16,6 +16,7 @@ body .mc-rec.mc-rec--B .mc-cat .mc-cat__grid.mc-rec__grid{display:grid!important
 .mc-rec--B .mc-rec__grid::-webkit-scrollbar{display:none}
 .mc-rec--B .mc-rec__grid>.mc-card{scroll-snap-align:start}
 body .mc-rec .mc-cat .mc-cat__grid>.mc-card{grid-row:auto!important;grid-column:auto!important}
+body .mc-rec.mc-rec--B .mc-cat .mc-cat__grid.mc-rec__grid{grid-template-rows:none!important;grid-auto-rows:auto!important}
 .mc-rec__nav{display:flex;gap:8px}
 .mc-rec__btn{width:44px;height:44px;border:1px solid rgba(57,67,58,.25);border-radius:50%;background:#fff;color:#39433A;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .2s,color .2s}
 .mc-rec__btn:hover{background:#39433A;color:#fff}
