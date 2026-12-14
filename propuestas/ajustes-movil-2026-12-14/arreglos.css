@@ -1,0 +1,23 @@
+/* ===== AJUSTES CELULAR 14 dic (ficha técnica, compartir, sello Geisha) ===== */
+/* 2 · "Ver ficha completa" como píldora redondeada (todas las pantallas) */
+body .mc-e-ficha .mc-e-ficha__link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:rgba(57,67,58,.08);color:#39433A;text-decoration:none;font:700 14.5px/1.2 Lato,sans-serif;transition:background-color .2s,color .2s}
+body .mc-e-ficha .mc-e-ficha__link:hover,body .mc-e-ficha .mc-e-ficha__link:focus-visible{background:#39433A;color:#fff}
+body .mc-e-ficha .mc-e-ficha__link span{transition:transform .2s}
+body .mc-e-ficha .mc-e-ficha__link:hover span{transform:translateX(3px)}
+/* 3 · "Compartir este producto" legible sobre fondo claro (todas las pantallas) */
+body .theme-share .theme-share__button.button--bordered{color:#39433A;border-color:rgba(57,67,58,.35);background:transparent}
+body .theme-share .theme-share__button.button--bordered:hover,body .theme-share .theme-share__button.button--bordered:focus-visible{color:#fff;border-color:#39433A;background:#39433A}
+@media (max-width:575.98px){
+  /* 1 · Ficha técnica: la imagen se desplaza junto con el texto */
+  body .mc-e-ficha[open]{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  body .mc-e-ficha .mc-e-ficha__img{flex:none}
+  body .mc-e-ficha .mc-e-ficha__txt{flex:none;overflow:visible;max-height:none}
+  body .mc-e-ficha .mc-e-ficha__pie{bottom:0}
+  body .mc-e-ficha .mc-e-ficha__x{position:sticky;top:12px;align-self:flex-end;flex:none;margin:12px 12px -56px 0}
+  body .mc-e-ficha .mc-e-ficha__link{width:100%}
+  /* 4 · Geisha en Inicio: solo el círculo 89 SCA sobre la foto */
+  body .mc-cat--home .mc-card .mc-card__tag{font-size:0;letter-spacing:0;gap:0;width:40px;height:40px;padding:3px;border-radius:50%;background:rgba(30,38,32,.9);top:10px;left:10px;display:flex;align-items:center;justify-content:center}
+  body .mc-cat--home .mc-card .mc-card__tag .mc-sello-mini{font-size:12px}
+  body .mc-cat--home .mc-card .mc-card__tag .mc-sello-mini small{font-size:6.5px}
+}
+/* ===== FIN AJUSTES CELULAR 14 dic ===== */
