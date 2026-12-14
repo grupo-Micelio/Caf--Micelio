@@ -11,7 +11,8 @@ html body .product-page .product-page__info>*{margin-bottom:0}
 html body .product-page .product-price{margin:6px 0 14px!important}
 html body .product-page .product-options__title{font:700 11px/1 Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#667667;margin:0 0 8px}
 html body .product-page .product-options__fieldset{margin:0 0 16px}
-html body .product-page .product-options__group{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+html body .product-page .product-options__group{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+html body .product-page .product-options__group>label{width:auto!important;max-width:none!important;flex:none!important}
 html body .product-page .mc-tam .product-options__group{grid-template-columns:repeat(3,1fr)}
 html body .product-page label.product-options__selector{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;padding:10px 6px!important;margin:0!important;border:1px solid #cfd4cb!important;border-radius:14px!important;background:#fff!important;color:#39433A!important;font:600 12.5px/1.2 Lato,sans-serif!important;text-transform:none!important;transition:border-color .2s,background .2s,transform .2s;cursor:pointer}
 html body .product-page label.product-options__selector::before{display:none!important}
@@ -38,7 +39,8 @@ html body .product-page .product-page__description{border:0!important;margin-top
 .mc-d-lead strong,.mc-d-lead b{font-weight:700}
 html body .product-page .mc-ficha-head .mc-ficha-eyebrow,html body .product-page .mc-ficha-head h3{display:none!important}
 html body .product-page .mc-ficha-head{position:absolute;margin:0!important}
-.mc-sello-h1{display:inline-flex;vertical-align:middle;margin-left:14px;transform:scale(.72);transform-origin:left center}
+.mc-sello-h1{display:inline-flex!important;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;margin-left:14px;width:58px;height:58px;border-radius:50%;background:#39433A;color:#fff;position:relative;top:-4px}
+.mc-sello-h1 b{font:800 19px/1 Lato,sans-serif;color:#fff}.mc-sello-h1 small{font:700 7px/1.2 Lato,sans-serif;letter-spacing:.1em;color:#dfe3db;margin-top:2px}
 html body .product-page .mc-ficha-notas{margin:0 0 16px!important}
 html body .product-page .mc-ficha-frescura{margin-top:16px!important;padding:12px 16px!important}
 .mc-d-extra{margin:10px 0 0;border-top:1px solid #dfe3db;padding-top:8px}
@@ -94,7 +96,7 @@ html body .product-page .mc-rec-solo details.mc-ficha-recetas>summary{display:no
  .mc-ruta{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;margin-right:-16px;padding-right:16px}
  .mc-ruta li{flex:0 0 26%;scroll-snap-align:start}
  .mc-ruta::before{left:12%;right:0}
- .mc-sello-h1{transform:scale(.6)}
+ .mc-sello-h1{width:46px;height:46px;margin-left:10px}.mc-sello-h1 b{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.mc-mol-ic .g,.mc-bolsa-ic,.mc-tabs [role=tabpanel]{animation:none!important}label.product-options__selector,.mc-ruta i{transition:none!important}}
 `;
@@ -155,6 +157,7 @@ if(sello&&h1){var c=sello.cloneNode(true);c.classList.add('mc-sello-h1');h1.appe
 if(!ficha)return;
 var notas=body.querySelector('.mc-ficha-notas'),perfil=body.querySelector('.mc-ficha-perfil'),tabla=body.querySelector('.mc-ficha-tabla'),recs=[].slice.call(body.querySelectorAll('details.mc-ficha-recetas')),frescura=body.querySelector('.mc-ficha-frescura');
 var ebRec=[].slice.call(body.querySelectorAll('p.mc-ficha-eyebrow')).filter(function(e){return /prepar/i.test(e.textContent)})[0];
+if(lead&&lead.parentNode!==ficha&&ficha!==body)ficha.prepend(lead);
 if(notas&&lead)lead.after(notas);
 var fila={};if(tabla)tabla.querySelectorAll('tr').forEach(function(tr){var k=tr.querySelector('th'),v=tr.querySelector('td');if(k&&v)fila[k.textContent.trim().toLowerCase()]=v.textContent.trim()});
 var per={};if(perfil)perfil.querySelectorAll('div').forEach(function(x){var k=x.querySelector('dt'),v=x.querySelector('dd');if(k&&v)per[k.textContent.trim().toLowerCase()]=v.textContent.trim()});
