@@ -75,7 +75,9 @@ html body .product-page .mc-tabs .mc-ficha-eyebrow{display:none!important}
 .mc-mas[open]>summary::after{transform:rotate(45deg)}
 .mc-mas>div{padding:0 0 14px}
 html body .product-page .mc-mas .mc-ficha-eyebrow{margin-top:12px!important}
-.mc-ruta{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:4px 0 18px;padding:0;list-style:none}
+html body .product-page ol.mc-ruta{position:relative;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px;margin:6px 0 18px!important;padding:0!important;list-style:none!important}
+html body .product-page ol.mc-ruta>li{margin:0!important;padding:0!important;list-style:none!important;width:auto!important}
+html body .product-page ol.mc-ruta>li::before,html body .product-page ol.mc-ruta>li::marker{content:none!important}
 .mc-ruta::before{content:"";position:absolute;left:10%;right:10%;top:21px;border-top:1.5px dashed #9CA195}
 .mc-ruta li{position:relative;text-align:center;font:400 12px/1.3 Lato,sans-serif;color:#515E52}
 .mc-ruta i{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 8px;border-radius:50%;background:#39433A;color:#fff;font-style:normal;transition:transform .3s,background .3s}
@@ -95,8 +97,8 @@ html body .product-page .mc-rec-solo details.mc-ficha-recetas>summary{display:no
  html body .product-page label.product-options__selector{min-height:68px;font-size:11.5px!important;border-radius:12px!important}
  .mc-mol-ic{width:32px;height:32px}
  .mc-vist{grid-template-columns:repeat(2,1fr)}
- .mc-ruta{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;margin-right:-16px;padding-right:16px}
- .mc-ruta li{flex:0 0 26%;scroll-snap-align:start}
+ html body .product-page ol.mc-ruta{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;margin-right:-16px!important;padding-right:16px!important;scrollbar-width:none}
+ html body .product-page ol.mc-ruta>li{flex:0 0 28%;scroll-snap-align:start}
  .mc-ruta::before{left:12%;right:0}
  .mc-sello-h1{width:46px;height:46px;margin-left:10px}.mc-sello-h1 b{font-size:15px}
 }
@@ -108,8 +110,8 @@ var st=d.createElement('style');st.id='mc-fichas-prop';st.textContent=css;d.head
 function dots(n,r,seed){var s='',k=seed;for(var i=0;i<n;i++){k=(k*9301+49297)%233280;var v=k/233280;k=(k*9301+49297)%233280;var u=k/233280;var y=13+Math.sqrt(v)*15;var half=(y-11)*0.85+1.5;var x=17+(u*2-1)*half;s+='<circle class="g" style="animation-delay:'+(i*25)+'ms" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'"/>'}return s}
 function chunks(){var pts=[[8,26],[17,27],[25,23],[12,18],[21,16],[27,11],[10,10]],s='';pts.forEach(function(p,i){s+='<path class="g" style="animation-delay:'+(i*40)+'ms" d="M'+(p[0]-3)+' '+p[1]+'l2-3 3.5 .5 1.2 3-2.4 2.6-3.4-.6z"/>'});return s}
 var MOL={
- fino:{svg:dots(34,.75,7),hint:'Espresso y moka'},
- medio:{svg:dots(16,1.35,3),hint:'V60, Chemex y AeroPress'},
+ fino:{svg:dots(40,.95,7),hint:'Espresso y moka'},
+ medio:{svg:dots(18,1.6,3),hint:'V60, Chemex y AeroPress'},
  grueso:{svg:chunks(),hint:'Prensa francesa'},
  grano:{svg:'<g class="g"><ellipse cx="17" cy="19" rx="7.5" ry="10.5" transform="rotate(28 17 19)"/></g><path class="ln" style="stroke:#fff;stroke-width:1.6" d="M12.5 11.5c4 3 1.5 7.5 4.5 9.5s1.8 6.5 4.6 7.6"/>',hint:'Muélelo en casa justo antes de preparar'}
 };
