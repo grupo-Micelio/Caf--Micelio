@@ -17,5 +17,6 @@ body .mc-cat .mc-card .mc-e-mini__img{width:24px!important;height:24px!important
 body .mc-cat .mc-card .mc-e-mini__txt{font-size:11.5px!important}
 body .mc-cat .mc-card .mc-e-pie{margin-top:0!important}
 }
+@media (min-width:576px){body .mc-cat .mc-card .mc-e-mini{align-self:flex-start!important;justify-content:flex-start}}
 @media (prefers-reduced-motion:reduce){body .mc-cat .mc-card .mc-e-mini{transition:none}}
 /* ===== FIN FICHA TÉCNICA PÍLDORA 14 dic ===== */
