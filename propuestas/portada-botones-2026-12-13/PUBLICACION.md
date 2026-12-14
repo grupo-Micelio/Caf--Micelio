@@ -1,4 +1,4 @@
-# Portada: botones del catálogo — PUBLICADO 14-dic-2026 (~00:00–00:15 Chile)
+# Portada: botones del catálogo — PUBLICADO 13-dic-2026 ~21:00–21:15 Chile (14-dic 00:00–00:15 UTC)
 OK del dueño: "perfecto vamos con el cambio." (solo botones; el fondo del panel principal sigue sin elegir).
 
 ## Qué cambió en Beer (996583)
@@ -26,12 +26,12 @@ La vitrina nativa vuelve a verse sola al quitar el CSS.
 
 Nota: la vitrina de portada es una copia escrita a mano de 18819. Un café nuevo hay que sumarlo en ambos.
 
-## 14-dic ~00:45 Chile: franja de confianza solo con títulos (pedido del dueño en comentarios sobre la lámina 390)
+## 13-dic ~21:45 Chile (00:45 UTC): franja de confianza solo con títulos (pedido del dueño en comentarios sobre la lámina 390)
 layout.liquid, justo antes de "FIN PORTADA BOTONES 14 dic":
 `html body .mc-home-trust .mc-home-trust-sub{display:none!important}`
 Oculta los subtextos (Bluexpress, Los Tilos 669, Webpay, "Puesto #33 en 2025 · #37 en 2026") en todos los tamaños. El HTML sigue en custom-code-97334. Deshacer: borrar esa línea.
 
-## 14-dic ~00:50 Chile: guía sin antetítulo ni subtextos + "Ficha técnica" alineada en celular (comentarios del dueño)
+## 13-dic ~21:50 Chile (00:50 UTC): guía sin antetítulo ni subtextos + "Ficha técnica" alineada en celular (comentarios del dueño)
 Antes de "FIN PORTADA BOTONES 14 dic":
 - `html body .mc-guia .mc-home-eyebrow, .mc-guia .mc-home-desc, .mc-guia .mc-guia__intro p {display:none!important}` (todas las versiones; también oculta "Perfil de taza").
 - `@media (max-width:767.98px){ .mc-cat--home .mc-card__n{min-height:40.8px} }` (nombres de 2 líneas como Geisha no bajan su "Ficha técnica").
