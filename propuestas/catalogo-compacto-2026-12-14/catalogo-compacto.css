@@ -1,0 +1,17 @@
+/* ===== CATÁLOGO COMPACTO 14 dic (tarjetas de 2 columnas en celular). Deshacer: borrar este bloque ===== */
+@media (max-width:575.98px){
+body .mc-cat .mc-card .mc-card__img{aspect-ratio:1/1!important;height:auto!important}
+body .mc-cat .mc-card .mc-card__img img{object-position:50% 62%}
+body .mc-cat .mc-card .mc-card__body{padding:10px 10px 12px;gap:8px}
+body .mc-cat .mc-card .mc-e-cab{gap:6px;justify-content:flex-start!important;min-height:0!important}
+body .mc-cat .mc-card .mc-card__n{font-size:15.5px;line-height:1.2;min-height:0!important}
+body .mc-cat .mc-card .mc-e-sub{margin-top:2px;font-size:12px}
+body .mc-cat .mc-card .mc-e-mini{gap:6px;padding:0}
+body .mc-cat .mc-card .mc-e-mini__img{width:26px;height:26px}
+body .mc-cat .mc-card .mc-e-mini__txt{font-size:11.5px}
+body .mc-cat .mc-card .mc-e-chips{gap:4px;max-height:22px;overflow:hidden}
+body .mc-cat .mc-card .mc-e-chips li{padding:3px 8px;font-size:11px;line-height:16px}
+body .mc-cat .mc-card .mc-e-pie{padding-top:8px;gap:8px}
+body .mc-cat .mc-card .mc-e-agregar{min-height:38px;height:38px;font-size:14px}
+}
+/* ===== FIN CATÁLOGO COMPACTO 14 dic ===== */
