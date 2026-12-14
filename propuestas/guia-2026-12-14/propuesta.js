@@ -40,11 +40,8 @@ var css=
 var v={
 A:'',
 B:
-'.mc-g2--B .mc-guia__panel{background:#F4F1EA!important;color:'+G+'!important;border:1px solid rgba(57,67,58,.1)}'+
-'.mc-g2--B .mc-guia__panel h3,.mc-g2--B .mc-guia__panel p{color:'+G+'!important}.mc-g2--B .mc-guia__metodos li{border-color:rgba(57,67,58,.3)!important;color:'+G+'!important}'+
-'.mc-g2--B .mc-guia__panel::before,.mc-g2--B .mc-guia__panel::after{opacity:.25}'+
 '.mc-g2--B .mc-card__img{position:relative}'+
-'.mc-g2--B .mc-g2-rueda{position:absolute;inset:0;background:#F7F5F0 center/86% no-repeat;transition:opacity .45s,transform .45s;z-index:2}'+
+'.mc-g2--B .mc-g2-rueda{position:absolute;inset:0;background:#F7F5F0 center/86% no-repeat;transition:opacity .45s,transform .45s;z-index:1}.mc-g2--B .mc-card__img>*:not(img):not(.mc-g2-rueda){position:relative;z-index:3}'+
 '.mc-g2--B .mc-card:hover .mc-g2-rueda,.mc-g2--B .mc-card:focus-within .mc-g2-rueda{opacity:0;transform:scale(1.06)}',
 C:
 '.mc-g2--C .mc-g2-cat{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;scrollbar-width:none;border-radius:16px}.mc-g2--C .mc-g2-cat::-webkit-scrollbar{display:none}'+
