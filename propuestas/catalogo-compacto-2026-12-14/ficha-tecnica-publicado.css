@@ -1,0 +1,21 @@
+/* ===== FICHA TÉCNICA PÍLDORA 14 dic (tarjetas del catálogo /all e Inicio, todas las pantallas). Deshacer: borrar este bloque ===== */
+body .mc-cat .mc-card .mc-e-cab{display:contents!important}
+body .mc-cat .mc-card .mc-e-mini{order:1;margin-top:auto!important;align-self:stretch!important;display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:8px!important;width:auto!important;min-height:0;border:0!important;border-radius:999px!important;padding:4px 14px 4px 4px!important;background:rgba(57,67,58,.08)!important;color:#39433A!important;text-decoration:none;cursor:pointer;transition:background .2s,transform .15s}
+body .mc-cat .mc-card .mc-e-mini:hover{background:rgba(57,67,58,.14)!important}
+body .mc-cat .mc-card .mc-e-mini:active{transform:scale(.98)}
+body .mc-cat .mc-card .mc-e-mini:focus-visible{outline:2px solid #A84A35;outline-offset:2px}
+body .mc-cat .mc-card .mc-e-mini__img{width:28px!important;height:28px!important;flex:none;margin:0!important}
+body .mc-cat .mc-card .mc-e-mini__txt{display:inline-flex!important;align-items:center;margin:0!important;text-decoration:none!important;border:0!important;font-size:13px!important;font-weight:700!important;letter-spacing:.02em;white-space:nowrap;color:inherit!important}
+body .mc-cat .mc-card .mc-e-mini__txt::after{content:"›";margin-left:6px;font-size:16px;line-height:1;opacity:.6}
+body .mc-cat .mc-card--reserva .mc-e-mini{background:rgba(255,255,255,.12)!important;color:#fff!important}
+body .mc-cat .mc-card--reserva .mc-e-mini:hover{background:rgba(255,255,255,.2)!important}
+body .mc-cat .mc-card .mc-e-pie{order:2;margin-top:10px!important}
+body .mc-cat .mc-card .mc-e-q{order:3}
+@media (max-width:575.98px){
+body .mc-cat .mc-card .mc-e-mini{padding:3px 12px 3px 3px!important;gap:7px!important}
+body .mc-cat .mc-card .mc-e-mini__img{width:24px!important;height:24px!important}
+body .mc-cat .mc-card .mc-e-mini__txt{font-size:11.5px!important}
+body .mc-cat .mc-card .mc-e-pie{margin-top:0!important}
+}
+@media (prefers-reduced-motion:reduce){body .mc-cat .mc-card .mc-e-mini{transition:none}}
+/* ===== FIN FICHA TÉCNICA PÍLDORA 14 dic ===== */
