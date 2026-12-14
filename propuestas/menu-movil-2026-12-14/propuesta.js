@@ -23,7 +23,7 @@ m.querySelectorAll('a.sidebar-accordion__button').forEach(function(a){
 });
 var body=m.querySelector('.offcanvas-body');
 var cafes=[['micorriza','Micorriza'],['manzanares','Manzanares'],['gaseke-a1','Gaseke'],['huila-natural','Huila'],['la-secreta-decaf','La Secreta'],['geisha-montana-azul','Geisha']];
-var pie='<div class="mc-mm-x mc-mm-pie"><p class="mc-mm-dato"><span class="mc-mm-punto"></span>Abierto hoy · 08:00–21:00</p><p class="mc-mm-dir">Los Tilos 669, Puerto Varas</p><a class="mc-mm-cta" href="/cafes">Elegir tu café</a></div>';
+var pie='<div class="mc-mm-x mc-mm-pie"><p class="mc-mm-dato"><span class="mc-mm-punto"></span>Todos los días · 08:00–21:00</p><p class="mc-mm-dir">Los Tilos 669, Puerto Varas</p><a class="mc-mm-cta" href="/cafes">Elegir tu café</a></div>';
 if(P==='A') body.insertAdjacentHTML('beforeend',pie);
 if(P==='B'){ m.insertAdjacentHTML('afterbegin','<span class="mc-mm-x mc-mm-asa" aria-hidden="true"></span>'); body.insertAdjacentHTML('beforeend','<div class="mc-mm-x mc-mm-pie"><a class="mc-mm-cta" href="/cafes">Elegir tu café</a><p class="mc-mm-dir">Los Tilos 669, Puerto Varas · 08:00–21:00</p></div>'); }
 if(P==='C'){ var s='<div class="mc-mm-x mc-mm-cafes"><p class="mc-mm-tit">Nuestros cafés</p><div class="mc-mm-fila">'; cafes.forEach(function(c,k){s+='<a href="/'+c[0]+'" style="--i:'+(k+4)+'"><span class="mc-mm-bola">'+c[1].charAt(0)+'</span>'+c[1]+'</a>';}); s+='</div></div>'; body.insertAdjacentHTML('beforeend',s); }
@@ -60,7 +60,7 @@ B:
 '.mc-mm--B .offcanvas-body{padding:8px 18px calc(18px + env(safe-area-inset-bottom))}'+
 '.mc-mm--B .sidebar-accordion{display:grid;grid-template-columns:1fr 1fr;gap:10px}'+
 '.mc-mm--B .sidebar-accordion__item--level1{border:0!important;margin:0!important}'+
-'.mc-mm--B .sidebar-accordion__button{flex-direction:column;align-items:flex-start!important;justify-content:space-between;gap:18px;min-height:96px;background:#fff;border-radius:16px;padding:16px!important;color:'+G+'!important;font-size:14px!important;font-weight:700!important;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 1px 0 rgba(57,67,58,.08);transition:transform .2s,background .2s}'+
+'.mc-mm--B .sidebar-accordion__button{flex-direction:column;align-items:flex-start!important;justify-content:space-between;gap:18px;min-height:96px;background:#fff!important;border-radius:16px;padding:16px!important;color:'+G+'!important;font-size:14px!important;font-weight:700!important;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 1px 0 rgba(57,67,58,.08);transition:transform .2s,background .2s}'+
 '.mc-mm--B .sidebar-accordion__button:active{transform:scale(.97);background:#e3e7df}'+
 '.mc-mm--B .mc-mm-ic{width:28px;height:28px;color:'+T+'}'+
 '.mc-mm--B .mc-mm-pie{margin-top:14px}.mc-mm--B .mc-mm-dir{text-align:center;margin:10px 0 0;font-size:12.5px;color:#667667}',
@@ -75,8 +75,8 @@ C:
 '.mc-mm-cafes{margin-top:14px}.mc-mm-tit{margin:0 0 10px;color:#9CA195;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}'+
 '.mc-mm-fila{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}.mc-mm-fila::-webkit-scrollbar{display:none}'+
 '.mc-mm-fila a{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:6px;width:64px;color:'+C+';font-size:11.5px;text-decoration:none;text-align:center}'+
-'.mc-mm-bola{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#515E52;border:1.5px solid rgba(238,240,236,.35);font-weight:900;font-size:20px;transition:transform .2s}'+
-'.mc-mm-fila a:active .mc-mm-bola{transform:scale(.92);background:'+T+'}'
+'.mc-mm-bola{width:52px;height:52px;border-radius:50%;background-color:#EEF0EC;background-size:100%;background-position:center;background-repeat:no-repeat;border:2px solid rgba(238,240,236,.5);transition:transform .2s}'+
+'.mc-mm-fila a:active .mc-mm-bola{transform:scale(.92);border-color:'+T+'}'
 };
 var st=document.createElement('style'); st.id='mc-mm-css'; st.textContent=base+css[P]; document.head.appendChild(st);
 })();
