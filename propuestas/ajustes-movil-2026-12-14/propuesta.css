@@ -16,11 +16,11 @@ body .mc-formas .mc-forma:active{transform:scale(.98)}
 
 /* ===== PIE CELULAR 14 dic (solo ≤767 px) ===== */
 @media (max-width:767.98px){
-  body footer.footer .footer__container{padding-top:32px;padding-bottom:24px}
+  body footer.footer .footer__container{padding-top:20px;padding-bottom:24px}
   body footer.footer .footer__wrapper>.footer__column .footer__content{margin:0;padding:0}
   body footer.footer .footer__wrapper{display:flex;flex-direction:column;align-items:center;gap:0}
-  body footer.footer .footer__wrapper>.footer__column{width:100%;padding:0}
-  body footer.footer .footer__wrapper>.footer__column:has(.footer__logo){order:-1;margin-bottom:22px}
+  body footer.footer .footer__wrapper>.footer__column{width:100%;padding:0 16px}
+  body footer.footer .footer__wrapper>.footer__column:has(.footer__logo){order:-1;margin:0 0 22px}
   body footer.footer .footer__logo{max-height:52px;width:auto}
   /* contacto: dos botones y la dirección */
   body footer.footer .mc-pie-contacto .footer__menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0}
