@@ -34,7 +34,8 @@ label:has(input:checked) .mc-bolsa-ic{animation:mcBolsa .5s ease both}
 .mc-mol-hint svg{flex:none;color:#A84A35}
 html body .product-page .product-page__subtitle{display:none!important}
 html body .product-page .product-page__description{border:0!important;margin-top:4px!important;padding-top:0!important}
-html body .product-page .product-form,html body .product-page .product-page__info form{margin-bottom:18px!important}
+html body .product-page product-form.product-form{margin-bottom:0!important}
+html body .product-page .product-page__body>.mc-ficha{margin-top:0!important}
 .mc-d-dup,.mc-d-vacio{display:none!important}
 .mc-d-lead{font:400 17px/1.55 Lato,sans-serif!important;color:#39433A!important;margin:0 0 14px!important}
 .mc-d-lead strong,.mc-d-lead b{font-weight:700}
@@ -104,7 +105,7 @@ html body .product-page .mc-rec-solo details.mc-ficha-recetas>summary{display:no
 var st=d.createElement('style');st.id='mc-fichas-prop';st.textContent=css;d.head.appendChild(st);
 
 /* ---- íconos ---- */
-function dots(n,r,seed){var s='',k=seed;for(var i=0;i<n;i++){k=(k*9301+49297)%233280;var x=5+(k/233280)*24;k=(k*9301+49297)%233280;var y=9+(k/233280)*19;s+='<circle class="g" style="animation-delay:'+(i*25)+'ms" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'"/>'}return s}
+function dots(n,r,seed){var s='',k=seed;for(var i=0;i<n;i++){k=(k*9301+49297)%233280;var v=k/233280;k=(k*9301+49297)%233280;var u=k/233280;var y=28-Math.sqrt(v)*15;var half=(y-12)*0.95+2;var x=17+(u*2-1)*half;s+='<circle class="g" style="animation-delay:'+(i*25)+'ms" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'"/>'}return s}
 function chunks(){var pts=[[8,26],[17,27],[25,23],[12,18],[21,16],[27,11],[10,10]],s='';pts.forEach(function(p,i){s+='<path class="g" style="animation-delay:'+(i*40)+'ms" d="M'+(p[0]-3)+' '+p[1]+'l2-3 3.5 .5 1.2 3-2.4 2.6-3.4-.6z"/>'});return s}
 var MOL={
  fino:{svg:dots(34,.75,7),hint:'Espresso y moka'},
