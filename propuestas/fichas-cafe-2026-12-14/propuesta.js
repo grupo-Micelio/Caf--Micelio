@@ -5,6 +5,7 @@ var P=(window.MC_PROP||'A').toUpperCase(), d=document;
 var css=`
 /* ---- común ---- */
 html body:has(.product-page) #theme-section-breadcrumbs{display:none!important}
+html body .product-page product-attributes.product-attributes{display:none!important}
 html body .product-page{padding-top:28px!important;padding-bottom:40px!important}
 @media (min-width:768px){html body .product-page .product-gallery{position:sticky;top:104px;align-self:flex-start}}
 html body .product-page .product-page__info>*{margin-bottom:0}
