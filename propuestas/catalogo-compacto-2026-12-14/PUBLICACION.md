@@ -23,3 +23,4 @@ Resultado: la tarjeta de café a 390 px baja de ~522 a ~370 px (−30%), en /all
 - En celular la píldora mide lo mismo que Agregar (147 px a 390). En computador ocupa todo el ancho de la tarjeta.
 - Sigue abriendo la ficha emergente (dialog .mc-e-ficha), verificado en vivo.
 - Respaldo: activo respaldo-layout-2026-12-14-ficha-pildora.txt (305.756 car.). El layout quedó con 307.919 car. Para deshacer, borrar el bloque.
+- 02:05 ajuste ("no tan largo, acórtalo para web"): desde 576 px la píldora usa el largo de su texto (align-self:flex-start), en el mismo lugar. En celular sigue del ancho de Agregar. El layout quedó con 308.038 car.
