@@ -1,0 +1,11 @@
+
+/* MICELIO-UX: red de micelio */
+#micelio-red{position:absolute;left:0;top:0;width:100%;height:0;z-index:1;pointer-events:none;overflow:hidden}
+#micelio-red canvas{position:absolute;left:0;display:block}
+body{position:relative}
+/* Orden de capas: fondos de las secciones → red de micelio → contenido.
+   Solo se suben los contenedores del contenido (no las secciones con fondo, o taparían la red).
+   Si algún texto o botón queda bajo las líneas, agrégale la clase "micelio-encima". */
+.micelio-encima,
+.container, .container-fluid{position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){ #micelio-red{opacity:.8} }
