@@ -5,8 +5,10 @@ body .mc-e-ficha .mc-e-ficha__link:hover,body .mc-e-ficha .mc-e-ficha__link:focu
 body .mc-e-ficha .mc-e-ficha__link span{transition:transform .2s}
 body .mc-e-ficha .mc-e-ficha__link:hover span{transform:translateX(3px)}
 /* 3 · "Compartir este producto" legible sobre fondo claro (todas las pantallas) */
-body .theme-share .theme-share__button.button--bordered{color:#39433A;border-color:rgba(57,67,58,.35);background:transparent}
-body .theme-share .theme-share__button.button--bordered:hover,body .theme-share .theme-share__button.button--bordered:focus-visible{color:#fff;border-color:#39433A;background:#39433A}
+body .theme-share .theme-share__button.button--bordered,body .theme-share .theme-share__button.button--bordered *{color:#39433A!important;-webkit-text-fill-color:#39433A}
+body .theme-share .theme-share__button.button--bordered{border-color:rgba(57,67,58,.35)!important;background:transparent!important}
+body .theme-share .theme-share__button.button--bordered:hover,body .theme-share .theme-share__button.button--bordered:focus-visible{border-color:#39433A!important;background:#39433A!important}
+body .theme-share .theme-share__button.button--bordered:hover,body .theme-share .theme-share__button.button--bordered:hover *,body .theme-share .theme-share__button.button--bordered:focus-visible,body .theme-share .theme-share__button.button--bordered:focus-visible *{color:#fff!important;-webkit-text-fill-color:#fff}
 @media (max-width:575.98px){
   /* 1 · Ficha técnica: la imagen se desplaza junto con el texto */
   body .mc-e-ficha[open]{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
