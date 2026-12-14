@@ -29,3 +29,7 @@ Pedido del dueño (19:37): "perfecto vamos con los cambios y subelos a producci�
 - Arreglo (= ajuste-geisha.css), dentro del bloque CSS, justo antes de "FIN CATÁLOGO BOTONES 13 dic": el sello pasa sobre la foto (en celular, solo el círculo 89 SCA), el nombre va al mismo tamaño que el resto y en celular todos los nombres reservan dos líneas. Solo para /all y /cafes (`.mc-cat:not(.mc-cat--home)`); la portada tiene su propio ajuste, que hizo el otro hilo.
 - Verificado en /all y /cafes a 1920, 820 y 390: nombre, notas y precio de Geisha a la misma altura que las otras tarjetas, sin scroll horizontal.
 - Deshacer: borrar ese sub-bloque "Ajuste 13 dic noche: tarjeta Geisha".
+
+## Ajuste 13-dic ~22:00 (celular, comentarios del dueño)
+- Sello 89 SCA más chico (círculo de 34 px sobre fondo redondo de 40 px), alineado con el borde del texto. "CLP · 250 g" en la misma línea del precio y más chico (precio 17 px bajo 400 px de ancho).
+- = ajuste-celular-precio-sello.css, sub-bloque "Ajuste 13 dic 22:00" antes de "FIN CATÁLOGO BOTONES 13 dic". Verificado en /all y /cafes a 390, 360 y 1920 (escritorio sin cambios). Deshacer: borrar ese sub-bloque.
