@@ -50,3 +50,14 @@ Deshacer: borrar el bloque PANEL BOLSAS y las dos líneas de precarga; borrar la
 - Tarjetas con ícono terracota que se elevan al pasar; gestos: camión avanza, pin salta, tarjeta gira, sello se inclina. Solo sello 2025 (el 2026 oculto por CSS). Sello de 44 px como los íconos, títulos con el mismo interlineado y en una línea desde 1200 px. Celular: grilla 2×2. Sin movimiento con prefers-reduced-motion.
 - El sello ya enlazaba a /nosotros (sin cambio).
 Deshacer: borrar el bloque FRANJA ICONOS.
+
+## Panel principal "Del bosque a tu taza" (opción A, casa azul) — PUBLICADO 14-dic ~00:45 Chile
+Pedido del dueño: "Aplica el A" (tras "Cuadra la foto." y "menten el logo no cambies nada de arriba.").
+- Activos nuevos del tema: mc-panel-bosque.webp (DSC02768), mc-panel-tueste.webp y mc-panel-tueste-m.webp (DSC03426), mc-panel-taza.webp (DSC03297). Fuente: Micelio Website\Fotos casa azul.
+- layout.liquid: el bloque "PANEL BOLSAS 14 dic" se reemplazó por "PANEL CASA AZUL 14 dic" … "FIN PANEL CASA AZUL 14 dic" (código en propuestas/panel-casa-azul-2026-12-14/panel-casa-azul.css, con MC_* = `{{ 'mc-panel-*.webp' | asset }}`). La precarga en </head> (template == 'home') ahora carga tueste y bosque (escritorio) y tueste-m (celular).
+- Ajuste tras ver en vivo: a 1920 el antetítulo rozaba la bolsa; la posición 49% de la foto del bosque quedó solo desde 2200 px.
+- Editor visual, slide-02772: título "Café de especialidad tostado con intención" (antes en mayúsculas). Antetítulo, bajada y botón sin cambios.
+- Barra superior y logo sin cambios.
+- Verificado en vivo: 2560, 1920, 1366 y 390 sin scroll horizontal. Captura: 13-panel-casa-azul-A-publicado.jpg.
+- Respaldo: activo respaldo-layout-2026-12-14-casa-azul.txt (layout completo antes del cambio).
+- Deshacer: restaurar layout desde ese respaldo (vuelve el díptico de bolsas, cuyos activos mc-panel-bolsas*.webp siguen en el tema) y volver el título a "CAFÉ DE ESPECIALIDAD TOSTADO CON INTENCIÓN".

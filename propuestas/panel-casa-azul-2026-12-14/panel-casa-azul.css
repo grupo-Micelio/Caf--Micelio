@@ -19,7 +19,7 @@ html body #slide-slide-02772 .theme-slider__image-container::before,html body #s
 html body #slide-slide-02772 .theme-slider__image-container::before{content:"01 · Bosque";left:22px}
 html body #slide-slide-02772 .theme-section__overlay::before{content:"02 · Tueste";left:22px}
 html body #slide-slide-02772 .theme-slider__image-container::after{content:"03 · Taza";left:calc((100% - 8px) / 3 * 2 + 8px + 22px)}
-@media (min-width:1800px){html body #slide-slide-02772 .theme-slider__gallery::before{background-position:50% 49%}html body #slide-slide-02772 .theme-slider__gallery::after{background-position:50% 58%}}
+@media (min-width:1800px){html body #slide-slide-02772 .theme-slider__gallery::after{background-position:50% 58%}}@media (min-width:2200px){html body #slide-slide-02772 .theme-slider__gallery::before{background-position:50% 49%}}
 @media (max-width:767.98px){
 html body #slide-slide-02772 .theme-slider__gallery::before,html body #slide-slide-02772 .theme-slider__gallery::after,html body #slide-slide-02772 .theme-slider__image-container::before,html body #slide-slide-02772 .theme-slider__image-container::after,html body #slide-slide-02772 .theme-section__overlay::before{display:none}
 html body #slide-slide-02772 .theme-section__overlay{left:0!important;width:100%!important;background-image:url(MC_TUESTE_M);background-position:50% 55%}
