@@ -23,7 +23,7 @@
   var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CH = 900, BANDA = 60, PASO = 2.4;
   var tramos = [], hifas = [], semillas = [], densidad = [], oscuros = [];
-  var inicio = 0, W = 0, alto = 0, RES = 1, maxDens = 0, limite = 0, anchoPrevio = 0;
+  var zonas = [], inicio = 0, W = 0, alto = 0, RES = 1, maxDens = 0, limite = 0, anchoPrevio = 0;
 
   function $$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
   function luz(c){ var m = c.match(/[\d.]+/g); if(!m) return -1; if(m.length > 3 && +m[3] === 0) return -1; return (.299*m[0] + .587*m[1] + .114*m[2]) / 255; }
@@ -61,7 +61,14 @@
       if(!tiene || cs.position === 'fixed' || cs.position === 'sticky') return;
       el.classList.add(cs.position === 'static' ? 'mc-red-encima' : (cs.zIndex === 'auto' ? 'mc-red-z' : 'mc-red-ok'));
     });
+    zonas = [];
+    $$('.mc-red-encima, .mc-red-z, .mc-red-ok').forEach(function(el){
+      var r = el.getBoundingClientRect(); if(!r.width || !r.height) return;
+      var z = [r.left - 3, r.top + scrollY - 3, r.right + 3, r.bottom + scrollY + 3];
+      for(var k = franja(z[1]); k <= franja(z[3]); k++){ (zonas[k] = zonas[k] || []).push(z); }
+    });
   }
+  function enZona(x, y){ var l = zonas[franja(y)]; if(!l) return false; for(var i=0;i<l.length;i++){ var z = l[i]; if(x >= z[0] && x <= z[2] && y >= z[1] && y <= z[3]) return true; } return false; }
   var esperaLimpiar = 0;
   function limpiarLuego(){ clearTimeout(esperaLimpiar); esperaLimpiar = setTimeout(limpiar, 300); }
 
@@ -85,7 +92,7 @@
     semillas = []; hifas = [];
     medirInicio();
     var n = Math.min(AJUSTES.hifas, Math.round(W / 11));
-    for(var i=0;i<n;i++) hifas.push(nuevaHifa(Math.random()*W, inicio + Math.random()*10, Math.PI/2 + (Math.random() - .5)*1.4));
+    for(var i=0;i<n;i++) hifas.push(nuevaHifa(Math.random()*W, inicio + 1 + Math.random()*10, Math.PI/2 + (Math.random() - .5)*1.0));
     leerFondos(); limpiar(); limite = scrollY + innerHeight + 40;
   }
   /* Si la página cambia de alto (fotos que cargan, filtros), se ajusta sin borrar lo dibujado */
@@ -120,9 +127,10 @@
     h.a += (Math.PI/2 - h.a)*.004;                            // y cae, despacio
     var nx = h.x + Math.cos(h.a)*PASO, ny = h.y + Math.sin(h.a)*PASO;
     if(nx < 0 || nx > W){ h.a = Math.PI - h.a; nx = Math.max(0, Math.min(W, nx)); }
-    if(ny < inicio){ h.a = -h.a; ny = inicio; }
+    if(ny < inicio){ h.a = Math.PI/2 + (Math.random() - .5)*1.2; ny = inicio + 1; }
     var b = franja(ny);
-    if(ny < alto){
+    var libre = !enZona(nx, ny) && !enZona(h.x, h.y);
+    if(ny < alto && libre){
       var color = esOscuro(ny) ? AJUSTES.colorSobreOscuro : AJUSTES.colorSobreClaro;
       var ci = Math.floor(ny / CH), cj = Math.floor(Math.max(0, h.y) / CH);
       [ci, cj].forEach(function(k, n){
@@ -133,7 +141,7 @@
       densidad[b] += PASO;
     }
     h.x = nx; h.y = ny; h.vida++;
-    if(h.vida % 14 === 0){ if(semillas.length < 6000) semillas.push([nx, ny]); else semillas[(Math.random()*6000) | 0] = [nx, ny]; }
+    if(libre && h.vida % 14 === 0){ if(semillas.length < 6000) semillas.push([nx, ny]); else semillas[(Math.random()*6000) | 0] = [nx, ny]; }
     if(h.vida > h.max || ny > alto || densidad[b] > maxDens*1.6) renacer(h);
     return true;
   }
