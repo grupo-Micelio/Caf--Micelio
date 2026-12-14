@@ -1,0 +1,89 @@
+<!-- mc-home-bottom 12 dic 2026: guía por método + colecciones con foto. Estilos y script en layout.liquid (MICELIO-UX) -->
+<div class="mc-home-wrap mc-home-bottom">
+<section class="mc-home-section mc-guia" id="guia">
+  <div class="mc-home-header">
+    <p class="mc-home-eyebrow">Guía de elección</p>
+    <h2 class="mc-home-title">¿Qué café va contigo?</h2>
+    <p class="mc-home-desc">Cuéntanos cómo lo preparas y te mostramos por dónde empezar.</p>
+  </div>
+  <div class="mc-guia__tabs" role="tablist" aria-label="¿Cómo preparas tu café?">
+    <button class="mc-guia__tab" role="tab" id="mc-tab-leche" aria-controls="mc-panel-leche" aria-selected="true">
+      <span class="mc-guia__ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></span>
+      <span><b>Espresso y con leche</b><small>Moka, cappuccino, latte</small></span>
+    </button>
+    <button class="mc-guia__tab" role="tab" id="mc-tab-filtro" aria-controls="mc-panel-filtro" aria-selected="false" tabindex="-1">
+      <span class="mc-guia__ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 8h-4z"/><path d="M10 13v3M14 13v3"/><path d="M7 16h10l-1 5H8z"/></svg></span>
+      <span><b>V60, AeroPress y filtrados</b><small>Taza limpia y aromática</small></span>
+    </button>
+    <button class="mc-guia__tab" role="tab" id="mc-tab-decaf" aria-controls="mc-panel-decaf" aria-selected="false" tabindex="-1">
+      <span class="mc-guia__ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span>
+      <span><b>Sin cafeína</b><small>A cualquier hora del día</small></span>
+    </button>
+  </div>
+  <div class="mc-guia__stage">
+    <svg class="mc-guia__red" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-20 300 C 140 280, 220 200, 360 230 S 560 330, 700 270 S 930 160, 1220 210"/>
+      <path d="M360 230 C 400 150, 470 110, 560 90 S 700 60, 780 20"/>
+      <path d="M700 270 C 760 340, 820 400, 940 420 S 1120 470, 1220 500"/>
+      <path d="M140 285 C 160 360, 120 430, 60 540"/>
+      <path d="M560 90 C 600 140, 640 150, 690 150"/>
+      <path d="M940 420 C 960 360, 1020 330, 1080 330"/>
+      <path d="M220 240 C 260 300, 300 330, 380 350 S 480 420, 520 540"/>
+      <path d="M930 175 C 980 120, 1040 100, 1120 60"/>
+      <circle cx="360" cy="230" r="3"/><circle cx="700" cy="270" r="3"/><circle cx="560" cy="90" r="2.5"/><circle cx="940" cy="420" r="2.5"/><circle cx="1080" cy="330" r="2"/><circle cx="690" cy="150" r="2"/>
+    </svg>
+
+    <div class="mc-guia__panel is-on" role="tabpanel" id="mc-panel-leche" aria-labelledby="mc-tab-leche" tabindex="0">
+      <div class="mc-guia__intro">
+        <p class="mc-guia__kicker">Perfil de taza</p>
+        <h3>Dulce, cremoso y con cuerpo</h3>
+        <p>Perfiles redondos con notas a chocolate, caramelo y frutos secos, ideales para extracciones intensas o bebidas con leche.</p>
+        <ul class="mc-guia__metodos"><li>Espresso</li><li>Moka</li><li>Con leche</li></ul>
+      </div>
+      <div class="mc-guia__cafes">
+        <a class="mc-guia__cafe" href="/micorriza"><span class="mc-guia__foto"><img src="https://cdnx.jumpseller.com/micelio-cafe/image/85543722/resize/800/1067" alt="Bolsa de café Micorriza, blend de la casa" loading="lazy"></span><span class="mc-guia__txt"><small>Blend de la casa</small><b>Micorriza</b><em>Dulce, redondo y con cuerpo</em></span><span class="mc-guia__pie"><span class="mc-guia__precio"><span>desde</span>$17.990</span><span class="mc-guia__cta">Ver café →</span></span></a>
+        <a class="mc-guia__cafe" href="/manzanares"><span class="mc-guia__foto"><img src="https://cdnx.jumpseller.com/micelio-cafe/image/85540324/resize/800/1067" alt="Bolsa de café Manzanares, Colombia" loading="lazy"></span><span class="mc-guia__txt"><small>Colombia · Lavado</small><b>Manzanares</b><em>Caramelo, chocolate dulce y manjar</em></span><span class="mc-guia__pie"><span class="mc-guia__precio"><span>desde</span>$14.490</span><span class="mc-guia__cta">Ver café →</span></span></a>
+      </div>
+    </div>
+
+    <div class="mc-guia__panel" role="tabpanel" id="mc-panel-filtro" aria-labelledby="mc-tab-filtro" tabindex="0" hidden>
+      <div class="mc-guia__intro">
+        <p class="mc-guia__kicker">Perfil de taza</p>
+        <h3>Frutal, floral y vibrante</h3>
+        <p>Orígenes únicos de alta puntuación SCA con acidez brillante, aromas complejos y un final limpio y jugoso en taza.</p>
+        <ul class="mc-guia__metodos"><li>V60</li><li>AeroPress</li><li>Chemex</li></ul>
+      </div>
+      <div class="mc-guia__cafes">
+        <a class="mc-guia__cafe" href="/gaseke-a1"><span class="mc-guia__foto"><img src="https://cdnx.jumpseller.com/micelio-cafe/image/85544162/resize/800/1067" alt="Bolsa de café Gaseke A1, Ruanda" loading="lazy"></span><span class="mc-guia__txt"><small>Ruanda · Lavado</small><b>Gaseke A1</b><em>Durazno, flor de jamaica y naranja</em></span><span class="mc-guia__pie"><span class="mc-guia__precio"><span>desde</span>$16.490</span><span class="mc-guia__cta">Ver café →</span></span></a>
+        <a class="mc-guia__cafe" href="/huila-natural"><span class="mc-guia__foto"><img src="https://cdnx.jumpseller.com/micelio-cafe/image/85542654/resize/800/1067" alt="Bolsa de café Huila Natural, Colombia" loading="lazy"></span><span class="mc-guia__txt"><small>Colombia · Natural</small><b>Huila Natural</b><em>Frutos rojos, cacao blanco y vainilla</em></span><span class="mc-guia__pie"><span class="mc-guia__precio"><span>desde</span>$20.990</span><span class="mc-guia__cta">Ver café →</span></span></a>
+        <a class="mc-guia__cafe" href="/geisha-montana-azul"><span class="mc-guia__foto"><img src="https://cdnx.jumpseller.com/micelio-cafe/image/85545724/resize/800/1067" alt="Bolsa de café Geisha Montaña Azul, Perú, edición reserva" loading="lazy"></span><span class="mc-guia__txt"><small>Perú · Edición Reserva · 89 SCA</small><b>Geisha Montaña Azul</b><em>Jazmín, frutos del bosque y frambuesa</em></span><span class="mc-guia__pie"><span class="mc-guia__precio"><span>desde</span>$20.990</span><span class="mc-guia__cta">Ver café →</span></span></a>
+      </div>
+    </div>
+
+    <div class="mc-guia__panel" role="tabpanel" id="mc-panel-decaf" aria-labelledby="mc-tab-decaf" tabindex="0" hidden>
+      <div class="mc-guia__intro">
+        <p class="mc-guia__kicker">Perfil de taza</p>
+        <h3>Todo el sabor, cero cafeína</h3>
+        <p>Descafeinado naturalmente con caña de azúcar (Sugar Cane), conservando notas dulces a azúcar morena y naranja.</p>
+        <ul class="mc-guia__metodos"><li>Espresso</li><li>Filtrado</li><li>Con leche</li></ul>
+      </div>
+      <div class="mc-guia__cafes is-uno">
+        <a class="mc-guia__cafe" href="/la-secreta-decaf"><span class="mc-guia__foto"><img src="https://cdnx.jumpseller.com/micelio-cafe/image/85545014/resize/800/1067" alt="Bolsa de café La Secreta Decaf, Colombia" loading="lazy"></span><span class="mc-guia__txt"><small>Colombia · Sugar Cane</small><b>La Secreta Decaf</b><em>Azúcar morena y naranja</em></span><span class="mc-guia__pie"><span class="mc-guia__precio"><span>desde</span>$17.990</span><span class="mc-guia__cta">Ver café →</span></span></a>
+        <div class="mc-guia__nota"><b>¿No sabes cuál elegir?</b><span>Escríbenos y te ayudamos a encontrar tu café según cómo lo preparas en casa.</span><a href="/contact">Ir a contacto</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mc-home-section mc-colec" style="padding-top:0;">
+  <div class="mc-home-header">
+    <p class="mc-home-eyebrow">Explora Micelio</p>
+    <h2 class="mc-home-title">Nuestras colecciones</h2>
+  </div>
+  <div class="mc-colec__grid">
+    <a class="mc-colec__item" href="/cafes"><img src="https://cdnx.jumpseller.com/micelio-cafe/theme_option/30819610/thumb/1440/1440" alt="" loading="lazy"><span class="mc-colec__body"><span class="mc-colec__num">01 · Tostaduría</span><h3>Café en grano y molido</h3><p>Blend de la casa, orígenes únicos y edición reserva Geisha con molienda a pedido.</p><span class="mc-colec__cta">Ver los 6 cafés <i>→</i></span></span></a>
+    <a class="mc-colec__item" href="/all?sorting=position-asc"><img src="https://cdnx.jumpseller.com/micelio-cafe/image/85266089/resize/1000/1000" alt="" loading="lazy"><span class="mc-colec__body"><span class="mc-colec__num">02 · En casa</span><h3>Métodos y filtros</h3><p>AeroPress Clear, Kit V60 y filtros originales para preparar café en casa.</p><span class="mc-colec__cta">Ver accesorios <i>→</i></span></span></a>
+    <a class="mc-colec__item" href="/mayoristas"><img src="https://cdnx.jumpseller.com/micelio-cafe/theme_option/30837294/resize/1000/1140" alt="" loading="lazy"><span class="mc-colec__body"><span class="mc-colec__num">03 · Negocios</span><h3>Canal mayorista</h3><p>Abastecimiento de café tostado para cafeterías, restaurantes y hoteles.</p><span class="mc-colec__cta">Solicitar cotización <i>→</i></span></span></a>
+  </div>
+</section>
+</div>

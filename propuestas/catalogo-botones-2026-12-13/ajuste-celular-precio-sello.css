@@ -1,0 +1,13 @@
+/* Ajuste 13 dic 22:00 (celular): sello 89 SCA más chico y alineado con el texto; "CLP · 250 g" en la misma línea del precio */
+@media (max-width:575.98px){
+  .mc-cat:not(.mc-cat--home) .mc-card--reserva .mc-card__tag{top:10px;left:10px;padding:3px;gap:0;border-radius:50%}
+  .mc-cat:not(.mc-cat--home) .mc-card--reserva .mc-card__tag .mc-sello-mini{width:34px;height:34px;font-size:12px}
+  .mc-cat:not(.mc-cat--home) .mc-card--reserva .mc-card__tag .mc-sello-mini small{font-size:6.5px}
+  .mc-cat:not(.mc-cat--home) .mc-e-precio{flex-wrap:nowrap;gap:5px;white-space:nowrap}
+  .mc-cat:not(.mc-cat--home) .mc-e-precio small{font-size:10px;letter-spacing:0}
+}
+@media (max-width:399.98px){
+  .mc-cat:not(.mc-cat--home) .mc-e-precio{gap:4px}
+  .mc-cat:not(.mc-cat--home) .mc-e-precio b{font-size:17px}
+  .mc-cat:not(.mc-cat--home) .mc-e-precio small{font-size:9px}
+}

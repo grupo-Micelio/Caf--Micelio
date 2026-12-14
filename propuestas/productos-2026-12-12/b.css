@@ -1,0 +1,75 @@
+/* Propuesta B · Elige por sabor */
+.mc-b-cab{position:relative;background:#F4EFE6;padding:72px 0 36px;border-bottom:1px solid #E6DED1}
+.mc-b-cab__in{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:end}
+.mc-b-cab__a{display:grid;gap:16px}
+.mc-b-cab .mc-t-lead{color:#515E52}
+.mc-b-sabor{padding:24px 26px;background:#FBF8F3;border:1px solid #E6DED1;border-radius:20px}
+.mc-b-sabor__t{margin-bottom:14px!important;font:700 15px/1.3 Lato,sans-serif;color:#39433A}
+.mc-b-sabor .mc-t-chip{border-color:#D9D0C2;color:#39433A;background:#fff;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.mc-b-sabor .mc-t-chip:hover{border-color:#39433A}
+.mc-b-sabor .mc-t-chip[aria-pressed="true"]{background:#39433A;border-color:#39433A;color:#fff}
+.mc-b-sec{padding:56px 0 72px}
+.mc-b-sec--acc{background:#EEF0EC;padding-top:60px}
+.mc-b-sec__cab{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:24px}
+.mc-b-sec__n{font:700 14px/1 Lato,sans-serif;color:#667667;letter-spacing:.04em}
+.mc-b-lista{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.mc-b-ficha{display:grid;grid-template-columns:220px 1fr;grid-template-areas:"foto info" "foto compra";gap:0 26px;padding:16px;background:#FBF8F3;border:1px solid #E6DED1;border-radius:22px}
+.mc-b-ficha[hidden]{display:none}
+.mc-b-ficha__foto{grid-area:foto;position:relative;display:block;border-radius:14px;overflow:hidden;background:#E9EAE5;aspect-ratio:3/4;align-self:start}
+.mc-b-ficha__foto .mc-t-foto{display:block;width:100%;height:100%;object-fit:cover}
+.mc-b-ficha__info{grid-area:info;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-top:8px}
+.mc-tienda .mc-b-ficha__t{font:700 24px/1.15 Lato,sans-serif!important;color:#39433A!important}
+.mc-b-ficha__t a:hover{color:#A84A35}
+.mc-b-ficha__o{font:700 13px/1.2 Lato,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#667667}
+.mc-b-notas{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px!important}
+.mc-b-notas li{padding:5px 10px;border-radius:999px;background:#EEF0EC;font:400 13px/1.2 Lato,sans-serif;color:#39433A}
+.mc-b-ficha__compra{grid-area:compra;align-self:end;display:grid;gap:14px;padding:14px 0 6px}
+.mc-b-tam li{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed #DDD3C4;font:400 15px/1.2 Lato,sans-serif;color:#515E52}
+.mc-b-tam li:last-child{border-bottom:0}
+.mc-b-tam i{flex:1}
+.mc-b-tam b{font:700 18px/1 Lato,sans-serif;color:#A84A35}
+.mc-b-ficha__compra .mc-t-btn{justify-self:start}
+.mc-b-mets{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mc-b-met{padding:22px;background:#fff;border:1px solid #E1E4DD;border-radius:20px}
+.mc-b-met__t{margin-bottom:12px!important;font:700 19px/1.2 Lato,sans-serif;color:#39433A}
+.mc-b-met ul li + li{border-top:1px solid #EEF0EC}
+.mc-b-met a{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:14px;padding:10px 0}
+.mc-b-met__foto{display:block;width:64px;height:64px;border-radius:12px;overflow:hidden;background:#E9EAE5}
+.mc-b-met__foto .mc-t-foto{display:flex;width:100%;height:100%;object-fit:cover;font-size:9px}
+.mc-b-met__n{font:700 15px/1.3 Lato,sans-serif;color:#39433A}
+.mc-b-met a:hover .mc-b-met__n{color:#A84A35}
+.mc-b-met .mc-t-precio{font-size:17px}
+.mc-b-puntos{display:none}
+/* Rama de cafeto (12 dic noche) */
+.mc-b-cab{overflow:hidden}
+.mc-b-cab__in{position:relative}
+.mc-b-rama{width:470px;right:clamp(-300px,calc((100vw - 1280px)/2 - 360px),30px);top:-60px;opacity:.13}
+@media(max-width:1199.98px){.mc-b-lista{grid-template-columns:1fr}.mc-b-mets{grid-template-columns:1fr 1fr}}
+@media(max-width:991.98px){.mc-b-cab__in{grid-template-columns:minmax(0,1fr);gap:28px}.mc-b-cab__in > *{min-width:0}}
+@media(max-width:575.98px){
+  .mc-b-cab{padding:40px 0 28px}
+  .mc-b-sabor{padding:18px 16px;margin:0 -4px}
+  .mc-b-sabor .mc-t-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+  .mc-b-sabor .mc-t-chip{flex:none}
+  .mc-b-sec{padding:36px 0 48px}
+  .mc-b-rama{width:230px;right:-80px;top:-40px;opacity:.10}
+  .mc-tienda .mc-b-lista{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin:0 -16px;padding:2px 16px 6px;scroll-padding:0 16px;scrollbar-width:none}
+  .mc-b-lista::-webkit-scrollbar{display:none}
+  .mc-b-lista > .mc-b-ficha{scroll-snap-align:start}
+  .mc-b-puntos{display:flex;justify-content:center;gap:2px;margin-top:10px}
+  .mc-b-puntos[hidden]{display:none}
+  .mc-b-puntos button{display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+  .mc-b-puntos button::before{content:"";width:8px;height:8px;border-radius:999px;background:#CFC6B8;transition:width .2s ease,background-color .2s ease}
+  .mc-b-puntos button[aria-current="true"]::before{width:22px;background:#39433A}
+  .mc-b-puntos button:focus-visible{outline:2px solid #39433A;outline-offset:1px;border-radius:999px}
+  .mc-b-ficha{grid-template-columns:118px 1fr;grid-template-areas:"foto info" "compra compra";gap:0 14px;padding:12px;border-radius:18px}
+  .mc-b-ficha__info{padding-top:2px;gap:6px}
+  .mc-tienda .mc-b-ficha__t{font-size:19px!important}
+  .mc-b-ficha__o{font-size:11px}
+  .mc-b-notas li{font-size:11.5px;padding:4px 8px}
+  .mc-b-ficha .mc-t-badge{font-size:9.5px;padding:3px 7px}
+  .mc-b-ficha__compra{padding:10px 2px 2px}
+  .mc-b-ficha__compra .mc-t-btn{justify-self:stretch}
+  .mc-b-mets{grid-template-columns:1fr}
+  .mc-b-met{padding:16px}
+}

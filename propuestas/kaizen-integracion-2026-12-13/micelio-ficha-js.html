@@ -1,0 +1,79 @@
+<script id="micelio-ficha-js">
+/* Micelio v0.3.4 (base v0.3.3) · Compra: molienda elegida a propósito + barra de compra con precio y formato.
+   Beer 13 dic: activo solo en la vista rápida (#product-quick-view) que abre "Ver ficha" en el catálogo.
+   La ficha del producto y el carro lateral quedan como estaban. Para deshacer: borrar este script. */
+(function(){
+  var d=document, reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function money(t){var m=(t||'').match(/\$\s?[\d.]+/);return m?m[0].replace(/\s/,''):'';}
+  function txt(el){return el?el.textContent.replace(/\s+/g,' ').trim():'';}
+  function quitaBarras(){[].forEach.call(d.querySelectorAll('.mc-compra--qv'),function(b){b.remove();});}
+  function init(root,qv){
+    var form=root.querySelector('form[name="buy"]'); if(!form||form.__mc) return; form.__mc=1;
+    var real=form.querySelector('.product-form__button'); if(!real) return;
+    var fs=[].slice.call(form.querySelectorAll('.product-options__fieldset'));
+    var tit=function(f){return txt(f.querySelector('.product-options__title'));};
+    var mol=fs.filter(function(f){return /molienda/i.test(tit(f))&&f.querySelector('input[type="radio"]');})[0];
+    var tam=fs.filter(function(f){return f!==mol&&f.querySelector('input[type="radio"]');})[0];
+    var pendiente=!!mol, msg=null;
+    // v0.3.4 · Cantidad con jerarquía clara: controla el campo nativo de cantidad (si existe) y dispara sus eventos
+    var qin=form.querySelector('.product-form__quantity input, input[name="qty"], input[name="quantity"]');
+    if(qin&&!form.querySelector('.mc-qty')){
+      var q=d.createElement('div'); q.className='mc-qty';
+      q.innerHTML='<span class="mc-qty__t">Cantidad</span><div class="mc-qty__c"><button type="button" aria-label="Quitar una unidad">−</button><output aria-live="polite"></output><button type="button" aria-label="Agregar una unidad">+</button></div>';
+      var out=q.querySelector('output'), bs=q.querySelectorAll('button');
+      var val=function(){var n=parseInt(qin.value,10);return n>0?n:1;};
+      var set=function(n){n=Math.max(1,Math.min(99,n));qin.value=n;out.textContent=n;['input','change'].forEach(function(ev){qin.dispatchEvent(new Event(ev,{bubbles:true}));});};
+      bs[0].addEventListener('click',function(){set(val()-1);}); bs[1].addEventListener('click',function(){set(val()+1);});
+      out.textContent=val();
+      var acts=form.querySelector('.product-form__actions'); (acts||form).insertBefore(q,acts?acts.firstChild:null);
+    }
+    function elegido(f){var c=f&&f.querySelector('input:checked');return c?txt(c.closest('label')):'';}
+    if(mol){
+      msg=d.createElement('p'); msg.className='mc-elige__msg'; msg.setAttribute('role','status'); msg.setAttribute('aria-live','polite');
+      msg.textContent='Elige la molienda según cómo preparas tu café.'; mol.appendChild(msg); mol.classList.add('mc-elige');
+      var listo=function(e){ if(!pendiente||!e.isTrusted) return; pendiente=false; mol.classList.remove('mc-elige','mc-elige--alerta'); msg.hidden=true; resumen(); };
+      mol.addEventListener('click',function(e){ if(e.target.closest('label')) listo(e); });
+      mol.addEventListener('change',listo);
+    }
+    function frena(e){
+      if(!pendiente) return;
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      mol.classList.add('mc-elige--alerta'); msg.hidden=false; msg.textContent='Primero elige la molienda: grano entero o molido para tu método.';
+      var sc=qv?root.closest('.offcanvas-body,.modal-body')||root:null;
+      mol.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+      var r=mol.querySelector('input'); if(r) try{r.focus({preventScroll:true});}catch(_){}
+    }
+    root.addEventListener('click',function(e){ if(e.target.closest('.product-form__button')) frena(e); },true);
+    form.addEventListener('submit',frena,true);
+    // Barra de compra (celular): precio, formato elegido y botón
+    var bar=d.createElement('div'); bar.className='mc-compra'+(qv?' mc-compra--qv':''); bar.setAttribute('role','group'); bar.setAttribute('aria-label','Compra');
+    bar.innerHTML='<div class="mc-compra__p"><b></b><small></small></div><button type="button"></button>';
+    var precio=bar.querySelector('b'), det=bar.querySelector('small'), btn=bar.querySelector('button');
+    var nombre=txt(root.querySelector('h1,h2,.product-page__title'));
+    var fuente=root.querySelector('.product-price');
+    function resumen(){
+      precio.textContent=money(txt(fuente));
+      var p=[nombre]; var t=elegido(tam); if(t) p.push(t);
+      p.push(mol?(pendiente?'Elige molienda':elegido(mol)):''); det.textContent=p.filter(Boolean).join(' · ');
+      btn.textContent=pendiente?'Elegir molienda':'Agregar al carro';
+    }
+    resumen(); if(fuente) new MutationObserver(resumen).observe(fuente,{childList:true,subtree:true,characterData:true});
+    form.addEventListener('change',resumen); form.addEventListener('click',function(){setTimeout(resumen,0);});
+    btn.addEventListener('click',function(){ real.click(); });
+    if(qv){
+      quitaBarras(); var host=d.getElementById('product-quick-view'); if(host){host.appendChild(bar); bar.classList.add('is-on');
+        host.addEventListener('hidden.bs.offcanvas',quitaBarras,{once:true}); host.addEventListener('hidden.bs.modal',quitaBarras,{once:true});}
+    } else if('IntersectionObserver' in window){
+      d.body.appendChild(bar); d.body.classList.add('mc-con-compra');
+      new IntersectionObserver(function(es){es.forEach(function(e){bar.classList.toggle('is-on',!e.isIntersecting);});},{threshold:0}).observe(real);
+    }
+  }
+  var t=0;
+  function scan(){
+    var q=d.querySelector('#product-quick-view .product-quick-view__container'); if(q) init(q,true);
+  }
+  function plan(){ if(t) return; t=requestAnimationFrame(function(){t=0;scan();}); }
+  if(d.readyState==='loading') d.addEventListener('DOMContentLoaded',scan); else scan();
+  new MutationObserver(plan).observe(d.body,{childList:true,subtree:true});
+})();
+</script>

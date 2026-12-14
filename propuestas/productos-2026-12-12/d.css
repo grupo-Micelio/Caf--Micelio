@@ -1,0 +1,302 @@
+/* Propuesta A · Catálogo en dos tiempos */
+.mc-a-cab{position:relative;overflow:hidden;background:#39433A;color:#fff;padding:76px 0 68px}
+.mc-a-cab .mc-t-kicker{color:#C9CDC3}
+.mc-a-cab__in{position:relative;display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:end}
+.mc-a-cab__a{display:grid;gap:18px}
+.mc-a-cab .mc-t-lead{color:#DCE0D6}
+.mc-a-cab .mc-t-chips{margin-top:8px}
+.mc-a-cab .mc-t-chip:hover{background:#F4EFE6;color:#39433A;border-color:#F4EFE6}
+.mc-a-cab .mc-t-chip b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12px}
+.mc-a-pasos{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.mc-a-pasos li{display:flex;align-items:center;gap:14px;padding:14px 18px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.04);font:400 15px/1.35 Lato,sans-serif;color:#EEF0EC}
+.mc-a-pasos b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#A84A35;color:#fff;font:700 14px/1 Lato,sans-serif}
+.mc-a-sec{padding:72px 0 80px}
+.mc-a-sec--acc{background:#EEF0EC;padding-top:64px}
+.mc-a-sec__cab{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:28px}
+.mc-a-sec__p{margin-top:8px!important;font:400 16px/1.5 Lato,sans-serif;color:#667667}
+.mc-a-sec__link{font:700 15px/1 Lato,sans-serif;color:#A84A35!important;white-space:nowrap;border-bottom:1.5px solid currentColor;padding-bottom:3px}
+.mc-a-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.mc-a-grid--acc{grid-template-columns:repeat(6,1fr);gap:16px}
+.mc-a-card{position:relative;display:flex;flex-direction:column;height:100%;background:#FBF8F3;border:1px solid #E6DED1;border-radius:22px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.mc-a-card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(57,67,58,.5)}
+.mc-a-card__foto{display:block;aspect-ratio:4/4.2;background:#E9EAE5;overflow:hidden}
+.mc-a-card__foto .mc-t-foto{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.mc-a-card:hover .mc-t-foto{transform:scale(1.03)}
+.mc-a-card__txt{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:20px 22px 22px;flex:1}
+.mc-tienda .mc-a-card__t{font:700 21px/1.2 Lato,sans-serif!important;color:#39433A!important}
+.mc-a-card__m{font:400 14.5px/1.45 Lato,sans-serif;color:#667667;max-width:36ch}
+.mc-a-card__pie{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:auto;padding-top:12px;border-top:1px solid #ECE4D8}
+.mc-a-acc{position:relative;display:flex;flex-direction:column;gap:6px;height:100%;padding:10px 10px 16px;background:#fff;border:1px solid #E1E4DD;border-radius:18px;transition:transform .25s ease,box-shadow .25s ease}
+.mc-a-acc:hover{transform:translateY(-3px);box-shadow:0 18px 30px -24px rgba(57,67,58,.5)}
+.mc-a-acc__foto{display:block;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#E9EAE5;margin-bottom:6px}
+.mc-a-acc__foto .mc-t-foto{display:flex;width:100%;height:100%;object-fit:cover}
+.mc-a-acc__marca{padding:0 6px;font:700 11px/1.2 Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9CA195}
+.mc-tienda .mc-a-acc__t{padding:0 6px;font:700 15px/1.3 Lato,sans-serif!important;color:#39433A!important;min-height:2.6em}
+.mc-a-acc .mc-t-precio{font-size:17px}
+.mc-a-acc .mc-t-nuevo{top:18px;left:18px}
+/* Carrito en tarjetas (12 dic noche) */
+.mc-vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.mc-tienda .mc-a-card__t a,.mc-tienda .mc-a-acc__t a{color:inherit!important;text-decoration:none!important}
+.mc-a-card__t a::after,.mc-a-acc__t a::after{content:"";position:absolute;inset:0;z-index:1}
+.mc-a-card__t a:focus-visible,.mc-a-acc__t a:focus-visible{outline:2px solid #A84A35;outline-offset:3px}
+.mc-a-ico{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mc-a-carro,.mc-a-acc__carro,.mc-a-q__ok{position:relative;z-index:2;border:0;background:#A84A35;color:#fff;cursor:pointer;transition:background-color .2s ease}
+.mc-a-carro:hover,.mc-a-acc__carro:hover,.mc-a-q__ok:hover{background:#8F3D2B}
+.mc-a-carro:focus-visible,.mc-a-acc__carro:focus-visible,.mc-a-q__ok:focus-visible,.mc-a-q__x:focus-visible,.mc-a-op input:focus-visible+span{outline:2px solid #39433A;outline-offset:3px}
+.mc-a-carro{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 14px;border-radius:999px;font:700 14.5px/1 Lato,sans-serif}
+.mc-a-card.is-q .mc-a-carro{background:#39433A}
+.mc-a-acc__pie{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding:4px 0 0 6px}
+.mc-a-acc__carro{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%}
+.mc-a-acc__carro .mc-a-ico{width:18px;height:18px}
+.mc-a-acc__carro.is-ok,.mc-a-q__ok.is-ok{background:#39433A}
+.mc-a-q{position:absolute;left:0;right:0;bottom:0;z-index:3;display:grid;gap:12px;padding:16px 20px 20px;background:#FBF8F3;border-top:1px solid #E6DED1;border-radius:18px 18px 0 0;box-shadow:0 -18px 36px -24px rgba(57,67,58,.45);animation:mc-a-sube .28s ease}
+.mc-a-q[hidden],.mc-a-velo[hidden]{display:none}
+@keyframes mc-a-sube{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.mc-a-q__cab{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mc-tienda .mc-a-q__n{margin:0!important;font:700 16px/1.2 Lato,sans-serif;color:#39433A}
+.mc-a-q__x{flex:none;display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:#EEE7DC;color:#39433A;font:400 20px/1 Lato,sans-serif;cursor:pointer}
+.mc-a-q__ops{display:flex;flex-wrap:wrap;gap:6px;min-width:0;margin:0;padding:0;border:0}
+.mc-a-q__l{float:left;width:100%;margin:0 0 2px;padding:0;font:700 11px/1.2 Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#667667}
+.mc-a-op{position:relative;margin:0;cursor:pointer}
+.mc-a-op input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.mc-a-op span{display:inline-flex;align-items:center;height:34px;padding:0 13px;border:1px solid #D9D0C2;border-radius:999px;background:#fff;font:700 13.5px/1 Lato,sans-serif;color:#39433A;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.mc-a-op:hover span{border-color:#39433A}
+.mc-a-op input:checked+span{background:#39433A;border-color:#39433A;color:#fff}
+.mc-a-q__ok{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;margin-top:2px;border-radius:999px;font:700 15px/1 Lato,sans-serif}
+.mc-a-velo{display:none}
+/* Rama de cafeto (12 dic noche) */
+.mc-a-rama-cab{width:380px;right:clamp(-240px,calc((100vw - 1280px)/2 - 330px),40px);bottom:-70px;opacity:.16;transform:rotate(-6deg)}
+.mc-a-sec--acc{position:relative;overflow:hidden}
+.mc-a-sec--acc > .mc-t-eje{position:relative}
+.mc-a-rama-acc{width:420px;right:clamp(-280px,calc((100vw - 1280px)/2 - 360px),20px);top:-30px;opacity:.10}
+/* Flor (planta 02, la misma de la portada) en el margen derecho de los cafés, fuera del eje de 1280 px. Pedido 12 dic noche. */
+@media(min-width:1200px){
+  .mc-tienda--a #mc-cafes{position:relative;overflow-x:clip}
+  .mc-tienda--a #mc-cafes > .mc-t-eje{position:relative;z-index:1}
+  .mc-tienda--a #mc-preparar::before{content:"";position:absolute;z-index:0;pointer-events:none;right:calc(50% + 640px + 4px);top:26%;width:clamp(180px,calc((100vw - 1280px)/2 - 12px),440px);aspect-ratio:1/1;background:var(--mc-planta-05) no-repeat right top/contain;opacity:var(--mc-deco-op,.15);transform:rotate(-14deg)}
+  .mc-tienda--a #mc-cafes::after{content:"";position:absolute;z-index:0;pointer-events:none;left:calc(50% + 640px + 4px);top:22%;width:clamp(180px,calc((100vw - 1280px)/2 - 12px),480px);aspect-ratio:595/640;background:var(--mc-planta-02) no-repeat left top/contain;opacity:var(--mc-deco-op,.15);transform:rotate(18deg)}
+}
+.mc-vuelo{position:fixed;z-index:2147483000;pointer-events:none;will-change:transform}
+.mc-vuelo__img{display:block;width:100%;height:100%;object-fit:cover;border-radius:18px;box-shadow:0 14px 30px -10px rgba(30,38,32,.55);will-change:transform}
+@media(max-width:1199.98px){.mc-a-grid--acc{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:991.98px){.mc-a-cab__in{grid-template-columns:1fr;gap:32px}.mc-a-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:575.98px){
+  .mc-a-cab{padding:44px 0 40px}
+  .mc-a-pasos li{padding:11px 14px;font-size:14px}
+  .mc-a-sec{padding:48px 0 52px}
+  .mc-a-sec__cab{flex-direction:column;align-items:flex-start;margin-bottom:20px}
+  .mc-a-grid{gap:12px}
+  .mc-a-grid--acc{grid-template-columns:repeat(2,1fr);gap:10px}
+  .mc-a-card{border-radius:16px}
+  .mc-a-card__txt{padding:12px 12px 14px;gap:6px}
+  .mc-tienda .mc-a-card__t{font-size:16px!important}
+  .mc-a-card__m{font-size:12.5px}
+  .mc-a-card .mc-t-badge{font-size:9.5px;padding:3px 7px}
+  .mc-a-card .mc-t-precio{font-size:16px}
+  .mc-a-card .mc-t-precio small{font-size:12px}
+  .mc-tienda .mc-a-acc__t{font-size:13.5px!important}
+  .mc-a-carro{width:36px;height:36px;padding:0;justify-content:center}
+  .mc-a-carro__txt{display:none}
+  .mc-a-carro .mc-a-ico{width:18px;height:18px}
+  .mc-a-acc__carro{width:34px;height:34px}
+  .mc-a-card.is-q{transform:none!important}
+  .mc-a-rama-cab{width:210px;right:-60px;bottom:-40px;opacity:.12}
+  .mc-a-rama-acc{width:230px;right:-90px;top:-20px;opacity:.09}
+  .mc-a-q{position:fixed;z-index:1001;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;box-shadow:0 -24px 50px -10px rgba(30,38,32,.35)}
+  .mc-tienda .mc-a-q__n{font-size:18px}
+  .mc-a-velo{display:block;position:fixed;inset:0;z-index:1000;background:rgba(30,38,32,.45)}
+}
+@media(prefers-reduced-motion:reduce){.mc-a-q{animation:none}}
+/* Propuesta B · Elige por sabor */
+.mc-b-cab{position:relative;background:#F4EFE6;padding:72px 0 36px;border-bottom:1px solid #E6DED1}
+.mc-b-cab__in{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:end}
+.mc-b-cab__a{display:grid;gap:16px}
+.mc-b-cab .mc-t-lead{color:#515E52}
+.mc-b-sabor{padding:24px 26px;background:#FBF8F3;border:1px solid #E6DED1;border-radius:20px}
+.mc-b-sabor__t{margin-bottom:14px!important;font:700 15px/1.3 Lato,sans-serif;color:#39433A}
+.mc-b-sabor .mc-t-chip{border-color:#D9D0C2;color:#39433A;background:#fff;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.mc-b-sabor .mc-t-chip:hover{border-color:#39433A}
+.mc-b-sabor .mc-t-chip[aria-pressed="true"]{background:#39433A;border-color:#39433A;color:#fff}
+.mc-b-sec{padding:56px 0 72px}
+.mc-b-sec--acc{background:#EEF0EC;padding-top:60px}
+.mc-b-sec__cab{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:24px}
+.mc-b-sec__n{font:700 14px/1 Lato,sans-serif;color:#667667;letter-spacing:.04em}
+.mc-b-lista{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.mc-b-ficha{display:grid;grid-template-columns:220px 1fr;grid-template-areas:"foto info" "foto compra";gap:0 26px;padding:16px;background:#FBF8F3;border:1px solid #E6DED1;border-radius:22px}
+.mc-b-ficha[hidden]{display:none}
+.mc-b-ficha__foto{grid-area:foto;position:relative;display:block;border-radius:14px;overflow:hidden;background:#E9EAE5;aspect-ratio:3/4;align-self:start}
+.mc-b-ficha__foto .mc-t-foto{display:block;width:100%;height:100%;object-fit:cover}
+.mc-b-ficha__info{grid-area:info;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-top:8px}
+.mc-tienda .mc-b-ficha__t{font:700 24px/1.15 Lato,sans-serif!important;color:#39433A!important}
+.mc-b-ficha__t a:hover{color:#A84A35}
+.mc-b-ficha__o{font:700 13px/1.2 Lato,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#667667}
+.mc-b-notas{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px!important}
+.mc-b-notas li{padding:5px 10px;border-radius:999px;background:#EEF0EC;font:400 13px/1.2 Lato,sans-serif;color:#39433A}
+.mc-b-ficha__compra{grid-area:compra;align-self:end;display:grid;gap:14px;padding:14px 0 6px}
+.mc-b-tam li{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed #DDD3C4;font:400 15px/1.2 Lato,sans-serif;color:#515E52}
+.mc-b-tam li:last-child{border-bottom:0}
+.mc-b-tam i{flex:1}
+.mc-b-tam b{font:700 18px/1 Lato,sans-serif;color:#A84A35}
+.mc-b-ficha__compra .mc-t-btn{justify-self:start}
+.mc-b-mets{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mc-b-met{padding:22px;background:#fff;border:1px solid #E1E4DD;border-radius:20px}
+.mc-b-met__t{margin-bottom:12px!important;font:700 19px/1.2 Lato,sans-serif;color:#39433A}
+.mc-b-met ul li + li{border-top:1px solid #EEF0EC}
+.mc-b-met a{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:14px;padding:10px 0}
+.mc-b-met__foto{display:block;width:64px;height:64px;border-radius:12px;overflow:hidden;background:#E9EAE5}
+.mc-b-met__foto .mc-t-foto{display:flex;width:100%;height:100%;object-fit:cover;font-size:9px}
+.mc-b-met__n{font:700 15px/1.3 Lato,sans-serif;color:#39433A}
+.mc-b-met a:hover .mc-b-met__n{color:#A84A35}
+.mc-b-met .mc-t-precio{font-size:17px}
+.mc-b-puntos{display:none}
+/* Rama de cafeto (12 dic noche) */
+.mc-b-cab{overflow:hidden}
+.mc-b-cab__in{position:relative}
+.mc-b-rama{width:470px;right:clamp(-300px,calc((100vw - 1280px)/2 - 360px),30px);top:-60px;opacity:.13}
+@media(max-width:1199.98px){.mc-b-lista{grid-template-columns:1fr}.mc-b-mets{grid-template-columns:1fr 1fr}}
+@media(max-width:991.98px){.mc-b-cab__in{grid-template-columns:minmax(0,1fr);gap:28px}.mc-b-cab__in > *{min-width:0}}
+@media(max-width:575.98px){
+  .mc-b-cab{padding:40px 0 28px}
+  .mc-b-sabor{padding:18px 16px;margin:0 -4px}
+  .mc-b-sabor .mc-t-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+  .mc-b-sabor .mc-t-chip{flex:none}
+  .mc-b-sec{padding:36px 0 48px}
+  .mc-b-rama{width:230px;right:-80px;top:-40px;opacity:.10}
+  .mc-tienda .mc-b-lista{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin:0 -16px;padding:2px 16px 6px;scroll-padding:0 16px;scrollbar-width:none}
+  .mc-b-lista::-webkit-scrollbar{display:none}
+  .mc-b-lista > .mc-b-ficha{scroll-snap-align:start}
+  .mc-b-puntos{display:flex;justify-content:center;gap:2px;margin-top:10px}
+  .mc-b-puntos[hidden]{display:none}
+  .mc-b-puntos button{display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+  .mc-b-puntos button::before{content:"";width:8px;height:8px;border-radius:999px;background:#CFC6B8;transition:width .2s ease,background-color .2s ease}
+  .mc-b-puntos button[aria-current="true"]::before{width:22px;background:#39433A}
+  .mc-b-puntos button:focus-visible{outline:2px solid #39433A;outline-offset:1px;border-radius:999px}
+  .mc-b-ficha{grid-template-columns:118px 1fr;grid-template-areas:"foto info" "compra compra";gap:0 14px;padding:12px;border-radius:18px}
+  .mc-b-ficha__info{padding-top:2px;gap:6px}
+  .mc-tienda .mc-b-ficha__t{font-size:19px!important}
+  .mc-b-ficha__o{font-size:11px}
+  .mc-b-notas li{font-size:11.5px;padding:4px 8px}
+  .mc-b-ficha .mc-t-badge{font-size:9.5px;padding:3px 7px}
+  .mc-b-ficha__compra{padding:10px 2px 2px}
+  .mc-b-ficha__compra .mc-t-btn{justify-self:stretch}
+  .mc-b-mets{grid-template-columns:1fr}
+  .mc-b-met{padding:16px}
+}
+/* ===== Propuesta D · Combinada (12 dic noche). d.css = a.css + b.css + este archivo. En producción se dejaría solo lo que se usa. ===== */
+/* Tarjeta de café según el ejemplo del dueño (12 dic ~21:00): distintivo sobre la foto, miniatura de la tabla de sabor, chips, precio con formato y botón Ficha técnica abajo */
+.mc-tienda--d .mc-a-card{isolation:isolate}
+.mc-d-foto{position:relative}
+.mc-d-foto__a{display:block;width:100%;height:100%}
+.mc-tienda--d .mc-a-card__t a::after{content:none}
+.mc-tienda--d .mc-a-card__t a{position:relative;z-index:2}
+.mc-tienda--d .mc-a-card__t a:hover{text-decoration:underline!important;text-underline-offset:4px;text-decoration-thickness:1.5px}
+/* Botón Ficha técnica a la derecha del nombre (pedido 12-dic 21:28): miniatura de la tabla de sabor con rótulo */
+.mc-d-cab{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:14px;align-self:stretch;width:100%}
+.mc-d-cab__t{display:flex;flex-direction:column;gap:4px;min-width:0}
+.mc-d-cab .mc-d-sub{margin-top:0}
+.mc-d-mini{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:-4px;padding:0;border:0;background:none;color:#39433A;cursor:pointer}
+.mc-d-mini__img{width:58px;height:58px;border:3px solid #fff;border-radius:50%;background:#F6F4F0 center/cover no-repeat;box-shadow:0 0 0 1px #E6DED1,0 10px 18px -12px rgba(20,26,22,.7);transition:transform .2s ease}
+.mc-d-mini__txt{font:700 12.5px/1.1 Lato,sans-serif;color:#39433A;white-space:nowrap;text-decoration:underline;text-decoration-color:rgba(57,67,58,.35);text-underline-offset:3px}
+.mc-d-mini:hover .mc-d-mini__img{transform:scale(1.08)}
+.mc-d-mini:hover .mc-d-mini__txt{text-decoration-color:currentColor}
+.mc-d-mini:focus-visible{outline:2px solid #A84A35;outline-offset:4px;border-radius:12px}
+.mc-d-tags{position:absolute;top:14px;left:14px;right:14px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.mc-d-tag{padding:7px 11px;border-radius:8px;background:#2F3730;color:#fff;font:700 12.5px/1.1 Lato,sans-serif;box-shadow:0 6px 14px -8px rgba(20,26,22,.6)}
+.mc-d-tags .mc-t-nuevo{position:static;padding:7px 10px;border-radius:8px;font-size:11px}
+.mc-tienda--d .mc-a-card__txt{gap:10px}
+.mc-d-sub{font:400 14.5px/1.4 Lato,sans-serif;color:#667667;margin-top:-4px}
+.mc-tienda .mc-d-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mc-d-chips li{padding:5px 11px;border-radius:999px;background:#E9ECE5;color:#515E52;font:700 12.5px/1.2 Lato,sans-serif}
+.mc-tienda--d .mc-a-card__pie{padding-top:14px;margin-top:auto}
+.mc-d-precio{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.mc-d-precio b{font:700 23px/1.1 Lato,sans-serif;color:#A84A35}
+.mc-d-precio small{font:400 12.5px/1.2 Lato,sans-serif;color:#667667}
+.mc-d-ico{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* Ventana de la ficha técnica */
+html.mc-d-sin-scroll{overflow:hidden!important}
+.mc-d-ficha{padding:0;border:0;border-radius:24px;width:min(980px,calc(100vw - 64px));max-width:none;max-height:min(760px,calc(100dvh - 64px));overflow:hidden;background:#FBF8F3;color:#39433A;font-family:Lato,sans-serif;box-shadow:0 40px 90px -30px rgba(20,26,22,.6)}
+.mc-d-ficha::backdrop{background:rgba(30,38,32,.58)}
+.mc-d-ficha[open]{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);animation:mc-d-entra .28s ease-out}
+@keyframes mc-d-entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mc-d-ficha__x{position:absolute;top:14px;right:14px;z-index:3;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:#fff;color:#39433A;font:400 28px/1 Lato,sans-serif;cursor:pointer;box-shadow:0 6px 16px -8px rgba(20,26,22,.5)}
+.mc-d-ficha__x:hover{background:#39433A;color:#fff}
+.mc-d-ficha__x:focus-visible,.mc-d-ficha__carro:focus-visible,.mc-d-ficha__link:focus-visible{outline:2px solid #A84A35;outline-offset:3px}
+.mc-d-ficha__img{margin:0;min-height:0;display:flex;align-items:center;justify-content:center;background:#F6F4F0}
+.mc-d-ficha__img img{display:block;width:100%;height:100%;max-height:min(760px,calc(100dvh - 64px));object-fit:contain}
+.mc-d-ficha__txt{display:flex;flex-direction:column;gap:18px;min-height:0;overflow:auto;padding:38px 40px 28px;overscroll-behavior:contain}
+.mc-tienda .mc-d-ficha__k{font:700 12px/1.2 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#A84A35}
+.mc-tienda .mc-d-ficha__t{outline:none;margin:6px 0 4px!important;font:700 32px/1.12 Lato,sans-serif!important;color:#39433A!important;text-transform:none!important;letter-spacing:0!important}
+.mc-tienda .mc-d-ficha__sub{font:400 15px/1.4 Lato,sans-serif;color:#667667}
+.mc-d-ficha__cuerpo{display:flex;flex-direction:column;gap:16px}
+.mc-d-ficha__fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mc-d-sello{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;background:#39433A;color:#fff;font:700 12.5px/1 Lato,sans-serif;letter-spacing:.04em}
+.mc-d-chips--ficha li{background:#EEF0EC}
+.mc-d-perfil{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}
+.mc-d-perfil div{padding:12px 14px;border-radius:14px;background:#EEF0EC}
+.mc-d-perfil dt{font:700 11px/1.2 Lato,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#667667}
+.mc-d-perfil dd{margin:5px 0 0;font:700 15.5px/1.3 Lato,sans-serif;color:#39433A}
+.mc-d-tabla{margin:0;border-top:1px solid #E6DED1}
+.mc-d-tabla div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #ECE4D8}
+.mc-d-tabla dt{font:700 13px/1.4 Lato,sans-serif;color:#667667}
+.mc-d-tabla dd{margin:0;font:400 15px/1.4 Lato,sans-serif;color:#39433A}
+.mc-tienda .mc-d-ficha__rec,.mc-tienda .mc-d-ficha__carga{font:400 13.5px/1.45 Lato,sans-serif;color:#667667}
+.mc-tienda .mc-d-ficha__pend{padding:12px 14px;border:1px dashed #C7A58C;border-radius:12px;background:#fff;font:400 14px/1.45 Lato,sans-serif;color:#7A3F2C}
+.mc-d-ficha__pie{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 18px;margin-top:auto;padding-top:16px;border-top:1px solid #ECE4D8}
+.mc-tienda .mc-d-ficha__link{color:#39433A;font:700 14.5px/1.3 Lato,sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.mc-tienda .mc-d-ficha__link:hover{color:#A84A35}
+.mc-d-ficha__carro{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px 0 16px;border:0;border-radius:999px;background:#A84A35;color:#fff;font:700 14.5px/1 Lato,sans-serif;cursor:pointer}
+.mc-d-ficha__carro:hover{background:#8F3D2B}
+.mc-d-ficha__carro[hidden]{display:none}
+@media(max-width:767.98px){
+  .mc-d-ficha{width:100%;max-width:100%;margin:auto 0 0;max-height:92dvh;border-radius:22px 22px 0 0}
+  .mc-d-ficha[open]{display:flex;flex-direction:column;animation-name:mc-d-sube}
+  @keyframes mc-d-sube{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+  .mc-d-ficha__img{flex:none;height:min(68vw,270px);padding:6px 0 0}
+  .mc-d-ficha__img img{width:auto;max-width:100%;max-height:100%}
+  .mc-d-ficha__txt{flex:1 1 auto;padding:20px 20px 24px;gap:16px;scrollbar-width:none}
+  .mc-tienda .mc-d-ficha__t{font-size:26px!important}
+  .mc-d-tabla div{grid-template-columns:96px minmax(0,1fr)}
+  .mc-d-perfil{grid-template-columns:1fr 1fr}
+  .mc-d-ficha__pie{flex-direction:column-reverse;align-items:stretch;text-align:center;position:sticky;bottom:-24px;margin:0 -20px -24px;padding:14px 20px 18px;background:#FBF8F3}
+  .mc-d-ficha__carro{justify-content:center;height:50px}
+}
+/* Cerezas de café (planta 01 de la portada) en el margen izquierdo de los cafés, a la altura de la 2.ª fila. Pedido 12 dic noche. */
+@media(min-width:1200px){
+  .mc-tienda--d #mc-cafes::before{content:"";position:absolute;z-index:0;pointer-events:none;right:calc(50% + 640px + 4px);top:50%;width:clamp(180px,calc((100vw - 1280px)/2 - 12px),480px);aspect-ratio:640/601;background:var(--mc-planta-01) no-repeat right top/contain;opacity:var(--mc-deco-op,.15);transform:rotate(-10deg)}
+}
+/* Accesorios por método (de B) con carrito */
+.mc-tienda--d .mc-b-met ul li+li{border-top:1px solid #EEF0EC}
+.mc-d-fila{display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:10px 0}
+.mc-tienda--d .mc-b-met a{display:block;padding:0}
+.mc-tienda--d .mc-b-met__foto{width:64px;height:64px}
+.mc-tienda--d .mc-b-met__n{color:#39433A!important;text-decoration:none!important}
+.mc-tienda--d .mc-b-met__n:hover{color:#A84A35!important}
+.mc-d-fila .mc-a-acc__carro{width:36px;height:36px}
+.mc-tienda--d .mc-b-met__t{margin:0 0 6px!important;font:700 19px/1.2 Lato,sans-serif!important;color:#39433A!important;text-transform:none!important;letter-spacing:0!important}
+.mc-tienda--d .mc-b-puntos{display:none}
+/* Menú horizontal en celular (de B): cafés y métodos se deslizan de lado */
+@media(max-width:575.98px){
+  .mc-tienda--d .mc-d-riel{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin:0 -16px;padding:2px 16px 8px;scroll-padding:0 16px;scrollbar-width:none}
+  .mc-tienda--d .mc-d-riel::-webkit-scrollbar{display:none}
+  .mc-tienda--d .mc-d-riel>li{scroll-snap-align:start}
+  .mc-tienda--d .mc-b-puntos{display:flex;justify-content:center;gap:2px;margin-top:8px}
+  .mc-tienda--d .mc-a-card__txt{padding:16px 16px 18px;gap:8px}
+  .mc-tienda--d .mc-a-card__t{font-size:19px!important}
+  .mc-tienda--d .mc-a-card__m{font-size:13.5px}
+  .mc-tienda--d .mc-a-card .mc-t-precio{font-size:19px}
+  .mc-d-precio b{font-size:21px}
+  .mc-d-mini__img{width:50px;height:50px}
+  .mc-d-mini__txt{font-size:11px}
+  .mc-d-tags{top:12px;left:12px}
+  .mc-d-sub{font-size:13.5px}
+  .mc-tienda--d .mc-a-carro{width:auto;height:40px;padding:0 16px 0 12px}
+  .mc-tienda--d .mc-a-carro__txt{display:inline}
+  .mc-tienda--d .mc-b-met{padding:16px}
+  .mc-tienda--d .mc-b-mets.mc-d-riel{align-items:start}
+  .mc-d-fila{grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"foto nombre carro" "foto precio carro";gap:2px 12px}
+  .mc-d-fila .mc-b-met__foto{grid-area:foto;width:56px;height:56px}
+  .mc-d-fila .mc-b-met__n{grid-area:nombre;align-self:end;font-size:14.5px;overflow-wrap:normal;word-break:normal;hyphens:manual}
+  .mc-d-fila .mc-t-precio{grid-area:precio;align-self:start;font-size:16px}
+  .mc-d-fila .mc-a-acc__carro{grid-area:carro}
+}
+@media(prefers-reduced-motion:reduce){.mc-d-mini__txt,.mc-d-mini__img{transition:none}.mc-d-ficha[open]{animation:none}}

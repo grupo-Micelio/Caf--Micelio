@@ -1,0 +1,17 @@
+/* ===== ARREGLOS PORTADA 12 dic tarde (botones, encabezado de la vitrina, fundido de fotos) ===== */
+/* 1. Botones: Beer rellena el botón de blanco al pasar el mouse (::before) y el texto blanco desaparecía. Sin relleno; el fondo solo se oscurece. */
+html body .button.button--style.button--main::before{display:none!important}
+html body #component-slider-67661 a.button.button--main:hover,html body #component-slider-67661 a.button.button--main:focus-visible,html body #component-slider-1 a.button.button--main:hover,html body #component-slider-1 a.button.button--main:focus-visible,html body a.button.sidebar-goto-checkout:hover,html body a.button.sidebar-goto-checkout:focus-visible{background:var(--mc-terracota-o,#8E3D2B)!important;border-color:var(--mc-terracota-o,#8E3D2B)!important;color:#fff!important}
+html body a.button.button--style.button--bordered:hover,html body a.button.button--style.button--bordered:focus-visible{background:rgba(255,255,255,.12)!important}
+html body #component-showcase-42961 a.button.button--main:hover,html body #component-showcase-42961 a.button.button--main:focus-visible{background:#EEF0EC!important;color:#39433A!important}
+/* 2. "Cafés recién tostados": la sombra verde de la vitrina (-48 px) tapaba la bajada y cortaba las hojas */
+html body .mc-home-top .mc-cafes-head{position:relative;z-index:2;padding-bottom:40px}
+/* 3. Fotos que rotan: fundido entre dos capas, sin pasar por un fondo claro; sin zoom lento que se descuadre */
+html body [data-mc-fotos]{background:#39433A}
+html body [data-mc-fotos] img{animation:none!important;opacity:1!important}
+html body [data-mc-fotos] img.mc-capa{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0!important;transition:opacity .9s ease;pointer-events:none}
+html body [data-mc-fotos] img.mc-capa.is-in{opacity:1!important}
+@media(prefers-reduced-motion:reduce){html body [data-mc-fotos] img.mc-capa{transition:none}}
+/* 4. Subtítulo de los banners legible sobre la foto (antes gris #9CA195 sobre foto) */
+html body #component-slider-67661 .theme-section__subtitle,html body #component-slider-1 .theme-section__subtitle{color:#EEF0EC!important;text-shadow:0 1px 8px rgba(0,0,0,.35);letter-spacing:.12em}
+/* ===== FIN arreglos portada 12 dic tarde ===== */

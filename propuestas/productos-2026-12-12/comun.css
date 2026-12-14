@@ -1,0 +1,50 @@
+/* ===== PRODUCTOS 12 dic 2026 · base común (.mc-t-*) · solo maqueta ===== */
+html body.mc-tienda-on{background:#F4EFE6}
+html body.mc-tienda-on #theme-section-template-image-1,html body.mc-tienda-on #theme-section-product-feed,html body.mc-tienda-on #theme-section-category-heading-1{display:none!important}
+.mc-tienda{font-family:Lato,sans-serif;color:#39433A;text-align:left}
+.mc-tienda *{box-sizing:border-box}
+.mc-tienda h1,.mc-tienda h2,.mc-tienda h3,.mc-tienda p,.mc-tienda ul{margin:0;padding:0;text-transform:none;letter-spacing:0}
+.mc-tienda ul{list-style:none}
+.mc-tienda a{text-decoration:none;color:inherit}
+.mc-t-eje{width:100%;max-width:1280px;margin:0 auto;padding:0 32px}
+.mc-t-kicker{font:700 12px/1.2 Lato,sans-serif!important;letter-spacing:.18em!important;text-transform:uppercase!important;color:#667667}
+.mc-t-red{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.22}
+.mc-t-red path{fill:none;stroke:#9CA195;stroke-width:1.2;stroke-linecap:round}
+.mc-tienda h1.mc-t-h1{font:700 clamp(34px,3.4vw,52px)/1.06 Lato,sans-serif!important;color:inherit!important}
+.mc-tienda h2.mc-t-h2{font:700 clamp(26px,2.2vw,34px)/1.15 Lato,sans-serif!important;color:#39433A!important}
+.mc-t-lead{font:400 18px/1.55 Lato,sans-serif;max-width:56ch}
+.mc-t-precio{font:700 20px/1.2 Lato,sans-serif;color:#A84A35}
+.mc-t-precio small{font-size:14px;font-weight:700;color:#667667}
+.mc-t-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;font:700 15px/1 Lato,sans-serif;border:1.5px solid transparent;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.mc-t-btn--main{background:#A84A35;color:#fff!important}
+.mc-t-btn--main:hover{background:#8E3D2B}
+.mc-t-btn--borde{border-color:#39433A;color:#39433A}
+.mc-t-btn--borde:hover{background:#39433A;color:#fff!important}
+.mc-t-btn--claro{background:#F4EFE6;color:#39433A!important}
+.mc-t-btn--claro:hover{background:#fff}
+.mc-tienda a:focus-visible,.mc-tienda button:focus-visible{outline:2px solid #A84A35;outline-offset:3px}
+.mc-t-chips{display:flex;flex-wrap:wrap;gap:10px}
+.mc-t-chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);font:700 14px/1 Lato,sans-serif;background:transparent;color:inherit;cursor:pointer}
+.mc-t-nuevo{position:absolute;top:12px;left:12px;z-index:1;padding:5px 9px;border-radius:999px;background:#A84A35;color:#fff;font:700 11px/1 Lato,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.mc-t-badge{display:inline-block;padding:4px 10px;border:1px solid #CFC6B8;border-radius:999px;font:700 10.5px/1.2 Lato,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#515E52}
+.mc-t-foto--vacia{display:flex;align-items:center;justify-content:center;font:700 22px/1 Lato,sans-serif;letter-spacing:.1em;color:#9CA195;background:#E9EAE5}
+/* Cierre */
+.mc-t-cierre{padding:0 0 88px}
+.mc-tienda--a .mc-t-cierre,.mc-tienda--b .mc-t-cierre{background:#EEF0EC}
+.mc-t-cierre__caja{position:relative;overflow:hidden;padding:44px 48px 30px;border-radius:24px;background:#39433A;color:#fff}
+.mc-t-cierre__fila{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.mc-t-cierre .mc-t-kicker{color:#C9CDC3}
+.mc-t-cierre__t{margin-top:8px!important;font:700 clamp(22px,2vw,30px)/1.2 Lato,sans-serif;color:#fff}
+.mc-tienda .mc-t-confianza{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font:400 14px/1.4 Lato,sans-serif;color:#DCE0D6}
+.mc-t-confianza li{position:relative;padding-left:18px}
+.mc-t-confianza li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:#A84A35}
+@media(max-width:575.98px){
+  .mc-t-eje{padding:0 16px}
+  .mc-t-lead{font-size:16px}
+  .mc-t-precio{font-size:18px}
+  .mc-t-cierre{padding:0 0 52px}
+  .mc-t-cierre__caja{padding:28px 20px 22px;border-radius:18px}
+  .mc-t-cierre .mc-t-btn{width:100%}
+}
+.mc-t-rama{position:absolute;z-index:0;max-width:none;height:auto;pointer-events:none;user-select:none}
+@media(prefers-reduced-motion:reduce){.mc-tienda *{transition:none!important;scroll-behavior:auto!important}}

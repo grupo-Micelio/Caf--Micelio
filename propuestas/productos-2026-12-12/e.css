@@ -1,0 +1,161 @@
+/* Propuesta E (13-dic noche, pedido del dueño): botones del catálogo en vivo (Kaizen) como la propuesta D.
+   "Agregar" abre formato + molienda dentro de la tarjeta (en celular, hoja que sube). "Ficha técnica" (miniatura de la tabla de sabor) abre la ficha sin cambiar de página.
+   Todo con prefijo .mc-e-*, dentro de .mc-cat. */
+.mc-cat .mc-card{position:relative}
+.mc-cat .mc-card .mc-card__o,.mc-cat .mc-card .mc-card__row,.mc-cat .mc-card .mc-card__d{display:none!important}
+.mc-cat .mc-card .mc-card__body{display:flex;flex-direction:column;gap:12px}
+.mc-e-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.mc-e-cab__t{min-width:0}
+.mc-cat .mc-card .mc-e-cab .mc-card__n{margin:0}
+.mc-cat .mc-card .mc-e-cab .mc-card__n a{color:inherit;text-decoration:none}
+.mc-cat .mc-card .mc-e-cab .mc-card__n a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.mc-e-sub{display:block;margin-top:4px;font:400 14px/1.35 Lato,sans-serif;color:#667667}
+.mc-card--reserva .mc-e-sub{color:#D3DACF}
+/* Botón Ficha técnica: miniatura redonda de la tabla de sabor con su rótulo */
+.mc-e-mini{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;margin:-2px -4px 0 0;padding:2px 4px 4px;border:0;background:none;color:#39433A;cursor:pointer;font:700 11.5px/1.1 Lato,sans-serif}
+.mc-e-mini__img{display:block;width:56px;height:56px;border-radius:50%;background:#F6F4F0 center/118% no-repeat;box-shadow:0 0 0 1px #E8E0D3,0 8px 18px -10px rgba(57,67,58,.6);transition:transform .2s ease,box-shadow .2s ease}
+.mc-e-mini__txt{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;white-space:nowrap}
+.mc-e-mini:hover .mc-e-mini__img{transform:scale(1.06);box-shadow:0 0 0 2px #A84A35,0 10px 22px -10px rgba(57,67,58,.7)}
+.mc-e-mini:hover .mc-e-mini__txt{color:#A84A35}
+.mc-card--reserva .mc-e-mini{color:#F4EFE6}
+.mc-card--reserva .mc-e-mini__img{box-shadow:0 0 0 1px rgba(244,239,230,.35)}
+.mc-e-mini:focus-visible,.mc-e-agregar:focus-visible,.mc-e-q__x:focus-visible,.mc-e-q__ok:focus-visible,.mc-e-op input:focus-visible+span{outline:2px solid #A84A35;outline-offset:3px}
+/* Notas */
+.mc-e-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.mc-e-chips li{margin:0;padding:6px 12px;border-radius:999px;background:#ECEFE9;color:#39433A;font:400 13px/1.2 Lato,sans-serif}
+.mc-card--reserva .mc-e-chips li{background:rgba(244,239,230,.12);color:#F4EFE6}
+/* Pie: precio y Agregar */
+.mc-e-pie{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid #ECE4D8}
+.mc-card--reserva .mc-e-pie{border-top-color:rgba(244,239,230,.16)}
+.mc-e-precio{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.mc-e-precio b{font:700 24px/1 Lato,sans-serif;color:#A84A35}
+.mc-e-precio small{font:400 12.5px/1.2 Lato,sans-serif;letter-spacing:.02em;color:#667667}
+.mc-card--reserva .mc-e-precio b{color:#fff}
+.mc-card--reserva .mc-e-precio small{color:#D3DACF}
+.mc-e-agregar,.mc-e-q__ok{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:#A84A35;color:#fff;cursor:pointer;font:700 15px/1 Lato,sans-serif;transition:background-color .2s ease}
+.mc-e-agregar{flex:none;height:46px;padding:0 20px 0 16px;border-radius:999px;box-shadow:0 10px 20px -12px rgba(168,74,53,.9)}
+.mc-e-agregar:hover,.mc-e-q__ok:hover{background:#8F3D2B}
+.mc-e-ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mc-e-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Selector de formato y molienda */
+.mc-e-q{position:absolute;left:0;right:0;bottom:0;z-index:4;display:grid;gap:12px;padding:16px 18px 18px;background:#FBF8F3;color:#39433A;border-top:1px solid #E6DED1;border-radius:18px 18px 14px 14px;box-shadow:0 -18px 36px -24px rgba(57,67,58,.5);animation:mc-e-sube .26s ease}
+.mc-e-q[hidden],.mc-e-velo[hidden]{display:none}
+.mc-e-q__cab{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mc-e-q__n{margin:0;font:700 16px/1.2 Lato,sans-serif;color:#39433A}
+.mc-e-q__x{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:#EEE7DC;color:#39433A;font:400 20px/1 Lato,sans-serif;cursor:pointer}
+.mc-e-q__ops{display:flex;flex-wrap:wrap;gap:6px;min-width:0;margin:0;padding:0;border:0}
+.mc-e-q__l{float:left;width:100%;margin:0 0 4px;padding:0;font:700 11px/1.2 Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#667667}
+.mc-e-op{position:relative;margin:0;cursor:pointer}
+.mc-e-op input{position:absolute;opacity:0;width:1px;height:1px}
+.mc-e-op span{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid #D7DCD3;border-radius:999px;background:#fff;color:#39433A;font:700 13.5px/1 Lato,sans-serif;transition:background-color .15s ease,border-color .15s ease}
+.mc-e-op:hover span{border-color:#39433A}
+.mc-e-op input:checked+span{background:#39433A;border-color:#39433A;color:#fff}
+.mc-e-q__ok{height:48px;margin-top:2px;border-radius:999px}
+.mc-e-q__ok.is-ok{background:#39433A}
+.mc-e-velo{position:fixed;inset:0;z-index:1000;background:rgba(30,38,32,.45)}
+@keyframes mc-e-sube{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+/* Efecto: la foto sube al carrito */
+.mc-e-vuelo{position:fixed;z-index:2147483000;pointer-events:none}
+.mc-e-vuelo img{display:block;width:100%;height:100%;object-fit:cover;box-shadow:0 12px 30px -10px rgba(30,38,32,.6)}
+/* Ficha técnica en ventana (celular: hoja desde abajo) */
+.mc-e-ficha{padding:0;border:0;border-radius:24px;width:min(1000px,calc(100vw - 64px));max-width:none;max-height:min(780px,calc(100dvh - 64px));overflow:hidden;background:#FBF8F3;color:#39433A;font-family:Lato,sans-serif;box-shadow:0 40px 90px -30px rgba(20,26,22,.6)}
+.mc-e-ficha::backdrop{background:rgba(30,38,32,.58)}
+.mc-e-ficha[open]{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);animation:mc-e-entra .26s ease-out}
+@keyframes mc-e-entra{from{transform:translateY(10px) scale(.985);opacity:0}to{transform:none;opacity:1}}
+.mc-e-ficha__x{position:absolute;top:14px;right:14px;z-index:3;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:#39433A;font:400 28px/1 Lato,sans-serif;cursor:pointer;box-shadow:0 6px 16px -8px rgba(20,26,22,.5)}
+.mc-e-ficha__x:hover{background:#39433A;color:#fff}
+.mc-e-ficha__x:focus-visible,.mc-e-ficha__carro:focus-visible,.mc-e-ficha__link:focus-visible{outline:2px solid #A84A35;outline-offset:3px}
+.mc-e-ficha__img{margin:0;min-height:0;display:flex;align-items:center;justify-content:center;background:#F6F4F0}
+.mc-e-ficha__img img{display:block;width:100%;height:100%;max-height:min(780px,calc(100dvh - 64px));object-fit:contain}
+.mc-e-ficha__txt{display:flex;flex-direction:column;gap:18px;min-height:0;overflow:auto;padding:40px 40px 28px;overscroll-behavior:contain}
+.mc-e-ficha__k{margin:0;font:700 12px/1.2 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#A84A35}
+.mc-e-ficha .mc-e-ficha__t{outline:none;margin:6px 0 4px;font:700 34px/1.12 Lato,sans-serif;color:#39433A;text-transform:none;letter-spacing:0}
+.mc-e-ficha__sub{margin:0;font:400 15px/1.4 Lato,sans-serif;color:#667667}
+.mc-e-ficha__cab{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-right:44px}
+.mc-e-sca{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:74px;height:74px;border:1.5px solid #39433A;border-radius:50%;background:#fff;color:#39433A;box-shadow:0 0 0 4px #FBF8F3,0 0 0 5px #D7DCD3}
+.mc-e-sca[hidden]{display:none}
+.mc-e-sca b{font:700 21px/1 Lato,sans-serif}
+.mc-e-sca small{margin-top:3px;font:700 10.5px/1 Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#667667}
+.mc-e-ficha__cuerpo{display:flex;flex-direction:column;gap:16px}
+.mc-e-ficha__fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mc-e-sello{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;background:#39433A;color:#fff;font:700 14px/1 Lato,sans-serif}
+.mc-e-perfil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+.mc-e-perfil div{padding:12px 14px;border-radius:14px;background:#ECEFE9}
+.mc-e-perfil dt{font:700 11px/1.2 Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#667667}
+.mc-e-perfil dd{margin:6px 0 0;font:400 17px/1.2 Lato,sans-serif;color:#39433A}
+.mc-e-tabla{margin:0;border-top:1px solid #E6DED1}
+.mc-e-tabla div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #E6DED1}
+.mc-e-tabla dt{font:400 14px/1.4 Lato,sans-serif;color:#667667}
+.mc-e-tabla dd{margin:0;font:400 15.5px/1.4 Lato,sans-serif;color:#39433A}
+.mc-e-ficha__rec,.mc-e-ficha__carga{margin:0;font:400 13.5px/1.45 Lato,sans-serif;color:#667667}
+.mc-e-ficha__pend{margin:0;padding:12px 14px;border:1px dashed #C7A58C;border-radius:12px;background:#fff;font:400 14px/1.45 Lato,sans-serif;color:#7A3F2C}
+.mc-e-ficha__pie{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 18px;margin-top:auto;padding-top:16px;border-top:1px solid #ECE4D8}
+.mc-e-ficha__link{color:#39433A;font:700 14.5px/1.3 Lato,sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.mc-e-ficha__link:hover{color:#A84A35}
+.mc-e-ficha__carro{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px 0 18px;border:0;border-radius:999px;background:#A84A35;color:#fff;font:700 15px/1 Lato,sans-serif;cursor:pointer}
+.mc-e-ficha__carro:hover{background:#8F3D2B}
+html.mc-e-sin-scroll{overflow:hidden}
+@media (max-width:767.98px){
+  .mc-e-mini__img{width:44px;height:44px}
+  .mc-e-mini{font-size:10.5px}
+  .mc-e-chips li{padding:5px 10px;font-size:12px}
+  .mc-e-pie{flex-direction:column;align-items:stretch;gap:10px}
+  .mc-e-precio b{font-size:20px}
+  .mc-e-agregar{height:44px;padding:0 14px}
+  .mc-e-q{position:fixed;z-index:1001;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;box-shadow:0 -24px 50px -10px rgba(30,38,32,.35)}
+  .mc-e-q__n{font-size:18px}
+  .mc-e-op span{height:40px}
+  .mc-e-ficha{width:100%;max-width:100%;margin:auto 0 0;max-height:92dvh;border-radius:22px 22px 0 0}
+  .mc-e-ficha[open]{display:flex;flex-direction:column;animation-name:mc-e-sube}
+  .mc-e-ficha__img{flex:none;height:min(68vw,270px);padding:6px 0 0}
+  .mc-e-ficha__img img{width:auto;max-width:100%;max-height:100%}
+  .mc-e-ficha__txt{flex:1 1 auto;padding:20px 20px 24px;gap:16px}
+  .mc-e-ficha .mc-e-ficha__t{font-size:28px}
+  .mc-e-ficha__cab{padding-right:0}
+  .mc-e-sca{width:66px;height:66px}
+  .mc-e-sca b{font-size:19px}
+  .mc-e-perfil{grid-template-columns:1fr 1fr}
+  .mc-e-tabla div{grid-template-columns:110px 1fr}
+  .mc-e-ficha__pie{flex-direction:column-reverse;align-items:stretch;text-align:center;position:sticky;bottom:-24px;margin:0 -20px -24px;padding:14px 20px 18px;background:#FBF8F3}
+}
+@media (max-width:575.98px){
+  .mc-e-cab{flex-direction:column;align-items:stretch;gap:10px}
+  .mc-cat .mc-card .mc-e-cab .mc-card__n,.mc-cat .mc-card .mc-e-cab .mc-card__n a{word-break:normal;overflow-wrap:normal;hyphens:none}
+  .mc-e-sub{font-size:13px}
+  .mc-e-mini{flex-direction:row;align-self:flex-start;gap:8px;margin:0;padding:0;font-size:12px}
+  .mc-e-mini__img{width:34px;height:34px}
+  .mc-card .mc-e-chips li:nth-child(3){display:none}
+}
+@media (prefers-reduced-motion:reduce){.mc-e-q,.mc-e-ficha[open]{animation:none}.mc-e-mini__img,.mc-e-agregar{transition:none}}
+/* Ficha más larga con recetas: el texto se desplaza dentro y el pie queda fijo abajo */
+@media (min-width:768px){
+  .mc-e-ficha__txt{max-height:min(780px,calc(100dvh - 64px))}
+  .mc-e-ficha__pie{position:sticky;bottom:-28px;margin:0 -40px -28px;padding:14px 40px 22px;background:#FBF8F3;z-index:1}
+}
+/* Recetas con íconos en la ficha (13 dic) */
+.mc-e-rec{margin:0;padding:16px;border:1px solid #E6DED1;border-radius:16px;background:#FBF8F3}
+.mc-e-rec__k{margin:0 0 10px;font:700 11px/1.2 Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#667667}
+.mc-e-rec__tabs{display:flex;gap:8px;flex-wrap:wrap}
+.mc-e-rec__tab{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px 8px 10px;border:1px solid #CFD5CB;border-radius:999px;background:#fff;color:#39433A;font:700 14px/1 Lato,sans-serif;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.mc-e-rec__tab:hover{border-color:#39433A}
+.mc-e-rec__tab[aria-selected="true"]{background:#39433A;border-color:#39433A;color:#fff}
+.mc-e-rec__tab:focus-visible{outline:2px solid #39433A;outline-offset:2px}
+.mc-e-rec__pasos{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.mc-e-rec__pasos[hidden]{display:none}
+.mc-e-rec__pasos li{display:flex;align-items:flex-start;gap:10px;font:400 14.5px/1.4 Lato,sans-serif;color:#39433A}
+.mc-e-rec__ico{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#ECEFE9;color:#515E52}
+.mc-e-rec__ico svg{width:20px;height:20px}
+.mc-e-rec__pasos li>span:last-child{padding-top:8px}
+@media (max-width:767px){
+  .mc-e-rec{padding:14px}
+  .mc-e-rec__tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .mc-e-rec__tab{flex-direction:column;justify-content:center;gap:4px;min-height:62px;padding:8px 4px;border-radius:14px;font-size:12.5px;line-height:1.15;text-align:center}
+  .mc-e-rec__pasos{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.mc-e-rec__tab{transition:none}}
+/* Selector de escritorio alineado al borde inferior de la foto: cubre todo el texto de la tarjeta (13 dic) */
+@media (min-width:768px){
+  .mc-e-q{display:flex;flex-direction:column;gap:12px;border-radius:0 0 14px 14px;box-shadow:none;border-top:1px solid #E6DED1}
+  .mc-e-q__ok{margin-top:auto}
+  .mc-e-q__n{font-size:19px}
+}

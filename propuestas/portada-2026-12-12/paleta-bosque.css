@@ -1,0 +1,68 @@
+/* ===== PALETA 1 · Bosque + crema + terracota (12 dic 2026) =====
+   Elegida por los socios. Para deshacer: borrar desde este comentario hasta "FIN paleta bosque".
+   Alcance: portada (body:has(#component-showcase-42961)) + acento terracota en precios y "Nuevo" de todas las tarjetas. */
+:root{--mc-bosque:#39433A;--mc-crema:#F4EFE6;--mc-crema-t:#FBF8F3;--mc-terracota:#A84A35;--mc-terracota-o:#8E3D2B}
+
+/* 1. Fondo general de la portada en crema (el pie y la barra siguen verdes) */
+html body:has(#component-showcase-42961),
+html body:has(#component-showcase-42961) .main-container{background-color:var(--mc-crema)!important}
+html body .mc-split,html body .mc-split .mc-split__container{background-color:var(--mc-crema)!important}
+html body #component-grid-layout-1 > section.theme-section{background-color:var(--mc-crema)!important}
+
+/* 2. Botón principal del slider en terracota */
+html body #component-slider-67661 a.button.button--main,html body #component-slider-1 a.button.button--main{background:var(--mc-terracota)!important;border-color:var(--mc-terracota)!important;color:#fff!important}
+html body #component-slider-67661 a.button.button--main:hover,html body #component-slider-1 a.button.button--main:hover,
+html body #component-slider-67661 a.button.button--main:focus-visible{background:var(--mc-terracota-o)!important;border-color:var(--mc-terracota-o)!important}
+
+/* 3. Vitrina sobre bosque: título + 6 cafés forman un solo bloque con la franja de confianza */
+html body .mc-cafes-head{position:relative;background:var(--mc-bosque);box-shadow:0 0 0 100vmax var(--mc-bosque);clip-path:inset(0 -100vmax)}
+html body .mc-cafes-head .mc-home-eyebrow{color:#B9BFB0!important}
+html body .mc-cafes-head .mc-home-title{color:#fff!important}
+html body .mc-cafes-head .mc-home-desc{color:#DCE0D6!important}
+html body .mc-cafes-head a.mc-cafes-link.mc-cafes-link{color:#fff!important;text-decoration-color:#E3A08E!important}
+html body .mc-cafes-head::before{filter:brightness(0) invert(1);opacity:.10!important}
+html body #component-showcase-42961,html body #component-showcase-42961 > section.theme-showcase{background:var(--mc-bosque)!important}
+html body #component-showcase-42961{padding-bottom:72px!important;box-shadow:0 -48px 0 0 var(--mc-bosque)}
+html body #component-showcase-42961::after{filter:brightness(0) invert(1);opacity:.10!important}
+html body #component-showcase-42961 .product-block__wrapper{background:var(--mc-crema-t);border-radius:6px;overflow:hidden}
+html body #component-showcase-42961 .product-block__content{background:var(--mc-crema-t);padding:16px 16px 18px!important}
+html body #component-showcase-42961 .mc-badge{border-color:#C9B9A6!important;color:#5E4A3A!important}
+
+/* 4. Precio y "Nuevo" con el único color de acción (todas las tarjetas de producto) */
+html body .product-block .product-block__price:not(.product-block__price--text){color:var(--mc-terracota)!important;font-weight:700!important}
+html body #component-showcase-42961 .product-block__price:not(.product-block__price--text){font-size:20px!important}
+html body .product-block .product-block__price--text{color:#7A6F64!important}
+html body .product-block__label--new{background:var(--mc-terracota)!important;color:#fff!important}
+
+/* 5. Guía de elección y colecciones sobre crema */
+html body .mc-guia__tab{background:var(--mc-crema-t)}
+html body .mc-guia__tab[aria-selected="true"]{background:var(--mc-bosque)}
+html body a.mc-guia__cafe.mc-guia__cafe{background:var(--mc-crema-t)}
+html body .mc-guia__precio{color:var(--mc-terracota)!important;font-weight:700}
+html body .mc-guia__cta{background:var(--mc-terracota)!important}
+html body a.mc-guia__cafe:hover .mc-guia__cta{background:var(--mc-terracota-o)!important}
+
+/* 6. Carrito destacado en la barra: círculo terracota (pedido del dueño "resaltar", 12 dic) */
+html body header.header .header__item--cart .header__link.header__link{background:#A84A35!important;border-radius:50%!important;width:44px!important;height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0!important;color:#fff!important;transition:background-color .25s ease,box-shadow .25s ease}
+html body header.header .header__item--cart .header__link.header__link:hover,
+html body header.header .header__item--cart .header__link.header__link:focus-visible{background:#8E3D2B!important;box-shadow:0 0 0 4px rgba(168,74,53,.25)}
+html body header.header .header__item--cart .header__icon{font-size:22px!important;width:22px!important;height:22px!important;color:#fff!important}
+html body header.header .header__item--cart .theme-cart-counter{background:#F4EFE6!important;color:#A84A35!important;font-weight:700!important;box-shadow:0 0 0 2px #39433A}
+
+/* 7. Terracota en todo el recorrido de compra (pedido del dueño, 12 dic): ficha, carro lateral, carro, contacto y mayoristas */
+html body #add-to-cart.button.button--main,
+html body #sidebar-cart a.button.button--main:not(.button--bordered),
+html body a#proceed_to_checkout.button,
+html body input#submit_contact.button,
+html body .mx a.mx-btn,
+html body .mx-form button[type="submit"]{background:var(--mc-terracota)!important;border-color:var(--mc-terracota)!important;color:#fff!important}
+html body #add-to-cart.button.button--main:hover,html body #add-to-cart.button.button--main:focus-visible,
+html body #sidebar-cart a.button.button--main:not(.button--bordered):hover,
+html body a#proceed_to_checkout.button:hover,html body a#proceed_to_checkout.button:focus-visible,
+html body input#submit_contact.button:hover,
+html body .mx a.mx-btn:hover,html body .mx-form button[type="submit"]:hover{background:var(--mc-terracota-o)!important;border-color:var(--mc-terracota-o)!important}
+html body #add-to-cart.button.button--main:disabled{background:#B9BFB0!important;border-color:#B9BFB0!important}
+html body product-price .product-page__price:not(.product-page__price--old):not(.product-page__price--tax-label):not(.product-page__price--without-tax):not(.product-page__price--lowest-recent-price){color:var(--mc-terracota)!important;font-weight:700!important;font-size:26px!important;letter-spacing:-.01em}
+
+@media (prefers-reduced-motion:reduce){html body header.header .header__item--cart .header__link.header__link{transition:none!important}html body #component-slider-67661 a.button.button--main,html body #component-slider-1 a.button.button--main{transition:none!important}}
+/* ===== FIN paleta bosque ===== */
