@@ -23,3 +23,9 @@ Pedido del dueño (19:37): "perfecto vamos con los cambios y subelos a producci�
 - En layout.liquid borrar el bloque CSS `CATÁLOGO BOTONES 13 dic` ... `FIN` y el bloque HTML entre los comentarios `CATÁLOGO BOTONES 13 dic` / `FIN CATÁLOGO BOTONES 13 dic`. El catálogo vuelve a "Ver ficha" (vista rápida) de Kaizen.
 - O pegar el contenido de `respaldo-layout-2026-12-13-catalogo.txt` en layout.liquid.
 - Los activos mc-sabor-*/mc-mini-* pueden quedarse (no se cargan si no hay script).
+
+## Ajuste 13-dic ~21:15: tarjeta Geisha "descuadrada" (pedido del dueño)
+- Causa: el sello "89 SCA · Edición Reserva" ocupaba una fila extra y el nombre iba a 28 px en dos líneas, así que nombre, notas y miniatura quedaban más abajo que en Manzanares y Huila.
+- Arreglo (= ajuste-geisha.css), dentro del bloque CSS, justo antes de "FIN CATÁLOGO BOTONES 13 dic": el sello pasa sobre la foto (en celular, solo el círculo 89 SCA), el nombre va al mismo tamaño que el resto y en celular todos los nombres reservan dos líneas. Solo para /all y /cafes (`.mc-cat:not(.mc-cat--home)`); la portada tiene su propio ajuste, que hizo el otro hilo.
+- Verificado en /all y /cafes a 1920, 820 y 390: nombre, notas y precio de Geisha a la misma altura que las otras tarjetas, sin scroll horizontal.
+- Deshacer: borrar ese sub-bloque "Ajuste 13 dic noche: tarjeta Geisha".
