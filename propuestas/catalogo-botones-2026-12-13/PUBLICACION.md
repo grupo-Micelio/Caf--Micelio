@@ -33,3 +33,9 @@ Pedido del dueño (19:37): "perfecto vamos con los cambios y subelos a producci�
 ## Ajuste 13-dic ~22:00 (celular, comentarios del dueño)
 - Sello 89 SCA más chico (círculo de 34 px sobre fondo redondo de 40 px), alineado con el borde del texto. "CLP · 250 g" en la misma línea del precio y más chico (precio 17 px bajo 400 px de ancho).
 - = ajuste-celular-precio-sello.css, sub-bloque "Ajuste 13 dic 22:00" antes de "FIN CATÁLOGO BOTONES 13 dic". Verificado en /all y /cafes a 390, 360 y 1920 (escritorio sin cambios). Deshacer: borrar ese sub-bloque.
+
+## Ajuste 13-dic ~22:10: miniaturas de sabor centradas (pedido del dueño: "que la estrella esté cuadrada ... aplicarlo a todos")
+- Nuevas miniaturas v2 (carpeta mini2/): se recorta solo la figura de cada tabla de sabor (sin las palabras de las notas), centrada en un cuadrado con 5 % de aire, 192 px. Subidas como activos mc-mini2-<slug>.webp (las mc-mini-* viejas quedan sin uso).
+- layout.liquid: el mapa window.mcSabor apunta a 'mc-mini2-…'; CSS ".mc-e-mini__img{background-size:100%}" (antes 118 %) en el sub-bloque "Ajuste 13 dic 22:10". Vale para /all, /cafes y la vitrina de portada.
+- Verificado: las 6 miniaturas cargan (192 px) en /all, /cafes e Inicio.
+- Deshacer: volver 'mc-mini2-' a 'mc-mini-' en el mapa y borrar el sub-bloque.
