@@ -26,7 +26,7 @@ var cafes=[['micorriza','Micorriza'],['manzanares','Manzanares'],['gaseke-a1','G
 var pie='<div class="mc-mm-x mc-mm-pie"><p class="mc-mm-dato"><span class="mc-mm-punto"></span>Todos los días · 08:00–21:00</p><p class="mc-mm-dir">Los Tilos 669, Puerto Varas</p><a class="mc-mm-cta" href="/cafes">Elegir tu café</a></div>';
 if(P==='A') body.insertAdjacentHTML('beforeend',pie);
 if(P==='B'){ m.insertAdjacentHTML('afterbegin','<span class="mc-mm-x mc-mm-asa" aria-hidden="true"></span>'); body.insertAdjacentHTML('beforeend','<div class="mc-mm-x mc-mm-pie"><a class="mc-mm-cta" href="/cafes">Elegir tu café</a><p class="mc-mm-dir">Los Tilos 669, Puerto Varas · 08:00–21:00</p></div>'); }
-if(P==='C'){ var s='<div class="mc-mm-x mc-mm-cafes"><p class="mc-mm-tit">Nuestros cafés</p><div class="mc-mm-fila">'; cafes.forEach(function(c,k){s+='<a href="/'+c[0]+'" style="--i:'+(k+4)+'"><span class="mc-mm-bola">'+c[1].charAt(0)+'</span>'+c[1]+'</a>';}); s+='</div></div>'; body.insertAdjacentHTML('beforeend',s); }
+if(P==='C'){ var s='<div class="mc-mm-x mc-mm-cafes"><p class="mc-mm-tit">Nuestros cafés</p><div class="mc-mm-fila">'; cafes.forEach(function(c,k){s+='<a href="/'+c[0]+'" style="--i:'+(k+4)+'"><span class="mc-mm-bola" style="background-image:url(https://assets.jumpseller.com/store/micelio-cafe/themes/996583/mc-mini2-'+c[0]+'.webp)"></span>'+c[1]+'</a>';}); s+='</div></div>'; body.insertAdjacentHTML('beforeend',s); }
 var G='#39433A',T='#A84A35',C='#EEF0EC';
 var base=
 '#mobile-menu.mc-mm{font-family:Lato,sans-serif;visibility:visible}'+
