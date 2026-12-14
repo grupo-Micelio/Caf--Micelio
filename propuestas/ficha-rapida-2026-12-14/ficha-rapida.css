@@ -77,7 +77,7 @@ dialog.mc-fr[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.0
  .mc-fr__x{right:12px;top:12px;width:36px;height:36px}
  .mc-fr__ops--mol .mc-fr__op>span{min-height:70px;font-size:11.5px}
  .mc-fr .mc-mol-ic{width:30px;height:30px}
- .mc-fr__perfil{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mc-fr__perfil{gap:6px}.mc-fr__perfil div{padding:9px 8px}.mc-fr__perfil dt{font-size:8.5px;letter-spacing:.1em}.mc-fr__perfil dd{font-size:12px}
  .mc-fr__pie{padding:12px 18px calc(14px + env(safe-area-inset-bottom))}
 }
 @media (min-width:768px){.mc-fr__mini{display:none}.mc-fr__cab{display:block}}
