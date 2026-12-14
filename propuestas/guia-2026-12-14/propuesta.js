@@ -45,7 +45,7 @@ B:
 '.mc-g2--B .mc-card:hover .mc-g2-rueda,.mc-g2--B .mc-card:focus-within .mc-g2-rueda{opacity:0;transform:scale(1.06)}',
 C:
 '.mc-g2--C .mc-g2-cat{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;scrollbar-width:none;border-radius:16px}.mc-g2--C .mc-g2-cat::-webkit-scrollbar{display:none}'+
-'.mc-g2--C .mc-g2-cat .mc-card{flex:0 0 100%!important;scroll-snap-align:start;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);animation:none!important}'+
+'.mc-g2--C .mc-g2-cat .mc-card{max-width:none!important;width:100%!important;flex:0 0 100%!important;scroll-snap-align:start;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);animation:none!important}'+
 '.mc-g2--C .mc-g2-cat .mc-card .mc-card__img{aspect-ratio:auto!important;height:100%!important;min-height:300px}'+
 '.mc-g2--C .mc-g2-cat .mc-card .mc-card__body{padding:22px!important;justify-content:center}'+
 '.mc-g2--C .mc-g2-cat .mc-card .mc-card__n{font-size:24px!important}'+
