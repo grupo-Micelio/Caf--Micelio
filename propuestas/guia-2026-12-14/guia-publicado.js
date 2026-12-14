@@ -1,5 +1,8 @@
 (function(){
-function listo(){return document.querySelectorAll('.mc-cat--home .mc-card[data-slug]').length>=6}
+function orig(){return document.querySelectorAll('.mc-cat--home:not(.mc-g2-cat) .mc-card[data-slug]')}
+function conPrecio(){return [].every.call(orig(),function(c){var b=c.querySelector('.mc-e-precio');return b&&/\$/.test(b.textContent)})}
+function listo(){return orig().length>=6&&conPrecio()}
+function precios(){[].forEach.call(document.querySelectorAll('.mc-g2-cat .mc-card[data-slug]'),function(k){var o=document.querySelector('.mc-cat--home:not(.mc-g2-cat) .mc-card[data-slug="'+k.getAttribute('data-slug')+'"]');var a=o&&o.querySelector('.mc-e-precio'),b=k.querySelector('.mc-e-precio');if(a&&b&&a.innerHTML!==b.innerHTML)b.innerHTML=a.innerHTML})}
 function init(){
 
 var P='B',d=document,g=d.querySelector('.mc-guia');if(!g||g.classList.contains('mc-g2'))return;
@@ -27,5 +30,5 @@ function mover(){var t=tabs&&tabs.querySelector('[aria-selected="true"]'),i=tabs
 });
 if(tabs){tabs.addEventListener('click',function(){setTimeout(mover,0)});tabs.addEventListener('keydown',function(){setTimeout(mover,0)});addEventListener('resize',mover);setTimeout(mover,50);}
 }
-var n=0;(function esperar(){if(listo())init();else if(n++<40)setTimeout(esperar,150)})();
+var n=0;(function esperar(){if(listo()){init();precios()}else if(n++<60)setTimeout(esperar,150);else if(orig().length>=6){init();var k=0,t=setInterval(function(){precios();if(conPrecio()||++k>40)clearInterval(t)},250)}})();
 })();
