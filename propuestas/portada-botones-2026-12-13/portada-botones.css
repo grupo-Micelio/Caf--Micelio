@@ -50,3 +50,13 @@ html body a.mc-colec__item:hover .mc-colec__cta{background:#fff!important}
 
 @media (prefers-reduced-motion:reduce){html body .mc-guia__cta,html body a.mc-visita__link,html body #component-slider-67661 a.button--main{transition:none}}
 /* ===== FIN PORTADA BOTONES 14 dic ===== */
+
+/* ===== Ajustes en vivo 14 dic (publicados) ===== */
+/* Sin línea entre el título y la vitrina */
+html body:has(.mc-cat--home) .mc-cafes-head{box-shadow:none}
+html body:has(.mc-cat--home) #component-custom-code-97334{background:#39433A}
+/* Geisha alineada con su fila: sello sobre la foto */
+html body .mc-cat--home .mc-card--reserva .mc-card__n{font-size:21px}
+html body .mc-cat--home .mc-card--reserva .mc-card__tag{position:absolute;top:14px;left:14px;z-index:2;margin:0;padding:5px 14px 5px 5px;border-radius:999px;background:rgba(30,38,32,.88);color:#C9B98F}
+html body .mc-cat--home .mc-card--reserva .mc-card__tag .mc-sello-mini{width:38px;height:38px;font-size:13px}
+@media (max-width:767.98px){html body .mc-cat--home .mc-card--reserva .mc-card__n{font-size:17px}html body .mc-cat--home .mc-card--reserva .mc-card__tag{top:8px;left:8px;padding:3px 10px 3px 3px;font-size:10px;letter-spacing:.08em}html body .mc-cat--home .mc-card--reserva .mc-card__tag .mc-sello-mini{width:30px;height:30px;font-size:11px}}

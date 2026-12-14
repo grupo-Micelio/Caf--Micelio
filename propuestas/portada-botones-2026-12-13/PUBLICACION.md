@@ -1,0 +1,27 @@
+# Portada: botones del catálogo — PUBLICADO 14-dic-2026 (~00:00–00:15 Chile)
+OK del dueño: "perfecto vamos con el cambio." (solo botones; el fondo del panel principal sigue sin elegir).
+
+## Qué cambió en Beer (996583)
+1. layout.liquid, dentro de `<style id="micelio-ux">`, antes de `</style>`: bloque
+   `/* ===== PORTADA BOTONES 14 dic ... */` → `/* ===== FIN PORTADA BOTONES 14 dic ===== */`
+   (= portada-botones.css + copia de los estilos de custom-code-18819, sin la regla del logo del pie).
+2. layout.liquid, script micelio-catalogo-js: selector
+   `'#theme-section-product-feed .product-block'` → `'#theme-section-product-feed .product-block, #component-showcase-42961 .product-block'`
+   (lee el Perfil desde la vitrina nativa de portada).
+3. custom-code-97334 (Inicio): al final, sección `.mc-cat.mc-cat--home` con la grilla de 6 cafés copiada de 18819
+   ("Agregar" con formato + molienda y "Ficha técnica"). La vitrina nativa showcase-42961 queda oculta por CSS (fuente de datos).
+4. Ajustes tras publicar: sin línea bajo "Cafés recién tostados"; Geisha con sello sobre la foto para que su fila quede pareja.
+
+## Verificado en vivo
+1366 / 1024 / 390 sin scroll horizontal, 6 botones Agregar, precios reales. Carro probado a 390 (hoja fija arriba) y devuelto a su estado.
+
+## Respaldos (activos del tema)
+- respaldo-layout-2026-12-14-portada.txt (layout completo antes del cambio)
+- respaldo-custom-code-97334-2026-12-14.txt (HTML de 97334 antes del cambio)
+
+## Deshacer
+1. layout.liquid: borrar desde "PORTADA BOTONES 14 dic" hasta "FIN PORTADA BOTONES 14 dic" y volver el selector del punto 2 a su forma original (o pegar el respaldo completo, perdiendo cambios posteriores de otros hilos).
+2. custom-code-97334: pegar el contenido de respaldo-custom-code-97334-2026-12-14.txt y Guardar.
+La vitrina nativa vuelve a verse sola al quitar el CSS.
+
+Nota: la vitrina de portada es una copia escrita a mano de 18819. Un café nuevo hay que sumarlo en ambos.
