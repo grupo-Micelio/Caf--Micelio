@@ -36,3 +36,11 @@ Antes de "FIN PORTADA BOTONES 14 dic":
 - `html body .mc-guia .mc-home-eyebrow, .mc-guia .mc-home-desc, .mc-guia .mc-guia__intro p {display:none!important}` (todas las versiones; también oculta "Perfil de taza").
 - `@media (max-width:767.98px){ .mc-cat--home .mc-card__n{min-height:40.8px} }` (nombres de 2 líneas como Geisha no bajan su "Ficha técnica").
 Deshacer: borrar esas reglas. Textos siguen en custom-code-39493.
+
+## 13-dic ~22:10 Chile (01:10 UTC): panel principal opción B (díptico con bolsas) PUBLICADO
+OK: el dueño eligió B en la tarjeta y luego "perfecto vamos con el cambio" / "lo ultimo que trabajamos aplicalo".
+- Activos del tema: mc-panel-bolsas.webp (1600x2000, 208 KB) y mc-panel-bolsas-800.webp (celular, 65 KB), foto DSC06151. Respaldo: respaldo-layout-2026-12-14-panel.txt.
+- layout.liquid: bloque "PANEL BOLSAS 14 dic" ... "FIN PANEL BOLSAS 14 dic" justo después de "FIN PORTADA BOTONES 14 dic" (código en propuestas/panel-bolsas-2026-12-14/panel-bolsas-publicado.css), y antes de </head> dos <link rel="preload"> dentro de {% if template == 'home' %}.
+- Editor visual, diapositiva slide-02772: Descripción = "Pequeños lotes, recién tostados en Puerto Varas."
+- Solo cambia la 1.ª diapositiva; las otras dos siguen igual. La foto original de la diapositiva (cascada) sigue cargada pero oculta: si el dueño sube la foto de bolsas a la diapositiva, se puede quitar ese peso.
+Deshacer: borrar el bloque PANEL BOLSAS y las dos líneas de precarga; borrar la descripción de la diapositiva en el editor visual.
