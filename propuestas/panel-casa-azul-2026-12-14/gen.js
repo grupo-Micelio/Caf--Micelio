@@ -5,7 +5,7 @@ const txt=(cls='')=>`<div class="tx ${cls}"><p class="k">Del sur de Chile a tu c
 const dots='<div class="dots"><i></i><i></i><i></i></div>';
 const V={
 A:(m)=> m?`<div class="full" style="background-image:url(${I}DSC03426.jpg);background-position:50% 60%"></div><div class="gb"></div>${txt('bot')}${dots}`
- :`<div class="tri"><div style="background-image:url(${I}DSC02768.jpg);background-position:50% 100%"><span class="cap">01 · Bosque</span></div><div style="background-image:url(${I}DSC03426.jpg);background-position:50% 62%"><span class="cap">02 · Tueste</span></div><div style="background-image:url(${I}DSC03297.jpg);background-position:50% 55%"><span class="cap">03 · Taza</span></div></div><div class="gb"></div>${txt('bot')}${dots}`,
+ :`<div class="tri"><div style="background-image:url(${I}DSC02768.jpg);background-position:50% 84%"><span class="cap">01 · Bosque</span></div><div style="background-image:url(${I}DSC03426.jpg);background-position:50% 62%"><span class="cap">02 · Tueste</span></div><div style="background-image:url(${I}DSC03297.jpg);background-position:50% 55%"><span class="cap">03 · Taza</span></div></div><div class="gb"></div>${txt('bot')}${dots}`,
 B:(m)=>`<div class="di"><div class="di__p">${txt()}</div><div class="di__f" style="background-image:url(${I}DSC03426.jpg);background-position:50% ${m?'62%':'58%'}"></div></div>${dots}`,
 C:(m)=>`<div class="di"><div class="di__p">${txt()}</div><div class="di__f" style="background-image:url(${I}DSC02793.jpg);background-position:50% ${m?'40%':'45%'}"></div></div>${dots}`,
 D:(m)=>`<div class="full" style="background-image:url(${I}DSC03417.jpg);background-position:${m?'40% 50%':'50% 62%'}"></div><div class="${m?'gb':'gl'}"></div>${txt(m?'bot':'left')}${dots}`,
@@ -31,10 +31,10 @@ const css=`*{box-sizing:border-box;margin:0}body{font-family:Lato,sans-serif;bac
 .m .t{font-size:32px}.m .s{font-size:15px}.m .tx.bot,.m .tx.left{left:22px;right:22px;bottom:56px;top:auto;transform:none}
 .m .di{grid-template-columns:1fr;grid-template-rows:55% 45%}.m .di__f{order:-1}.m .di__p .tx{left:22px;right:22px;top:24px;transform:none}
 .strip{background:#39433A;padding:20px 0 30px;display:flex;justify-content:center}.strip div{width:1216px;display:grid;grid-template-columns:1fr 1.15fr .9fr 1.45fr;gap:16px}.strip span{height:72px;border:1px solid rgba(211,218,207,.18);border-radius:16px;background:rgba(238,240,236,.05)}
-.m .strip div{grid-template-columns:1fr 1fr;width:auto;margin:0 16px}`;
+.m .strip div{grid-template-columns:1fr 1fr;width:calc(100% - 32px)}`;
 (async()=>{const b=await chromium.launch();
 for(const [w,m] of [[1920,false],[390,true]]){const p=await b.newPage({viewport:{width:w,height:m?820:900},deviceScaleFactor:1});
- for(const k of Object.keys(V)){const html=`<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet"><style>${css}</style></head><body class="${m?'m':''}"><div class="nav"><span>PRODUCTO</span><span>MAYORISTAS</span><span class="lg">MICELIO</span><span>NOSOTROS</span><span>CONTACTO</span><span class="c"></span></div><section class="h">${V[k](m)}</section><div class="strip"><div><span></span><span></span><span></span><span></span></div></div></body></html>`;
+ for(const k of Object.keys(V)){const html=`<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet"><style>${css}</style></head><body class="${m?'m':''}"><img src="${m?'hdr-m.png':'hdr-d.png'}" style="display:block;width:100%;height:${m?73:84}px"><section class="h">${V[k](m)}</section><div class="strip"><div><span></span><span></span><span></span><span></span></div></div></body></html>`;
   fs.writeFileSync('t.html',html);await p.goto('file://'+process.cwd()+'/t.html',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
   await p.screenshot({path:`${k}-${w}.jpg`,quality:85,type:'jpeg'});}
  await p.close();}
