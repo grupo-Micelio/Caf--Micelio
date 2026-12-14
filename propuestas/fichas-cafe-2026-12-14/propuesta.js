@@ -11,7 +11,7 @@ html body .product-page .product-page__info>*{margin-bottom:0}
 html body .product-page .product-price{margin:6px 0 14px!important}
 html body .product-page .product-options__title{font:700 11px/1 Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#667667;margin:0 0 8px}
 html body .product-page .product-options__fieldset{margin:0 0 16px}
-html body .product-page .product-options__group{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+html body .product-page .product-options__group{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;align-items:stretch!important}
 html body .product-page .product-options__group>label{width:auto!important;max-width:none!important;flex:none!important}
 html body .product-page .mc-tam .product-options__group{grid-template-columns:repeat(3,1fr)}
 html body .product-page label.product-options__selector{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;padding:10px 6px!important;margin:0!important;border:1px solid #cfd4cb!important;border-radius:14px!important;background:#fff!important;color:#39433A!important;font:600 12.5px/1.2 Lato,sans-serif!important;text-transform:none!important;transition:border-color .2s,background .2s,transform .2s;cursor:pointer}
@@ -97,8 +97,9 @@ html body .product-page .mc-rec-solo details.mc-ficha-recetas>summary{display:no
  html body .product-page label.product-options__selector{min-height:68px;font-size:11.5px!important;border-radius:12px!important}
  .mc-mol-ic{width:32px;height:32px}
  .mc-vist{grid-template-columns:repeat(2,1fr)}
- html body .product-page ol.mc-ruta{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;margin-right:-16px!important;padding-right:16px!important;scrollbar-width:none}
- html body .product-page ol.mc-ruta>li{flex:0 0 28%;scroll-snap-align:start}
+ html body .product-page ol.mc-ruta{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;margin-right:-16px!important;padding-right:16px!important;scrollbar-width:none}
+ html body .product-page ol.mc-ruta>li{flex:0 0 28%!important;width:28%!important;scroll-snap-align:start}
+ .mc-d-lead{font-size:15.5px!important}
  .mc-ruta::before{left:12%;right:0}
  .mc-sello-h1{width:46px;height:46px;margin-left:10px}.mc-sello-h1 b{font-size:15px}
 }
