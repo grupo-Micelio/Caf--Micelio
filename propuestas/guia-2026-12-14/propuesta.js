@@ -33,7 +33,7 @@ var css=
 '.mc-g2 [role=tabpanel]:not([hidden]) .mc-g2-cat .mc-card:nth-child(2){animation-delay:.07s}.mc-g2 [role=tabpanel]:not([hidden]) .mc-g2-cat .mc-card:nth-child(3){animation-delay:.14s}'+
 '@keyframes mcG2In{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}'+
 '.mc-g2 .mc-g2-cat{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;justify-content:start;margin:0!important;padding:0!important;background:none!important;width:100%}'+
-'.mc-g2 .mc-g2-cat .mc-card{margin:0!important;width:auto!important;max-width:330px!important}'+
+'.mc-g2 .mc-g2-cat .mc-card{margin:0!important;width:auto!important;max-width:290px!important}.mc-g2 .mc-g2-cat .mc-card__img{aspect-ratio:1/1!important;height:auto!important}'+
 '.mc-g2 .mc-guia__cafes{display:block!important}'+
 '@media (max-width:767.98px){.mc-g2 .mc-g2-cat{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:2px 2px 8px!important;scrollbar-width:none}.mc-g2 .mc-g2-cat::-webkit-scrollbar{display:none}.mc-g2 .mc-g2-cat .mc-card{flex:0 0 calc(50% - 6px);scroll-snap-align:start}}'+
 '@media (prefers-reduced-motion:reduce){.mc-g2 *{animation:none!important;transition:none!important}}';
