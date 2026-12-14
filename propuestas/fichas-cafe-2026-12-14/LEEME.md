@@ -4,6 +4,7 @@ Pedido del dueño (14-dic ~00:40 Chile): todas las páginas de los granos con m�
 ## Común a A, B y C
 - Migas ocultas solo en fichas: `body:has(.product-page) #theme-section-breadcrumbs`.
 - SKU oculto en la ficha (pedido del dueño 14-dic "saca los sku").
+- Bajada de la descripción oculta en pantalla (pedido "saca el texto"); sigue en el HTML. Sello SCA más grande junto al nombre (pedido "que destaque").
 - Galería fija al bajar (≥768 px), menos aire arriba y entre bloques.
 - Molienda: tarjetas con dibujo por tipo (montón fino, medio, trozos gruesos, grano entero) que "caen" al elegir y tiemblan al pasar el mouse; línea con el método sugerido (Fino: espresso y moka; Medio: V60, Chemex y AeroPress; Grueso: prensa francesa; Grano entero: moler en casa). Tamaño: bolsita que crece con el formato.
 - Descripción: se oculta el título "Descripción"; queda la bajada; las líneas repetidas con la ficha técnica (Ideal para, Notas, Origen, Finca, Altitud, Varietal, "Tostado en Puerto Varas…") se ocultan (siguen en el HTML). Otras líneas van a "Sobre este café" plegable. Sello SCA junto al nombre.

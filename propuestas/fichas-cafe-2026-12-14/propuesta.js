@@ -38,7 +38,8 @@ html body .product-page .product-page__description{border:0!important;margin-top
 html body .product-page product-form.product-form{margin-bottom:0!important}
 html body .product-page .product-page__body>.mc-ficha{margin-top:0!important}
 .mc-d-dup,.mc-d-vacio{display:none!important}
-.mc-d-lead{font:400 17px/1.55 Lato,sans-serif!important;color:#39433A!important;margin:0 0 14px!important}
+.mc-d-lead{display:none!important} /* pedido del dueño 14-dic: "saca el texto"; queda en el HTML */
+.mc-d-lead-old{font:400 17px/1.55 Lato,sans-serif!important;color:#39433A!important;margin:0 0 14px!important}
 .mc-d-lead strong,.mc-d-lead b{font-weight:700}
 html body .product-page .mc-ficha-head .mc-ficha-eyebrow,html body .product-page .mc-ficha-head h3{display:none!important}
 html body .product-page .mc-ficha-head{position:absolute;margin:0!important}
@@ -46,7 +47,8 @@ html body .product-page .mc-ficha-head{position:absolute;margin:0!important}
 .mc-sello-h1 b{font:900 30px/1 Lato,sans-serif!important;color:#fff!important;letter-spacing:-.01em}.mc-sello-h1 small{font:700 8px/1 Lato,sans-serif!important;letter-spacing:.2em;text-transform:uppercase;color:#EEF0EC!important;margin-top:4px;opacity:.9}
 @keyframes mcSello{from{transform:scale(.6) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.mc-sello-h1{animation:none!important}}
-html body .product-page .mc-ficha-notas{margin:0 0 16px!important}
+html body .product-page .mc-ficha-notas{margin:0 0 14px!important}
+html body .product-page .product-page__description{padding-top:16px!important}
 html body .product-page .mc-ficha-frescura{margin-top:16px!important;padding:12px 16px!important}
 .mc-d-extra{margin:10px 0 0;border-top:1px solid #dfe3db;padding-top:8px}
 .mc-d-extra summary{cursor:pointer;font:700 12px/1 Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#515E52;list-style:none;padding:8px 0}
