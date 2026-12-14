@@ -15,9 +15,10 @@ body .theme-share .theme-share__button.button--bordered:hover,body .theme-share 
   body .mc-e-ficha .mc-e-ficha__pie{bottom:0}
   body .mc-e-ficha .mc-e-ficha__x{position:sticky;top:12px;align-self:flex-end;flex:none;margin:12px 12px -56px 0}
   body .mc-e-ficha .mc-e-ficha__link{width:100%}
+  body .mc-e-ficha .mc-e-ficha__cab{padding-right:48px}
   /* 4 · Geisha en Inicio: solo el círculo 89 SCA sobre la foto */
-  body .mc-cat--home .mc-card .mc-card__tag{font-size:0;letter-spacing:0;gap:0;width:40px;height:40px;padding:3px;border-radius:50%;background:rgba(30,38,32,.9);top:10px;left:10px;display:flex;align-items:center;justify-content:center}
-  body .mc-cat--home .mc-card .mc-card__tag .mc-sello-mini{font-size:12px}
-  body .mc-cat--home .mc-card .mc-card__tag .mc-sello-mini small{font-size:6.5px}
+  body .mc-cat--home .mc-card .mc-card__tag{font-size:0!important;letter-spacing:0!important;gap:0!important;width:40px!important;height:40px!important;padding:3px!important;border-radius:50%!important;background:rgba(30,38,32,.9)!important;top:10px!important;left:10px!important;display:flex!important;align-items:center;justify-content:center;overflow:hidden}
+  body .mc-cat--home .mc-card .mc-card__tag .mc-sello-mini{display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:34px!important;height:34px!important;border:1.5px solid #C9B98F!important;border-radius:50%!important;color:#C9B98F!important;font:900 12px/12px Lato,sans-serif!important;background:none!important}
+  body .mc-cat--home .mc-card .mc-card__tag .mc-sello-mini small{font-size:6.5px!important;line-height:1}
 }
 /* ===== FIN AJUSTES CELULAR 14 dic ===== */
