@@ -14,6 +14,8 @@
 .mc-cierre__red svg{display:block;width:100%;height:100%}
 .mc-cierre__red path{fill:none;stroke:#F4EFE6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
 .mc-cierre__red circle{fill:#F4EFE6;opacity:.75}
+.mc-cierre__red path.mc-pulso{stroke:#F2B7A2;stroke-opacity:1;stroke-dasharray:.07 .93;opacity:0}
+.mc-cierre__red svg{overflow:visible}
 .mc-cierre__red circle.es-punta{fill:#E0A48F;opacity:1}
 .mc-cierre__in{position:relative;max-width:min(1500px,92vw)}
 .mc-cierre .mc-cierre__t{margin:0;color:#fff;font-family:Lato,sans-serif;font-weight:900;text-transform:none;letter-spacing:-.01em;
@@ -45,6 +47,10 @@
   .mc-cierre.mc-js .mc-cierre__m::after{transform:scaleX(0)}
   .mc-cierre.mc-js.is-in .mc-cierre__red path{animation:mc-cierre-crece var(--t,1s) cubic-bezier(.3,.6,.3,1) var(--d,0s) forwards}
   .mc-cierre.mc-js.is-in .mc-cierre__red circle{animation:mc-cierre-nodo .5s ease-out var(--d,0s) forwards,mc-cierre-late 3.8s ease-in-out calc(var(--d,0s) + .5s) infinite}
+  .mc-cierre.mc-js .mc-cierre__red path.mc-pulso{stroke-dashoffset:.07}
+  .mc-cierre.mc-js.is-in .mc-cierre__red path.mc-pulso{animation:mc-cierre-pulso var(--t,4s) linear var(--d,2s) infinite}
+  .mc-cierre.mc-js.is-in .mc-raiz{animation:mc-cierre-mece var(--s,8s) ease-in-out infinite alternate}
+  .mc-cierre__red svg{transform:translate(calc(var(--px,0)*-16px),calc(var(--py,0)*-10px));transition:transform .7s ease-out}
   .mc-cierre.mc-js.is-in .mc-cierre__in>*{animation:mc-cierre-sube .8s cubic-bezier(.2,.7,.2,1) forwards}
   .mc-cierre.mc-js.is-in .mc-cierre__in>:nth-child(1){animation-delay:.25s}
   .mc-cierre.mc-js.is-in .mc-cierre__in>:nth-child(2){animation-delay:.55s}
@@ -53,6 +59,8 @@
   .mc-cierre.mc-js.is-in .mc-cierre__m::after{animation:mc-cierre-raya .7s cubic-bezier(.3,.7,.2,1) 1s forwards}
   .mc-cierre.mc-js.is-in .mc-cierre__btn::before{animation:mc-cierre-onda 2.8s ease-out 2.4s infinite}
 }
+@keyframes mc-cierre-pulso{0%{stroke-dashoffset:.07;opacity:0}5%{opacity:1}60%{opacity:1}68%,100%{stroke-dashoffset:-.93;opacity:0}}
+@keyframes mc-cierre-mece{from{transform:rotate(calc(var(--a,1deg)*-1))}to{transform:rotate(var(--a,1deg))}}
 @keyframes mc-cierre-crece{to{stroke-dashoffset:0}}
 @keyframes mc-cierre-nodo{from{opacity:0}to{opacity:.85}}
 @keyframes mc-cierre-late{0%,100%{opacity:.85}50%{opacity:.35}}

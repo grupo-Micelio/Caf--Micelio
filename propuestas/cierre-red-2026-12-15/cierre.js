@@ -26,11 +26,16 @@
       var f=pts[pts.length-1]; p+=' L'+f[0].toFixed(1)+' '+f[1].toFixed(1);
       var t=Math.max(.5,largo/260), g=[2,1.4,1.1,.9][prof]*(movil?.7:1), op=[.62,.5,.42,.34][prof];
       out+='<path pathLength="1" d="'+p+'" stroke-width="'+g+'" stroke-opacity="'+op+'" style="--d:'+d.toFixed(2)+'s;--t:'+t.toFixed(2)+'s"/>';
+      if(prof<2) out+='<path class="mc-pulso" pathLength="1" d="'+p+'" stroke-width="'+(g+1.1).toFixed(1)+'" style="--d:'+(d+t+r()*2.5).toFixed(2)+'s;--t:'+(3.2+r()*3.4).toFixed(2)+'s"/>';
       out+='<circle'+(toco?' class="es-punta"':'')+' cx="'+f[0].toFixed(1)+'" cy="'+f[1].toFixed(1)+'" r="'+((toco?3.4:2.2)*(movil?.7:1))+'" style="--d:'+(d+t).toFixed(2)+'s"/>';
     }
     var k,i2;
-    if(movil){k=5;for(i2=0;i2<k;i2++){crece(W*(i2+.5)/k+(r()-.5)*30,-6,Math.PI/2,0,i2*.12);crece(W*(i2+.5)/k+(r()-.5)*30,H+6,-Math.PI/2,0,.1+i2*.12)}}
-    else{k=6;for(i2=0;i2<k;i2++){crece(-6,H*(i2+.5)/k+(r()-.5)*40,0,0,i2*.1);crece(W+6,H*(i2+.5)/k+(r()-.5)*40,Math.PI,0,.05+i2*.1)}}
+    function raiz(x,y,ang,d){
+      out+='<g class="mc-raiz" style="transform-origin:'+x.toFixed(0)+'px '+y.toFixed(0)+'px;--s:'+(6+r()*5).toFixed(1)+'s;--a:'+((r()<.5?-1:1)*(1.1+r()*1.3)).toFixed(2)+'deg">';
+      crece(x,y,ang,0,d); out+='</g>';
+    }
+    if(movil){k=5;for(i2=0;i2<k;i2++){raiz(W*(i2+.5)/k+(r()-.5)*30,-24,Math.PI/2,i2*.12);raiz(W*(i2+.5)/k+(r()-.5)*30,H+24,-Math.PI/2,.1+i2*.12)}}
+    else{k=6;for(i2=0;i2<k;i2++){raiz(-30,H*(i2+.5)/k+(r()-.5)*40,0,i2*.1);raiz(W+30,H*(i2+.5)/k+(r()-.5)*40,Math.PI,.05+i2*.1)}}
     caja.innerHTML='<svg xmlns="'+NS+'" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'+out+'</svg>';
   }
   dibuja(); S.classList.add('mc-js');
@@ -40,6 +45,6 @@
     io.observe(S);
   } else S.classList.add('is-in');
   if(window.matchMedia&&matchMedia('(hover:hover)').matches){
-    S.addEventListener('pointermove',function(e){var b=S.getBoundingClientRect();S.style.setProperty('--mx',(e.clientX-b.left)+'px');S.style.setProperty('--my',(e.clientY-b.top)+'px')},{passive:true});
+    S.addEventListener('pointermove',function(e){var b=S.getBoundingClientRect();S.style.setProperty('--mx',(e.clientX-b.left)+'px');S.style.setProperty('--my',(e.clientY-b.top)+'px');S.style.setProperty('--px',((e.clientX-b.left)/b.width*2-1).toFixed(3));S.style.setProperty('--py',((e.clientY-b.top)/b.height*2-1).toFixed(3))},{passive:true});
   }
 })();
