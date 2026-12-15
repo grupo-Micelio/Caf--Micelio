@@ -7,7 +7,7 @@
     if(!sur||sur.firstChild) return;
     var q=rng(5), t='', x, h, w;
     for(x=-20;x<1470;x+=13+q()*15){
-      var centro=1; h=(20+q()*46)*centro; w=6+h*.2;
+      var centro=Math.abs(x-720)<380?.24:(Math.abs(x-720)<500?.6:1); h=(20+q()*46)*centro; w=6+h*.2;
       if(q()<.62) t+='M'+(x-w).toFixed(0)+' 222L'+x.toFixed(0)+' '+(220-h).toFixed(0)+'L'+(x+w).toFixed(0)+' 222Z';
       else t+='M'+(x-2).toFixed(0)+' 222V'+(220-h*.5).toFixed(0)+'a'+(h*.3).toFixed(1)+' '+(h*.34).toFixed(1)+' 0 1 1 4 0V222Z';
     }
