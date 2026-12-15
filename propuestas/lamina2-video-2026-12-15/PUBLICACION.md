@@ -24,3 +24,11 @@
 
 ## Verificado en vivo
 1920 px y 390 px: sin scroll horizontal, video reproduciendo en la lámina 2, textos y enlace /nosotros correctos, láminas 1 y 3 sin cambios.
+
+## Textos parejos con la lámina 1 (15-dic ~01:55)
+- Pedido: en celular los textos de las láminas no calzaban y el texto superior tenía otro color.
+- `layout.liquid` (383.481 → 384.749 car.): bloque `LÁMINAS PAREJAS 15 dic` … `FIN`, después de FIN BARRA CELULAR PAREJA. La lámina 2 toma las medidas de la 1: texto superior blanco (#EEF0EC) 15 px en web y 12 px en celular, título 34 a 42 px en web y 30 px en celular, descripción 15 / 13 px en #D3DACF, y el botón a la misma altura (44 px del borde en web, 56 px en celular).
+- Mismo guardado: bloque `CUADRO ALINEADO 15 dic` (solo desde 992 px): el cuadro de fotos de "Ven a tomarte un café" pasa de 1040 a 1280 px de ancho para calzar con las fichas de colecciones, y las fotos quedan 4:3 para no alargar la sección.
+- Deshacer: borrar esos bloques, o pegar `respaldo-layout-2026-12-15-laminas-parejas.txt`.
+- Verificado en vivo a 390 y 1160 px: botones de las láminas 1 y 2 a la misma altura, mismos colores, cuadro con los mismos bordes que las fichas, sin scroll horizontal. Llaves balanceadas y nada dentro de reglas de mouse.
+- Pendiente de decidir: la lámina 3 sigue con título centrado en mayúsculas.
