@@ -2,7 +2,7 @@
 #component-slider-1{display:none!important}
 #component-custom-code-74219{margin:0!important;padding:0!important}
 .mc-cierre{box-sizing:border-box;position:relative;overflow:hidden;isolation:isolate;background:#1E2620;color:#F4EFE6;
-  --sur:max(130px,15.3vw);min-height:clamp(600px,42vw,1640px);display:flex;align-items:center;justify-content:center;
+  --sur:max(64px,6.5vw);min-height:clamp(540px,36vw,1400px);display:flex;align-items:center;justify-content:center;
   padding:clamp(72px,5vw,190px) 24px calc(var(--sur)*.86 + clamp(20px,2vw,48px));text-align:center;font-family:Lato,sans-serif;--mx:50%;--my:50%}
 .mc-cierre__foto{position:absolute;inset:0;z-index:-3;background:var(--mc-cierre-foto,none) center/cover no-repeat;opacity:.5;filter:saturate(.85)}
 .mc-cierre::before{content:"";position:absolute;inset:0;z-index:-2;
@@ -36,16 +36,12 @@
 .mc-cierre__sur{position:absolute;left:0;right:0;bottom:-1px;height:var(--sur);z-index:-1;pointer-events:none}
 .mc-cierre__sur svg{display:block;width:100%;height:100%;overflow:visible}
 .mc-cierre__sur .s-brillo{fill:url(#mc-sur-g)}
-.mc-cierre__sur .s-volcan{fill:#56655A}
-.mc-cierre__sur .s-volcan2{fill:#48554B}
-.mc-cierre__sur .s-nieve{fill:#F4EFE6;opacity:.92}
 .mc-cierre__sur .s-cerros{fill:#2F3A32}
 .mc-cierre__sur .s-lago{fill:#7F9A96;opacity:.62}
-.mc-cierre__sur .s-reflejo{fill:#F4EFE6;opacity:.16}
 .mc-cierre__sur .s-onda{fill:none;stroke:#F4EFE6;stroke-opacity:.5;stroke-width:1.2;stroke-linecap:round;stroke-dasharray:26 34}
 .mc-cierre__sur .s-bosque{fill:#39433A}
 @media (max-width:700px){
-  .mc-cierre{min-height:600px;padding:96px 22px calc(var(--sur)*.9 + 26px)}
+  .mc-cierre{min-height:560px;padding:96px 22px calc(var(--sur)*.9 + 30px)}
   .mc-cierre .mc-cierre__lugar{letter-spacing:.16em}
 }
 @media (prefers-reduced-motion:no-preference){

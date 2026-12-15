@@ -7,20 +7,15 @@
     if(!sur||sur.firstChild) return;
     var q=rng(5), t='', x, h, w;
     for(x=-20;x<1470;x+=13+q()*15){
-      var centro=Math.abs(x-760)<360?.26:(Math.abs(x-760)<470?.6:1); h=(20+q()*46)*centro; w=6+h*.2;
+      var centro=1; h=(20+q()*46)*centro; w=6+h*.2;
       if(q()<.62) t+='M'+(x-w).toFixed(0)+' 222L'+x.toFixed(0)+' '+(220-h).toFixed(0)+'L'+(x+w).toFixed(0)+' 222Z';
       else t+='M'+(x-2).toFixed(0)+' 222V'+(220-h*.5).toFixed(0)+'a'+(h*.3).toFixed(1)+' '+(h*.34).toFixed(1)+' 0 1 1 4 0V222Z';
     }
-    sur.innerHTML='<svg xmlns="'+NS+'" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice">'
+    sur.innerHTML='<svg xmlns="'+NS+'" viewBox="0 128 1440 94" preserveAspectRatio="xMidYMax slice">'
       +'<defs><radialGradient id="mc-sur-g" cx="50%" cy="100%" r="60%"><stop offset="0" stop-color="#E0A48F" stop-opacity=".34"/><stop offset="1" stop-color="#E0A48F" stop-opacity="0"/></radialGradient></defs>'
-      +'<rect class="s-brillo" x="200" y="-160" width="1040" height="380"/>'
-      +'<g transform="translate(0 -16)"><path class="s-volcan2" d="M250 196L372 128L410 104L436 110L458 92L486 100L508 90L540 106L566 100L650 150L760 196Z"/>'
-      +'<path class="s-nieve" d="M410 104L436 110L458 92L486 100L508 90L540 106L522 112L500 104L478 114L456 104L438 118Z" opacity=".7"/>'
-      +'<path class="s-volcan" d="M660 196Q800 158 872 66Q900 32 928 66Q1000 158 1160 196Z"/>'
-      +'<path class="s-nieve" d="M857 84Q878 60 884 52Q900 34 916 52Q922 60 943 84Q930 78 922 90Q912 76 902 92Q892 76 880 90Q870 78 857 84Z"/>'
-      +'<path class="s-cerros" d="M0 196Q130 166 270 184Q420 200 560 188Q760 176 960 190Q1180 202 1300 180Q1380 168 1440 176V240H0Z"/></g>'
+      +'<rect class="s-brillo" x="200" y="-60" width="1040" height="280"/>'
+      +'<g transform="translate(0 -16)"><path class="s-cerros" d="M0 196Q130 166 270 184Q420 200 560 188Q760 176 960 190Q1180 202 1300 180Q1380 168 1440 176V240H0Z"/></g>'
       +'<rect class="s-lago" x="0" y="178" width="1440" height="44"/>'
-      +'<path class="s-reflejo" d="M810 180Q870 184 900 214Q930 184 990 180Z"/>'
       +'<path class="s-onda" style="--t:7s" d="M360 188H1160"/><path class="s-onda" style="--t:11s" d="M400 197H1120"/><path class="s-onda" style="--t:9s" d="M440 206H1080"/>'
       +'<path class="s-bosque" d="'+t+'"/><rect class="s-bosque" x="0" y="216" width="1440" height="6"/>'
       +'</svg>';
