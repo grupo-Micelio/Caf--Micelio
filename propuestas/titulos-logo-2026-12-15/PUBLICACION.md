@@ -21,3 +21,17 @@ Bloque CSS entre `/* ===== TITULOS PAREJOS Y LOGO REDONDO 15 dic ===== */` y su 
 Inicio a 390 y 1920, /mayoristas a 1920, /micorriza a 390 y /nosotros a 1366: logo y pie correctos, sin scroll horizontal; los cuatro títulos de Inicio miden 28 px / 700.
 
 Código: repo rama claude/project-thread-9puxx7, propuestas/titulos-logo-2026-12-15/.
+
+---
+# Textos con lo que valoran los clientes (Instagram): publicado 15-dic-2026 ~01:10 (Chile)
+
+Aprobación del dueño: "me gustan los cambios, vamos con ellos". Tres cambios de texto, sin tocar estilos:
+
+| Dónde | Antes | Ahora |
+|---|---|---|
+| custom-code-97334, bajo "Cafés recién tostados" | Tostados en pequeños lotes en Puerto Varas. | Tostados en pequeños lotes en Puerto Varas y enviados a todo Chile. |
+| custom-code-60885, sobre "Ven a tomarte un café con nosotros" | Nuestra cafetería · Puerto Varas | Café, cosas ricas y buena compañía · Puerto Varas |
+| custom-code-39493, sobre "Nuestras colecciones" | Explora Micelio | Para tu casa o tu negocio |
+
+Para deshacer: en el editor visual, abrir cada Código Personalizado y volver a escribir el texto de la columna "Antes".
+Verificado en vivo en web y celular, sin scroll horizontal. En celular la línea de Visítanos ocupa dos renglones.
