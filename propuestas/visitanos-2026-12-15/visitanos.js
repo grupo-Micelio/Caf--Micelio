@@ -11,28 +11,37 @@
     t._rep=t.getAttribute('data-mc-rep').split(';').map(function(p){p=p.split('|');return{src:base+p[0]+'.webp',txt:p[1]}});
     t._k=0;
     t.setAttribute('aria-label','Ver otra foto: '+t._rep[0].txt);
-    t.addEventListener('click',function(){pasar(t,true)});
+    t.addEventListener('click',function(e){pasar(t,true);amor(e)});
   });
+  /* corazones que suben desde donde se toca */
+  function amor(e){
+    if(quieto||!grid)return;
+    var r=grid.getBoundingClientRect(),x=(e.clientX||r.left+r.width/2)-r.left,y=(e.clientY||r.top+r.height/2)-r.top;
+    for(var n=0;n<3;n++){(function(n){setTimeout(function(){
+      var c=document.createElement('i');c.className='mc-vis__amor';c.setAttribute('aria-hidden','true');
+      c.style.left=(x+(n-1)*16)+'px';c.style.top=(y-n*6)+'px';c.style.setProperty('--dx',((n-1)*18)+'px');c.style.setProperty('--r',((n-1)*16)+'deg');
+      grid.appendChild(c);setTimeout(function(){c.remove()},1150);
+    },n*110)})(n)}
+  }
   function pasar(t,toque){
     if(t._ocupado||t._rep.length<2)return;t._ocupado=true;
     var k=(t._k+1)%t._rep.length,f=t._rep[k],pre=new Image();
     pre.onload=function(){
       var vieja=t.querySelector('.mc-vis__i.is-on'),nueva=document.createElement('img');
       nueva.className='mc-vis__i';nueva.alt=vieja?vieja.alt:'';nueva.src=f.src;
-      t.insertBefore(nueva,t.querySelector('.mc-vis__c'));
+      t.appendChild(nueva);
       void nueva.offsetWidth;nueva.classList.add('is-on');
       if(vieja){vieja.classList.remove('is-on');setTimeout(function(){vieja.remove()},quieto?0:1000)}
-      t.querySelector('.mc-vis__c').textContent=f.txt;
       t.setAttribute('aria-label','Ver otra foto: '+f.txt);
       t._k=k;
       if(toque&&!quieto){t.classList.remove('is-pop');void t.offsetWidth;t.classList.add('is-pop')}
-      t.classList.add('is-cap');clearTimeout(t._cap);t._cap=setTimeout(function(){t.classList.remove('is-cap')},2200);
       setTimeout(function(){t._ocupado=false},quieto?0:950);
     };
     pre.onerror=function(){t._ocupado=false};
     pre.src=f.src;
   }
-  if(sello)sello.addEventListener('click',function(){
+  if(sello)sello.addEventListener('click',function(e){
+    amor(e);
     if(!quieto){sello.classList.remove('is-giro');void sello.offsetWidth;sello.classList.add('is-giro');setTimeout(function(){sello.classList.remove('is-giro')},950)}
     tiles.forEach(function(t,i){setTimeout(function(){pasar(t,false)},quieto?0:i*110)});
   });
