@@ -53,3 +53,9 @@ Deshacer: (1) volver a pegar el enlace; (2) borrar el bloque "PORTADA SIN CAIDA 
 Pedido del dueño: "esos textos sácalos" (las etiquetas "01 · Bosque", "02 · Tueste", "03 · Taza" de la foto principal).
 Bloque "PORTADA SIN ETIQUETAS 15 dic" en layout.liquid, tras "FIN PORTADA SIN CAIDA 15 dic": oculta los tres ::before/::after del slide-02772. Las reglas originales (bloque PANEL CASA AZUL 14 dic) siguen intactas. Layout: 378.210 caracteres.
 Deshacer: borrar el bloque "PORTADA SIN ETIQUETAS 15 dic".
+
+## Barra del celular pareja (15-dic ~01:40)
+- Pedido: el ícono del menú y el logo se veían chicos en celular; alinearlos con el carrito.
+- `layout.liquid` (382.875 → 383.479 car.): bloque `BARRA CELULAR PAREJA 15 dic` … `FIN`, después de FIN LÁMINA 2 VIDEO. Solo hasta 991 px: logo 64 px (antes 54), ícono del menú 32 px (antes 24), ícono del carrito 24 px (antes 22). Los tres quedan centrados en la misma línea; la barra sigue de 72 px.
+- Deshacer: borrar ese bloque, o pegar `respaldo-layout-2026-12-15-barra-celular.txt`.
+- Verificado en vivo a 390 px (Inicio y /micorriza) y 820 px (/mayoristas), sin scroll horizontal; escritorio sigue en 72 px.

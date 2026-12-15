@@ -1,0 +1,7 @@
+/* ===== BARRA CELULAR PAREJA 15 dic ===== */
+@media(max-width:991px){
+html body header.header a.header__brand .header__logo.mc-logo-sello{width:64px!important;height:64px!important;max-width:none!important;max-height:none!important}
+html body header button.header__link .ph-list.header__icon{font-size:32px!important;width:32px!important;height:32px!important;line-height:32px!important}
+html body header button.header__link .ph-shopping-bag.header__icon{font-size:24px!important;width:24px!important;height:24px!important;line-height:24px!important}
+}
+/* ===== FIN BARRA CELULAR PAREJA 15 dic ===== */
