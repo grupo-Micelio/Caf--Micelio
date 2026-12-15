@@ -45,15 +45,18 @@
     if(!visible||document.hidden||sec.matches(':hover'))return;
     var orden=[0,4,2,3,1,5];pasar(tiles[orden[turno%orden.length]],false);turno++;
   },3200);
-  /* abierto o cerrado según la hora de Puerto Varas (lunes a domingo, 08:00 a 21:00) */
-  var est=sec.querySelector('.mc-vis__estado');
+  /* punto verde si está abierto según la hora de Puerto Varas (lunes a domingo, 08:00 a 21:00); al tocar el reloj lo dice */
+  var hora=sec.querySelector('.mc-vis__circ--hora'),chico=hora&&hora.querySelector('small'),fijo=chico?chico.textContent:'',abierto=false;
   function estado(){
     try{
       var p=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Santiago',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()).split(':');
-      var m=(+p[0])*60+(+p[1]),ab=m>=480&&m<1260;
-      sec.classList.toggle('is-abierto',ab);
-      if(est)est.textContent=ab?'Estamos abiertos ahora, hasta las 21:00.':(m<480?'Cerrado por ahora. Abrimos hoy a las 08:00.':'Cerrado por ahora. Abrimos mañana a las 08:00.');
+      var m=(+p[0])*60+(+p[1]);abierto=m>=480&&m<1260;
+      sec.classList.toggle('is-abierto',abierto);
     }catch(e){}
   }
   estado();setInterval(estado,60000);
+  if(hora&&chico)hora.addEventListener('click',function(){
+    estado();chico.textContent=abierto?'Abierto ahora':'Cerrado ahora';chico.classList.add('is-aviso');
+    clearTimeout(hora._t);hora._t=setTimeout(function(){chico.textContent=fijo;chico.classList.remove('is-aviso')},2600);
+  });
 })();
