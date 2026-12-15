@@ -1,0 +1,6 @@
+/* ===== CUADRO ALINEADO 15 dic ===== */
+@media(min-width:992px){
+html body .mc-vis .mc-vis__wrap{max-width:1280px}
+html body .mc-vis button.mc-vis__t{aspect-ratio:4/3}
+}
+/* ===== FIN CUADRO ALINEADO 15 dic ===== */
