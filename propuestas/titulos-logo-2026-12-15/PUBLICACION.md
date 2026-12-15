@@ -35,3 +35,15 @@ Aprobación del dueño: "me gustan los cambios, vamos con ellos". Tres cambios d
 
 Para deshacer: en el editor visual, abrir cada Código Personalizado y volver a escribir el texto de la columna "Antes".
 Verificado en vivo en web y celular, sin scroll horizontal. En celular la línea de Visítanos ocupa dos renglones.
+
+---
+# Carga de la página y enlace: publicado 15-dic-2026 ~01:25 (Chile)
+
+Pedido del dueño: "revisa el cargado de la página, está extraño" y sacar "Ver todos los cafés".
+
+1. **custom-code-97334:** se quitó el enlace `<a class="mc-cafes-link" href="/cafes">Ver todos los cafés</a>`; queda "Tostados en pequeños lotes en Puerto Varas y enviados a todo Chile."
+2. **Texto de la portada que caía al cargar (causa principal):** el tema Beer anima el texto del slider de `top:-50%` a `top:0` en 0,5 s; como el texto va anclado abajo, bajaba unos 340 px a la vista (27 saltos medidos). Regla nueva en layout.liquid, bloque "PORTADA SIN CAIDA 15 dic" tras "FIN TITULOS PAREJOS…": `html body .theme-slider__content{top:0!important;transition:opacity .5s ease-in-out!important}`. Queda solo el fundido. Medido después: 0 saltos en web; en celular queda uno de 8 px del propio tema.
+3. **Logo de la barra:** ya no se cambia por CSS (el navegador bajaba primero el logo viejo y lo mostraba deformado un instante). Ahora `partials/header_logo.liquid` usa `mc-logo-redondo.webp` directo en web y celular (antes `mc-logo-sello.webp` y `mc-logo-palabra.webp`, width 257 / height 200; ahora 280 / 280). En layout se quitó el `content:url(...)` de la regla de la barra; los tamaños siguen ahí. El pie sigue por CSS (está fuera de la primera pantalla).
+
+Layout: 377.799 caracteres.
+Deshacer: (1) volver a pegar el enlace; (2) borrar el bloque "PORTADA SIN CAIDA 15 dic"; (3) en header_logo.liquid volver a los dos nombres de archivo y a width="257" height="200".

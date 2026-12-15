@@ -1,8 +1,11 @@
 /* ===== TITULOS PAREJOS Y LOGO REDONDO 15 dic ===== */
 .mc-vis .mc-vis__wrap h2{font:700 28px/1 Lato,sans-serif!important;letter-spacing:normal!important;margin:0 0 10px!important}
 .mc-vis .mc-vis__wrap .mc-vis__eyebrow{letter-spacing:.12em!important;line-height:1.65!important;margin:0 0 8px!important}
-html body header.header .header__logo.mc-logo-sello{content:url("https://assets.jumpseller.com/store/micelio-cafe/themes/996583/mc-logo-redondo.webp")!important;height:72px!important;width:72px!important}
+html body header.header .header__logo.mc-logo-sello{height:72px!important;width:72px!important}
 @media (max-width:991px){html body header.header .header__logo.mc-logo-sello{height:54px!important;width:54px!important}}
 body footer.footer .footer__logo{content:url("https://assets.jumpseller.com/store/micelio-cafe/themes/996583/mc-logo-redondo.webp")!important;width:112px!important;height:112px!important;max-height:none!important;max-width:none!important;object-fit:contain}
 @media (max-width:991px){body footer.footer .footer__logo{width:84px!important;height:84px!important}}
 /* ===== FIN TITULOS PAREJOS Y LOGO REDONDO 15 dic ===== */
+/* ===== PORTADA SIN CAIDA 15 dic: Beer hacia bajar el texto del slider desde top:-50% al cargar; queda solo el fundido ===== */
+html body .theme-slider__content{top:0!important;transition:opacity .5s ease-in-out!important}
+/* ===== FIN PORTADA SIN CAIDA 15 dic ===== */
