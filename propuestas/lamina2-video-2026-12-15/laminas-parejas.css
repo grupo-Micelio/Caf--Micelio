@@ -1,0 +1,12 @@
+/* ===== LÁMINAS PAREJAS 15 dic ===== */
+html body #slide-slide-07208 .theme-slider__row{padding:0 32px 44px max(32px,calc(50vw - 608px))!important}
+html body #slide-slide-07208 .theme-section__subtitle{margin:0 0 10px!important;font:500 15px/1 Lato,sans-serif!important;letter-spacing:.18em;color:#EEF0EC!important}
+html body #slide-slide-07208 h2.theme-section__title{margin:0 0 9px!important;font-size:clamp(34px,2.2vw,42px)!important;line-height:1.08!important}
+html body #slide-slide-07208 .theme-section__description{margin:0 0 21px!important;font-size:15px!important;line-height:1.65!important;color:#D3DACF!important}
+@media(max-width:767px){
+html body #slide-slide-07208 .theme-slider__row{padding:0 22px 56px!important}
+html body #slide-slide-07208 .theme-section__subtitle{font-size:12px!important}
+html body #slide-slide-07208 h2.theme-section__title{font-size:30px!important}
+html body #slide-slide-07208 .theme-section__description{font-size:13.125px!important;margin-bottom:21px!important}
+}
+/* ===== FIN LÁMINAS PAREJAS 15 dic ===== */
