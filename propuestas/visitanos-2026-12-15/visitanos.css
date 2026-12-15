@@ -1,0 +1,78 @@
+/* ===== VISÍTANOS 3x2 15 dic ===== */
+.mc-vis{background:#F4EFE6;color:#39433A;padding:clamp(56px,7vw,112px) 0;overflow:hidden;position:relative}
+.mc-vis *,.mc-vis *::before,.mc-vis *::after{box-sizing:border-box}
+.mc-vis__wrap{max-width:1280px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(36px,5.5vw,88px);align-items:center}
+.mc-vis__grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-bottom:26px}
+.mc-vis button.mc-vis__t{appearance:none;-webkit-appearance:none;position:relative;display:block;width:100%;aspect-ratio:4/5;margin:0!important;padding:0!important;border:0!important;border-radius:16px!important;overflow:hidden;cursor:pointer;background:#515E52!important;box-shadow:0 10px 26px -14px rgba(57,67,58,.55);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;min-height:0;line-height:0}
+.mc-vis button.mc-vis__t:nth-child(3n+2){transform:translateY(26px)}
+.mc-vis__i{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.mc-vis__i.is-on{opacity:1;transform:scale(1)}
+.mc-vis__t::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(to top,rgba(30,36,31,.62),rgba(30,36,31,0));opacity:0;transition:opacity .4s;pointer-events:none}
+.mc-vis__c{position:absolute;left:12px;right:12px;bottom:11px;z-index:2;font:italic 700 14px/1.25 Lato,sans-serif;color:#F4EFE6;text-align:left;letter-spacing:.01em;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;pointer-events:none}
+.mc-vis__t.is-cap::after,.mc-vis__t.is-cap .mc-vis__c{opacity:1;transform:none}
+.mc-vis button.mc-vis__t:focus-visible,.mc-vis button.mc-vis__sello:focus-visible,.mc-vis a:focus-visible{outline:3px solid #A84A35!important;outline-offset:3px}
+.mc-vis button.mc-vis__t.is-pop{animation:mc-vis-pop .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes mc-vis-pop{40%{scale:.955}100%{scale:1}}
+@media (hover:hover){
+  .mc-vis button.mc-vis__t:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 22px 34px -16px rgba(57,67,58,.6)}
+  .mc-vis button.mc-vis__t:nth-child(3n+2):hover{transform:translateY(21px) rotate(.6deg)}
+  .mc-vis button.mc-vis__t:hover .mc-vis__i.is-on{transform:scale(1.05)}
+  .mc-vis button.mc-vis__t:hover::after,.mc-vis button.mc-vis__t:hover .mc-vis__c{opacity:1;transform:none}
+}
+/* sello al centro del recuadro: mezcla las fotos */
+.mc-vis button.mc-vis__sello{appearance:none;-webkit-appearance:none;position:absolute;left:50%;top:calc(50% - 0px);z-index:3;width:clamp(92px,9.4vw,132px);height:auto;aspect-ratio:1;margin:0!important;padding:0!important;translate:-50% -50%;border:5px solid #F4EFE6!important;border-radius:50%!important;background:#39433A!important;overflow:hidden;cursor:pointer;box-shadow:0 14px 30px -10px rgba(30,36,31,.6);transition:transform .5s cubic-bezier(.2,.7,.2,1);min-height:0;line-height:0}
+.mc-vis__sello img{display:block;width:100%;height:100%;object-fit:contain;padding:13%}
+.mc-vis.is-in .mc-vis__sello{animation:mc-vis-flota 6s ease-in-out infinite}
+@keyframes mc-vis-flota{50%{transform:translateY(-5px) rotate(4deg)}}
+.mc-vis button.mc-vis__sello:hover{transform:scale(1.07) rotate(-8deg);animation-play-state:paused}
+.mc-vis button.mc-vis__sello.is-giro{animation:mc-vis-giro .9s cubic-bezier(.3,.7,.2,1)}
+@keyframes mc-vis-giro{to{transform:rotate(360deg)}}
+/* texto y datos */
+.mc-vis__eyebrow{margin:0 0 14px;font:700 12px/1 Lato,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#667667}
+.mc-vis h2{margin:0 0 16px;font:900 clamp(30px,3.4vw,46px)/1.08 Lato,sans-serif;letter-spacing:-.01em;color:#39433A;text-wrap:balance}
+.mc-vis__p{margin:0 0 26px;font:400 17px/1.55 Lato,sans-serif;color:#515E52;max-width:40ch}
+.mc-vis__chips{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:0 0 18px}
+.mc-vis .mc-vis__chip{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:10px 18px 10px 14px;border:1.5px solid rgba(57,67,58,.22);border-radius:999px;background:rgba(255,255,255,.55);color:#39433A!important;font:400 15.5px/1.2 Lato,sans-serif;text-decoration:none!important;transition:background .3s,border-color .3s,color .3s,transform .3s,box-shadow .3s}
+.mc-vis__chip b{font-weight:900}
+.mc-vis__chip svg{width:18px;height:18px;flex:none;color:#A84A35;transition:color .3s}
+.mc-vis__chip i{font-style:normal;font-weight:700;color:#A84A35;transition:transform .3s,color .3s}
+.mc-vis a.mc-vis__chip:hover{background:#39433A;border-color:#39433A;color:#F4EFE6!important;transform:translateX(4px);box-shadow:0 10px 20px -12px rgba(57,67,58,.7)}
+.mc-vis a.mc-vis__chip:hover svg,.mc-vis a.mc-vis__chip:hover i{color:#F4EFE6}
+.mc-vis a.mc-vis__chip:hover i{transform:translateX(3px)}
+.mc-vis__chip--hora{background:transparent!important}
+.mc-vis__punto{display:block;width:10px;height:10px;margin:0 4px;border-radius:50%;background:#9CA195;flex:none}
+.mc-vis.is-abierto .mc-vis__punto{background:#4F8A5B;box-shadow:0 0 0 0 rgba(79,138,91,.5);animation:mc-vis-late 2.2s ease-out infinite}
+@keyframes mc-vis-late{to{box-shadow:0 0 0 9px rgba(79,138,91,0)}}
+.mc-vis__estado{margin:0 0 20px;padding-left:4px;font:italic 400 14.5px/1.3 Lato,sans-serif;color:#667667;min-height:19px}
+.mc-vis .mc-vis__link{display:inline-block;font:700 15px/1.2 Lato,sans-serif;color:#39433A!important;text-decoration:underline!important;text-underline-offset:5px;text-decoration-color:#A84A35!important}
+.mc-vis .mc-vis__link:hover{color:#A84A35!important}
+/* entrada */
+.mc-vis.mc-js .mc-vis__t,.mc-vis.mc-js .mc-vis__sello{opacity:0}
+.mc-vis.mc-js.is-in .mc-vis__t,.mc-vis.mc-js.is-in .mc-vis__sello{opacity:1;transition:opacity .7s ease calc(var(--i,0)*90ms),transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+@media (max-width:991px){
+  .mc-vis__wrap{grid-template-columns:1fr;padding:0 20px;gap:44px}
+  .mc-vis__txt{display:contents}
+  .mc-vis__eyebrow,.mc-vis h2,.mc-vis__p{order:1}
+  .mc-vis__grid{order:2}
+  .mc-vis__chips,.mc-vis__estado,.mc-vis__link{order:3}
+  .mc-vis__wrap{gap:0}
+  .mc-vis__grid{margin-top:8px!important;margin-bottom:34px!important}
+  .mc-vis__link{justify-self:start}
+  .mc-vis__grid{max-width:620px;width:100%;margin:0 auto}
+  .mc-vis__p{margin-bottom:22px}
+}
+@media (max-width:599px){
+  .mc-vis__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:0}
+  .mc-vis button.mc-vis__t:nth-child(3n+2){transform:none}
+  .mc-vis button.mc-vis__t{border-radius:14px!important}
+  .mc-vis__c{font-size:13px;left:10px;right:10px;bottom:9px}
+  .mc-vis button.mc-vis__sello{width:88px;border-width:4px!important}
+  .mc-vis__chips{align-items:stretch}
+  .mc-vis .mc-vis__chip{font-size:15px}
+  .mc-vis__chip i{margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .mc-vis *,.mc-vis *::after{animation:none!important;transition:none!important}
+  .mc-vis.mc-js .mc-vis__t,.mc-vis.mc-js .mc-vis__sello{opacity:1}
+}
+/* ===== FIN VISÍTANOS 3x2 15 dic ===== */
