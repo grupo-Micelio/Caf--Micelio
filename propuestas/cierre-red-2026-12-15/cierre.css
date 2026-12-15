@@ -2,8 +2,8 @@
 #component-slider-1{display:none!important}
 #component-custom-code-74219{margin:0!important;padding:0!important}
 .mc-cierre{box-sizing:border-box;position:relative;overflow:hidden;isolation:isolate;background:#1E2620;color:#F4EFE6;
-  --sur:max(64px,6.5vw);min-height:clamp(540px,36vw,1400px);display:flex;align-items:center;justify-content:center;
-  padding:clamp(72px,5vw,190px) 24px calc(var(--sur)*.86 + clamp(20px,2vw,48px));text-align:center;font-family:Lato,sans-serif;--mx:50%;--my:50%}
+  min-height:clamp(540px,36vw,1400px);display:flex;align-items:center;justify-content:center;
+  padding:clamp(96px,8vw,300px) 24px;text-align:center;font-family:Lato,sans-serif;--mx:50%;--my:50%}
 .mc-cierre__foto{position:absolute;inset:0;z-index:-3;background:var(--mc-cierre-foto,none) center/cover no-repeat;opacity:.5;filter:saturate(.85)}
 .mc-cierre::before{content:"";position:absolute;inset:0;z-index:-2;
   background:radial-gradient(ellipse 60% 75% at 50% 50%,rgba(24,31,26,.86) 0%,rgba(24,31,26,.62) 60%,rgba(24,31,26,.8) 100%)}
@@ -33,15 +33,8 @@
 .mc-cierre__btn::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #E0A48F;opacity:0;pointer-events:none}
 .mc-cierre .mc-cierre__lugar{margin:clamp(26px,2.4vw,52px) 0 0;color:#E4E7DF;font-weight:700;font-size:clamp(12.5px,.9vw,28px);letter-spacing:.2em;text-transform:uppercase}
 .mc-cierre__lugar::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#E0A48F;margin-right:14px;vertical-align:middle;position:relative;top:-1px}
-.mc-cierre__sur{position:absolute;left:0;right:0;bottom:-1px;height:var(--sur);z-index:-1;pointer-events:none}
-.mc-cierre__sur svg{display:block;width:100%;height:100%;overflow:visible}
-.mc-cierre__sur .s-brillo{fill:url(#mc-sur-g)}
-.mc-cierre__sur .s-cerros{fill:#2F3A32}
-.mc-cierre__sur .s-lago{fill:#7F9A96;opacity:.62}
-.mc-cierre__sur .s-onda{fill:none;stroke:#F4EFE6;stroke-opacity:.5;stroke-width:1.2;stroke-linecap:round;stroke-dasharray:26 34}
-.mc-cierre__sur .s-bosque{fill:#39433A}
 @media (max-width:700px){
-  .mc-cierre{min-height:560px;padding:96px 22px calc(var(--sur)*.9 + 30px)}
+  .mc-cierre{min-height:600px;padding:130px 22px}
   .mc-cierre .mc-cierre__lugar{letter-spacing:.16em}
 }
 @media (prefers-reduced-motion:no-preference){
@@ -55,9 +48,6 @@
   .mc-cierre.mc-js.is-in .mc-cierre__red path.mc-pulso{animation:mc-cierre-pulso var(--t,4s) linear var(--d,2s) infinite}
   .mc-cierre.mc-js.is-in .mc-raiz{animation:mc-cierre-mece var(--s,8s) ease-in-out infinite alternate}
   .mc-cierre__red svg{transform:translate(calc(var(--px,0)*-16px),calc(var(--py,0)*-10px));transition:transform .7s ease-out}
-  .mc-cierre.mc-js .mc-cierre__sur{opacity:0;transform:translateY(28px)}
-  .mc-cierre.mc-js.is-in .mc-cierre__sur{animation:mc-cierre-sube 1.4s cubic-bezier(.2,.7,.2,1) .5s forwards}
-  .mc-cierre.mc-js.is-in .s-onda{animation:mc-cierre-onda-lago var(--t,7s) linear infinite}
   .mc-cierre.mc-js.is-in .mc-cierre__in>*{animation:mc-cierre-sube .8s cubic-bezier(.2,.7,.2,1) forwards}
   .mc-cierre.mc-js.is-in .mc-cierre__in>:nth-child(1){animation-delay:.25s}
   .mc-cierre.mc-js.is-in .mc-cierre__in>:nth-child(2){animation-delay:.55s}
@@ -68,7 +58,6 @@
 }
 @keyframes mc-cierre-pulso{0%{stroke-dashoffset:.07;opacity:0}5%{opacity:1}60%{opacity:1}68%,100%{stroke-dashoffset:-.93;opacity:0}}
 @keyframes mc-cierre-mece{from{transform:rotate(calc(var(--a,1deg)*-1))}to{transform:rotate(var(--a,1deg))}}
-@keyframes mc-cierre-onda-lago{to{stroke-dashoffset:-120}}
 @keyframes mc-cierre-crece{to{stroke-dashoffset:0}}
 @keyframes mc-cierre-nodo{from{opacity:0}to{opacity:.85}}
 @keyframes mc-cierre-late{0%,100%{opacity:.85}50%{opacity:.35}}
