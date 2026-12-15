@@ -36,7 +36,7 @@
 @keyframes mc-vis-cor{0%{opacity:0;transform:translateY(8px) scale(.6)}25%{opacity:.95}70%{opacity:.6}100%{opacity:0;transform:translateY(-26px) rotate(-12deg) scale(1.1)}}
 /* texto y datos */
 .mc-vis__eyebrow{margin:0 0 14px;font:700 12px/1 Lato,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#667667}
-.mc-vis h2{margin:0 0 16px;font:900 clamp(30px,3.4vw,46px)/1.08 Lato,sans-serif;letter-spacing:-.01em;color:#39433A;text-wrap:balance}
+.mc-vis h2{margin:0 0 8px;font:900 clamp(30px,3.4vw,46px)/1.08 Lato,sans-serif;letter-spacing:-.01em;color:#39433A;text-wrap:balance}
 .mc-vis__p{margin:0 0 26px;font:400 17px/1.55 Lato,sans-serif;color:#515E52;max-width:46ch}
 .mc-vis__circs{display:flex;justify-content:center;gap:clamp(8px,4vw,56px);margin:0 0 30px;align-items:flex-start}
 .mc-vis .mc-vis__circ{appearance:none;-webkit-appearance:none;display:flex;flex-direction:column;align-items:center;gap:3px;width:150px;flex:none;min-height:0;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#39433A!important;font-family:Lato,sans-serif;text-align:center;text-decoration:none!important;text-transform:none;letter-spacing:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
