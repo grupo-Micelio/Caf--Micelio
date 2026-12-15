@@ -26,3 +26,8 @@ Aprobación del dueño: "go subelo".
 - Sin tocar (pendiente de decisión del dueño): logo de la barra superior (mc-logo-sello.webp) y el sello de la portada de Mayoristas (.mxb-hero__sello).
 
 Código fuente: repo rama claude/project-thread-9puxx7, propuestas/visitanos-2026-12-15/.
+
+## Corrección 15-dic ~01:50: estilos que no llegaban a los teléfonos
+- Causa: en el bloque VISÍTANOS 3x2 faltaba cerrar la llave de `@media (hover:hover){`. En computador (con mouse) todo lo que venía después igual se aplicaba; en teléfonos (sin mouse) se ignoraba el resto de Visítanos y todos los bloques posteriores: títulos y logo, portada sin caída, sin etiquetas, lámina 2 con video y barra del celular.
+- Arreglo: se agregó la llave `}` después de las dos reglas de hover (layout 383.479 → 383.481 car.). Respaldo previo: `respaldo-layout-2026-12-15-llave-hover.txt`.
+- Comprobado en vivo leyendo la hoja de estilos: las reglas del sello, de la lámina 2 y de la portada ya están fuera de la condición de mouse, y las llaves del bloque quedan balanceadas.
