@@ -4,6 +4,8 @@
 .mc-cierre{box-sizing:border-box;position:relative;overflow:hidden;isolation:isolate;background:#1E2620;color:#F4EFE6;
   min-height:clamp(540px,36vw,1400px);display:flex;align-items:center;justify-content:center;
   padding:clamp(96px,8vw,300px) 24px;text-align:center;font-family:Lato,sans-serif;--mx:50%;--my:50%}
+/* Foto: la misma de granos del cierre anterior (slide-39679, opción de tema 30819610) */
+.mc-cierre{--mc-cierre-foto:url("https://cdnx.jumpseller.com/micelio-cafe/theme_option/30819610/thumb/1920/1920")}
 .mc-cierre__foto{position:absolute;inset:0;z-index:-3;background:var(--mc-cierre-foto,none) center/cover no-repeat;opacity:.5;filter:saturate(.85)}
 .mc-cierre::before{content:"";position:absolute;inset:0;z-index:-2;
   background:radial-gradient(ellipse 60% 75% at 50% 50%,rgba(24,31,26,.86) 0%,rgba(24,31,26,.62) 60%,rgba(24,31,26,.8) 100%)}
