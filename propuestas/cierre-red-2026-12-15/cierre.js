@@ -24,9 +24,9 @@
       var p='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
       for(var j=1;j<pts.length-1;j++){var a=pts[j],b=pts[j+1];p+=' Q'+a[0].toFixed(1)+' '+a[1].toFixed(1)+' '+((a[0]+b[0])/2).toFixed(1)+' '+((a[1]+b[1])/2).toFixed(1)}
       var f=pts[pts.length-1]; p+=' L'+f[0].toFixed(1)+' '+f[1].toFixed(1);
-      var t=Math.max(.5,largo/260), g=[2,1.4,1.1,.9][prof], op=[.62,.5,.42,.34][prof];
+      var t=Math.max(.5,largo/260), g=[2,1.4,1.1,.9][prof]*(movil?.7:1), op=[.62,.5,.42,.34][prof];
       out+='<path pathLength="1" d="'+p+'" stroke-width="'+g+'" stroke-opacity="'+op+'" style="--d:'+d.toFixed(2)+'s;--t:'+t.toFixed(2)+'s"/>';
-      out+='<circle'+(toco?' class="es-punta"':'')+' cx="'+f[0].toFixed(1)+'" cy="'+f[1].toFixed(1)+'" r="'+(toco?3.4:2.2)+'" style="--d:'+(d+t).toFixed(2)+'s"/>';
+      out+='<circle'+(toco?' class="es-punta"':'')+' cx="'+f[0].toFixed(1)+'" cy="'+f[1].toFixed(1)+'" r="'+((toco?3.4:2.2)*(movil?.7:1))+'" style="--d:'+(d+t).toFixed(2)+'s"/>';
     }
     var k,i2;
     if(movil){k=5;for(i2=0;i2<k;i2++){crece(W*(i2+.5)/k+(r()-.5)*30,-6,Math.PI/2,0,i2*.12);crece(W*(i2+.5)/k+(r()-.5)*30,H+6,-Math.PI/2,0,.1+i2*.12)}}
