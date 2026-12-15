@@ -47,3 +47,9 @@ Pedido del dueño: "revisa el cargado de la página, está extraño" y sacar "Ve
 
 Layout: 377.799 caracteres.
 Deshacer: (1) volver a pegar el enlace; (2) borrar el bloque "PORTADA SIN CAIDA 15 dic"; (3) en header_logo.liquid volver a los dos nombres de archivo y a width="257" height="200".
+
+---
+# Portada sin etiquetas: publicado 15-dic-2026 ~01:20 (Chile)
+Pedido del dueño: "esos textos sácalos" (las etiquetas "01 · Bosque", "02 · Tueste", "03 · Taza" de la foto principal).
+Bloque "PORTADA SIN ETIQUETAS 15 dic" en layout.liquid, tras "FIN PORTADA SIN CAIDA 15 dic": oculta los tres ::before/::after del slide-02772. Las reglas originales (bloque PANEL CASA AZUL 14 dic) siguen intactas. Layout: 378.210 caracteres.
+Deshacer: borrar el bloque "PORTADA SIN ETIQUETAS 15 dic".

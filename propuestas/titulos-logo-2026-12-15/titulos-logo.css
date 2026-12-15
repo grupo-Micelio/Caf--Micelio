@@ -9,3 +9,6 @@ body footer.footer .footer__logo{content:url("https://assets.jumpseller.com/stor
 /* ===== PORTADA SIN CAIDA 15 dic: Beer hacia bajar el texto del slider desde top:-50% al cargar; queda solo el fundido ===== */
 html body .theme-slider__content{top:0!important;transition:opacity .5s ease-in-out!important}
 /* ===== FIN PORTADA SIN CAIDA 15 dic ===== */
+/* ===== PORTADA SIN ETIQUETAS 15 dic: oculta "01 · Bosque", "02 · Tueste" y "03 · Taza" (pedido del dueño) ===== */
+html body #slide-slide-02772 .theme-slider__image-container::before,html body #slide-slide-02772 .theme-slider__image-container::after,html body #slide-slide-02772 .theme-section__overlay::before{display:none!important;content:none!important}
+/* ===== FIN PORTADA SIN ETIQUETAS 15 dic ===== */
