@@ -24,7 +24,7 @@
 .mc-vis button.mc-vis__sello.is-giro{animation:mc-vis-giro .9s cubic-bezier(.3,.7,.2,1)}
 @keyframes mc-vis-giro{to{transform:rotate(360deg)}}
 /* gatito y corazones: detalle de cariño, nunca tapa fotos ni botones */
-.mc-vis__gato{position:absolute;right:7%;bottom:calc(100% - 4px);z-index:2;width:clamp(64px,6.4vw,92px);color:#39433A;pointer-events:none;line-height:0}
+.mc-vis__gato{position:absolute;right:6px;bottom:calc(100% - 3px);z-index:2;width:clamp(64px,6.4vw,92px);color:#39433A;pointer-events:none;line-height:0}
 .mc-vis__gato svg{display:block;width:100%;height:auto;overflow:visible}
 .mc-vis__cuerpo{fill:#F4EFE6}
 .mc-vis__cola{transform-origin:58px 70px;animation:mc-vis-cola 3.6s ease-in-out infinite}
