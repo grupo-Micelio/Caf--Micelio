@@ -1,27 +1,22 @@
 /* ===== COLECCIONES 15 dic ===== */
-html body .mc-colec .mc-colec__grid{grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.3vw,26px);height:auto}
-html body .mc-colec a.mc-colec__item.mc-colec__item{aspect-ratio:4/5;border-radius:20px;box-shadow:0 14px 34px rgba(30,38,32,.16);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+@media (min-width:861px){html body .mc-colec .mc-colec__grid{grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.3vw,26px);height:auto}
+html body .mc-colec a.mc-colec__item.mc-colec__item{aspect-ratio:4/5}}
+html body .mc-colec a.mc-colec__item.mc-colec__item{border-radius:20px;box-shadow:0 14px 34px rgba(30,38,32,.16);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
 html body .mc-colec .mc-colec__item::before{background:linear-gradient(rgba(24,31,26,0) 30%,rgba(24,31,26,.5) 58%,rgba(24,31,26,.94) 100%)}
 html body .mc-colec .mc-colec__body{padding:clamp(22px,2.2vw,40px);gap:10px}
 html body .mc-colec .mc-colec__body h3{color:#fff;font-weight:900;font-size:clamp(26px,2.1vw,44px);line-height:1.08;margin:0;letter-spacing:-.01em}
 html body .mc-colec .mc-colec__body h3::after{content:"";display:block;width:44px;height:4px;border-radius:99px;background:#A84A35;margin-top:14px;transition:width .45s cubic-bezier(.2,.7,.2,1)}
 html body .mc-colec .mc-colec__body p{color:#EEF0EC;font-size:clamp(15px,1.02vw,20px);line-height:1.45;margin:0;max-width:30ch}
-html body .mc-colec .mc-colec__cta{align-self:flex-start;margin-top:12px;min-height:48px;padding:0 24px;border-radius:999px;background:transparent;border:1.5px solid rgba(255,255,255,.85);color:#fff;font-weight:700;font-size:clamp(15px,.95vw,18px);transition:background .25s,border-color .25s,color .25s}
-html body .mc-colec .mc-colec__item:first-child .mc-colec__cta{background:#A84A35;border-color:#A84A35}
+html body .mc-colec a.mc-colec__item .mc-colec__cta{align-self:flex-start;margin-top:12px;min-height:48px;padding:0 24px;border-radius:999px;border:0!important;font-weight:700;font-size:clamp(15px,.95vw,18px);transition:background .25s,color .25s}
+html body .mc-colec a.mc-colec__item:first-child .mc-colec__cta{background:#A84A35!important;color:#fff!important}
 html body .mc-colec .mc-colec__cta i{font-style:normal;transition:transform .25s}
 html body .mc-colec a.mc-colec__item:focus-visible{outline:3px solid #A84A35;outline-offset:4px}
 @media (hover:hover){
   html body .mc-colec a.mc-colec__item.mc-colec__item:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(30,38,32,.28)}
   html body .mc-colec .mc-colec__item:hover>img{transform:scale(1.07)}
   html body .mc-colec .mc-colec__item:hover h3::after{width:96px}
-  html body .mc-colec .mc-colec__item:hover .mc-colec__cta{background:#fff;border-color:#fff;color:#39433A}
-  html body .mc-colec .mc-colec__item:first-child:hover .mc-colec__cta{background:#8F3D2B;border-color:#8F3D2B;color:#fff}
+  html body .mc-colec a.mc-colec__item:first-child:hover .mc-colec__cta{background:#8F3D2B!important}
   html body .mc-colec .mc-colec__item:hover .mc-colec__cta i{transform:translateX(5px)}
-}
-@media (max-width:860px){
-  html body .mc-colec .mc-colec__grid{grid-template-columns:1fr;gap:14px}
-  html body .mc-colec a.mc-colec__item.mc-colec__item{aspect-ratio:auto;min-height:300px}
-  html body .mc-colec .mc-colec__body p{max-width:none}
 }
 @media (prefers-reduced-motion:no-preference){
   html body .mc-colec.mc-js .mc-colec__item{opacity:0;transform:translateY(34px)}
