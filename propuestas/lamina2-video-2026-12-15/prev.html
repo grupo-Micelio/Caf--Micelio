@@ -7,10 +7,10 @@
 @media(max-width:991px){.bar{height:72px;justify-content:space-between;padding:0 18px}.bar span{display:none}.bar img{width:54px;height:54px}.bar:before{content:"≡";font-size:26px}}
 /* ===== lámina 2 ===== */
 .mc-l2{position:relative;height:720px;overflow:hidden;background:#2B332C;color:#fff;display:flex;align-items:flex-end}
-.mc-l2__v{position:absolute;top:0;height:100%;object-fit:cover}
-.mc-l2__v--f{left:0;width:100%;object-position:50% 70%;filter:blur(26px) saturate(.9);transform:scale(1.12);opacity:.55}
-.mc-l2__v--n{right:max(32px,calc((100% - 1280px)/2));width:auto;aspect-ratio:9/16;z-index:2;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 80px rgba(0,0,0,.45)}
-.mc-l2:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(30,38,32,.88) 0%,rgba(30,38,32,.62) 45%,rgba(30,38,32,.35) 100%)}
+.mc-l2__v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mc-l2__v--h{object-position:50% 55%;filter:saturate(.82) brightness(.9)}
+.mc-l2__v--n{display:none}
+.mc-l2:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(30,38,32,.93) 0%,rgba(30,38,32,.86) 30%,rgba(30,38,32,.55) 55%,rgba(30,38,32,.22) 100%),linear-gradient(180deg,rgba(30,38,32,.45) 0%,rgba(30,38,32,0) 28%,rgba(30,38,32,0) 70%,rgba(30,38,32,.5) 100%)}
 .mc-l2__in{position:relative;z-index:3;width:100%;max-width:1344px;margin:0 auto;padding:0 32px 96px}
 .mc-l2__e{margin:0 0 14px;font:700 12px/1 Lato;letter-spacing:.18em;text-transform:uppercase;color:#E9D9B8}
 .mc-l2__t{margin:0 0 14px;font:300 clamp(34px,3.4vw,54px)/1.06 Lato;letter-spacing:-.01em;max-width:600px}
@@ -21,8 +21,8 @@
 .mc-l2__dots i{width:5px;height:5px;border-radius:50%;background:#fff;opacity:.8}.mc-l2__dots i.on{outline:1.5px solid #fff;outline-offset:4px}
 @media(max-width:767px){
  .mc-l2{height:720px}
- .mc-l2__v--f{display:none}
- .mc-l2__v--n{right:0;width:100%;aspect-ratio:auto;z-index:0;box-shadow:none}
+ .mc-l2__v--h{display:none}
+ .mc-l2__v--n{display:block}
  .mc-l2:before{background:linear-gradient(180deg,rgba(30,38,32,.25) 0%,rgba(30,38,32,0) 32%,rgba(30,38,32,.6) 62%,rgba(30,38,32,.94) 100%)}
  .mc-l2__in{padding:0 22px 64px}
  .mc-l2__t{font-size:32px}.mc-l2__d{font-size:15px;margin-bottom:20px}
@@ -31,7 +31,7 @@
 </style></head><body>
 <div class="bar"><span>PRODUCTO</span><span>MAYORISTAS</span><img src="mc-logo-redondo.webp" alt=""><span>NOSOTROS</span><span>CONTACTO</span><div class="c"></div></div>
 <section class="mc-l2">
-  <video class="mc-l2__v mc-l2__v--f" src="mc-lluvia.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+  <video class="mc-l2__v mc-l2__v--h" src="mc-lluvia-h.mp4" poster="mc-lluvia-h-poster.webp" autoplay muted loop playsinline></video>
   <video class="mc-l2__v mc-l2__v--n" src="mc-lluvia.mp4" poster="mc-lluvia-poster.webp" autoplay muted loop playsinline></video>
   <div class="mc-l2__in">
     <p class="mc-l2__e">Puerto Varas · Sur de Chile</p>
