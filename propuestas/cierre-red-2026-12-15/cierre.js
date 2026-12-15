@@ -5,15 +5,11 @@
   var sur=S.querySelector('.mc-cierre__sur');
   function paisaje(){
     if(!sur||sur.firstChild) return;
-    var q=rng(5), t='', x, h, w, i, av='';
+    var q=rng(5), t='', x, h, w;
     for(x=-20;x<1470;x+=13+q()*15){
       var centro=Math.abs(x-760)<360?.26:(Math.abs(x-760)<470?.6:1); h=(20+q()*46)*centro; w=6+h*.2;
       if(q()<.62) t+='M'+(x-w).toFixed(0)+' 222L'+x.toFixed(0)+' '+(220-h).toFixed(0)+'L'+(x+w).toFixed(0)+' 222Z';
       else t+='M'+(x-2).toFixed(0)+' 222V'+(220-h*.5).toFixed(0)+'a'+(h*.3).toFixed(1)+' '+(h*.34).toFixed(1)+' 0 1 1 4 0V222Z';
-    }
-    var aves=[[0,-150,46,-22],[26,-128,46,-22],[-22,-122,46,-22],[8,72,58,-10],[38,88,58,-10]];
-    for(i=0;i<aves.length;i++){var a=aves[i];
-      av+='<g class="s-ave" style="--t:'+a[2]+'s;--d:-'+(i<3?6:27)+'s;--y:'+a[3]+'px"><g transform="translate('+a[0]+' '+a[1]+')"><path d="M-16 -5Q-8 -13 0 0Q8 -13 16 -5"/></g></g>';
     }
     sur.innerHTML='<svg xmlns="'+NS+'" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice">'
       +'<defs><radialGradient id="mc-sur-g" cx="50%" cy="100%" r="60%"><stop offset="0" stop-color="#E0A48F" stop-opacity=".34"/><stop offset="1" stop-color="#E0A48F" stop-opacity="0"/></radialGradient></defs>'
@@ -27,7 +23,7 @@
       +'<path class="s-reflejo" d="M810 180Q870 184 900 214Q930 184 990 180Z"/>'
       +'<path class="s-onda" style="--t:7s" d="M360 188H1160"/><path class="s-onda" style="--t:11s" d="M400 197H1120"/><path class="s-onda" style="--t:9s" d="M440 206H1080"/>'
       +'<path class="s-bosque" d="'+t+'"/><rect class="s-bosque" x="0" y="216" width="1440" height="6"/>'
-      +av+'</svg>';
+      +'</svg>';
   }
   paisaje();
   function rng(s){return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296}}

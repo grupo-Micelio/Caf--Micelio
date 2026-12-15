@@ -44,7 +44,6 @@
 .mc-cierre__sur .s-reflejo{fill:#F4EFE6;opacity:.16}
 .mc-cierre__sur .s-onda{fill:none;stroke:#F4EFE6;stroke-opacity:.5;stroke-width:1.2;stroke-linecap:round;stroke-dasharray:26 34}
 .mc-cierre__sur .s-bosque{fill:#39433A}
-.mc-cierre__sur .s-ave path{fill:none;stroke:#F4EFE6;stroke-opacity:.9;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transform-box:fill-box;transform-origin:center}
 @media (max-width:700px){
   .mc-cierre{min-height:600px;padding:96px 22px calc(var(--sur)*.9 + 26px)}
   .mc-cierre .mc-cierre__lugar{letter-spacing:.16em}
@@ -63,8 +62,6 @@
   .mc-cierre.mc-js .mc-cierre__sur{opacity:0;transform:translateY(28px)}
   .mc-cierre.mc-js.is-in .mc-cierre__sur{animation:mc-cierre-sube 1.4s cubic-bezier(.2,.7,.2,1) .5s forwards}
   .mc-cierre.mc-js.is-in .s-onda{animation:mc-cierre-onda-lago var(--t,7s) linear infinite}
-  .mc-cierre.mc-js.is-in .s-ave{animation:mc-cierre-vuela var(--t,40s) linear var(--d,0s) infinite}
-  .mc-cierre.mc-js.is-in .s-ave path{animation:mc-cierre-ala .55s ease-in-out var(--d,0s) infinite alternate}
   .mc-cierre.mc-js.is-in .mc-cierre__in>*{animation:mc-cierre-sube .8s cubic-bezier(.2,.7,.2,1) forwards}
   .mc-cierre.mc-js.is-in .mc-cierre__in>:nth-child(1){animation-delay:.25s}
   .mc-cierre.mc-js.is-in .mc-cierre__in>:nth-child(2){animation-delay:.55s}
@@ -76,8 +73,6 @@
 @keyframes mc-cierre-pulso{0%{stroke-dashoffset:.07;opacity:0}5%{opacity:1}60%{opacity:1}68%,100%{stroke-dashoffset:-.93;opacity:0}}
 @keyframes mc-cierre-mece{from{transform:rotate(calc(var(--a,1deg)*-1))}to{transform:rotate(var(--a,1deg))}}
 @keyframes mc-cierre-onda-lago{to{stroke-dashoffset:-120}}
-@keyframes mc-cierre-vuela{from{transform:translate(-80px,0)}50%{transform:translate(720px,var(--y,-14px))}to{transform:translate(1520px,0)}}
-@keyframes mc-cierre-ala{from{transform:scaleY(1)}to{transform:scaleY(-.35)}}
 @keyframes mc-cierre-crece{to{stroke-dashoffset:0}}
 @keyframes mc-cierre-nodo{from{opacity:0}to{opacity:.85}}
 @keyframes mc-cierre-late{0%,100%{opacity:.85}50%{opacity:.35}}
