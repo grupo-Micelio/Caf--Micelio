@@ -2,8 +2,8 @@
 #component-slider-1{display:none!important}
 #component-custom-code-74219{margin:0!important;padding:0!important}
 .mc-cierre{position:relative;overflow:hidden;isolation:isolate;background:#1E2620;color:#F4EFE6;
-  min-height:clamp(460px,36vw,860px);display:flex;align-items:center;justify-content:center;
-  padding:clamp(72px,8vw,150px) 24px;text-align:center;font-family:Lato,sans-serif;--mx:50%;--my:50%}
+  --sur:max(130px,15.3vw);min-height:clamp(600px,42vw,1640px);display:flex;align-items:center;justify-content:center;
+  padding:clamp(72px,7vw,150px) 24px calc(var(--sur)*.86 + clamp(20px,2vw,48px));text-align:center;font-family:Lato,sans-serif;--mx:50%;--my:50%}
 .mc-cierre__foto{position:absolute;inset:0;z-index:-3;background:var(--mc-cierre-foto,none) center/cover no-repeat;opacity:.5;filter:saturate(.85)}
 .mc-cierre::before{content:"";position:absolute;inset:0;z-index:-2;
   background:radial-gradient(ellipse 60% 75% at 50% 50%,rgba(24,31,26,.86) 0%,rgba(24,31,26,.62) 60%,rgba(24,31,26,.8) 100%)}
@@ -31,14 +31,22 @@
 .mc-cierre__btn span{display:inline-block;transition:transform .2s}
 .mc-cierre__btn:hover span{transform:translateX(5px)}
 .mc-cierre__btn::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #E0A48F;opacity:0;pointer-events:none}
-.mc-cierre .mc-cierre__nodos{list-style:none;margin:clamp(30px,2.8vw,56px) 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 0;
-  color:#C9CEC4;font-size:clamp(12px,.8vw,16px);letter-spacing:.14em;text-transform:uppercase}
-.mc-cierre__nodos li{display:flex;align-items:center}
-.mc-cierre__nodos li+li::before{content:"";width:5px;height:5px;border-radius:50%;background:#E0A48F;margin:0 16px}
+.mc-cierre .mc-cierre__lugar{margin:clamp(26px,2.4vw,52px) 0 0;color:#E4E7DF;font-weight:700;font-size:clamp(12.5px,.9vw,20px);letter-spacing:.2em;text-transform:uppercase}
+.mc-cierre__lugar::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#E0A48F;margin-right:14px;vertical-align:middle;position:relative;top:-1px}
+.mc-cierre__sur{position:absolute;left:0;right:0;bottom:-1px;height:var(--sur);z-index:-1;pointer-events:none}
+.mc-cierre__sur svg{display:block;width:100%;height:100%;overflow:visible}
+.mc-cierre__sur .s-brillo{fill:url(#mc-sur-g)}
+.mc-cierre__sur .s-volcan{fill:#56655A}
+.mc-cierre__sur .s-volcan2{fill:#48554B}
+.mc-cierre__sur .s-nieve{fill:#F4EFE6;opacity:.92}
+.mc-cierre__sur .s-cerros{fill:#2F3A32}
+.mc-cierre__sur .s-lago{fill:#6E8480;opacity:.55}
+.mc-cierre__sur .s-onda{fill:none;stroke:#F4EFE6;stroke-opacity:.5;stroke-width:1.2;stroke-linecap:round;stroke-dasharray:26 34}
+.mc-cierre__sur .s-bosque{fill:#39433A}
+.mc-cierre__sur .s-ave path{fill:none;stroke:#F4EFE6;stroke-opacity:.9;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transform-box:fill-box;transform-origin:center}
 @media (max-width:700px){
-  .mc-cierre{min-height:540px;padding:104px 22px}
-  .mc-cierre .mc-cierre__nodos{flex-direction:column;align-items:center;gap:10px;letter-spacing:.12em}
-  .mc-cierre__nodos li+li::before{display:none}
+  .mc-cierre{min-height:600px;padding:96px 22px calc(var(--sur)*.9 + 26px)}
+  .mc-cierre .mc-cierre__lugar{letter-spacing:.16em}
 }
 @media (prefers-reduced-motion:no-preference){
   .mc-cierre.mc-js .mc-cierre__red path{stroke-dashoffset:1}
@@ -51,6 +59,11 @@
   .mc-cierre.mc-js.is-in .mc-cierre__red path.mc-pulso{animation:mc-cierre-pulso var(--t,4s) linear var(--d,2s) infinite}
   .mc-cierre.mc-js.is-in .mc-raiz{animation:mc-cierre-mece var(--s,8s) ease-in-out infinite alternate}
   .mc-cierre__red svg{transform:translate(calc(var(--px,0)*-16px),calc(var(--py,0)*-10px));transition:transform .7s ease-out}
+  .mc-cierre.mc-js .mc-cierre__sur{opacity:0;transform:translateY(28px)}
+  .mc-cierre.mc-js.is-in .mc-cierre__sur{animation:mc-cierre-sube 1.4s cubic-bezier(.2,.7,.2,1) .5s forwards}
+  .mc-cierre.mc-js.is-in .s-onda{animation:mc-cierre-onda-lago var(--t,7s) linear infinite}
+  .mc-cierre.mc-js.is-in .s-ave{animation:mc-cierre-vuela var(--t,40s) linear var(--d,0s) infinite}
+  .mc-cierre.mc-js.is-in .s-ave path{animation:mc-cierre-ala .55s ease-in-out var(--d,0s) infinite alternate}
   .mc-cierre.mc-js.is-in .mc-cierre__in>*{animation:mc-cierre-sube .8s cubic-bezier(.2,.7,.2,1) forwards}
   .mc-cierre.mc-js.is-in .mc-cierre__in>:nth-child(1){animation-delay:.25s}
   .mc-cierre.mc-js.is-in .mc-cierre__in>:nth-child(2){animation-delay:.55s}
@@ -61,6 +74,9 @@
 }
 @keyframes mc-cierre-pulso{0%{stroke-dashoffset:.07;opacity:0}5%{opacity:1}60%{opacity:1}68%,100%{stroke-dashoffset:-.93;opacity:0}}
 @keyframes mc-cierre-mece{from{transform:rotate(calc(var(--a,1deg)*-1))}to{transform:rotate(var(--a,1deg))}}
+@keyframes mc-cierre-onda-lago{to{stroke-dashoffset:-120}}
+@keyframes mc-cierre-vuela{from{transform:translate(-80px,0)}50%{transform:translate(720px,var(--y,-14px))}to{transform:translate(1520px,0)}}
+@keyframes mc-cierre-ala{from{transform:scaleY(1)}to{transform:scaleY(-.35)}}
 @keyframes mc-cierre-crece{to{stroke-dashoffset:0}}
 @keyframes mc-cierre-nodo{from{opacity:0}to{opacity:.85}}
 @keyframes mc-cierre-late{0%,100%{opacity:.85}50%{opacity:.35}}
