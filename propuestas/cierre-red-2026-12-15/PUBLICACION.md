@@ -29,3 +29,8 @@ layout.liquid pasó de 351.847 a 361.850 caracteres.
 
 ## Verificado en vivo
 2560, 1920, 1366 y 390 px: sin scroll horizontal, un solo h1 en la página, el botón responde 200 en Productos.
+
+## 14-dic ~23:15: bloque "Del grano verde a tu taza" oculto (pedido del dueño: "saca este cuadrado, no sirvió")
+- Regla CSS `GRILLA OCULTA 15 dic` en micelio-ux, justo después de `FIN CIERRE RED 15 dic`: `#component-custom-code-60885 .mc-grilla{display:none!important}`.
+- El HTML de la grilla sigue en custom-code-60885 (junto a "Visítanos"), sin tocar. Para que vuelva, borrar esa regla.
+- layout.liquid: 362.092 caracteres.
