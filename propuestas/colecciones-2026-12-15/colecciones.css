@@ -6,7 +6,7 @@ html body .mc-colec .mc-colec__item::before{background:linear-gradient(rgba(24,3
 html body .mc-colec .mc-colec__body{padding:clamp(22px,2.2vw,40px);gap:10px}
 html body .mc-colec .mc-colec__body h3{color:#fff;font-weight:900;font-size:clamp(26px,2.1vw,44px);line-height:1.08;margin:0;letter-spacing:-.01em}
 html body .mc-colec .mc-colec__body h3::after{content:"";display:block;width:44px;height:4px;border-radius:99px;background:#A84A35;margin-top:14px;transition:width .45s cubic-bezier(.2,.7,.2,1)}
-html body .mc-colec .mc-colec__body p{color:#EEF0EC;font-size:clamp(15px,1.02vw,20px);line-height:1.45;margin:0;max-width:30ch}
+html body .mc-colec .mc-colec__body p{display:none}
 html body .mc-colec a.mc-colec__item .mc-colec__cta{align-self:flex-start;margin-top:12px;min-height:48px;padding:0 24px;border-radius:999px;border:0!important;font-weight:700;font-size:clamp(15px,.95vw,18px);transition:background .25s,color .25s}
 html body .mc-colec a.mc-colec__item:first-child .mc-colec__cta{background:#A84A35!important;color:#fff!important}
 html body .mc-colec .mc-colec__cta i{font-style:normal;transition:transform .25s}
