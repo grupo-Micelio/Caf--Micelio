@@ -3,7 +3,7 @@ html body .mxb .mxb-r3{position:relative;margin:0;padding:96px 0;background:#F4E
 html body .mxb .mxb-r3__w{position:relative;z-index:2;width:100%;max-width:1280px;margin:0 auto;padding:0 32px}
 html body .mxb .mxb-r3__e{margin:0 0 14px;font:700 13px/1 Lato,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#667667}
 html body .mxb .mxb-r3 h2,html body .mxb .mxb-r3band h2{margin:0;font:300 clamp(30px,3vw,46px)/1.08 Lato,sans-serif;letter-spacing:-.01em;text-transform:none;color:#39433A}
-html body .mxb .mxb-r3 h2 b,html body .mxb .mxb-r3band h2 b{font-weight:900}
+html body .mxb .mxb-r3 h2 b,html body .mxb .mxb-r3band h2 b{font-weight:900;color:inherit!important}
 html body .mxb a.mxb-r3btn,html body .mxb button.mxb-r3btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 28px;border-radius:999px;border:1.5px solid #A84A35;background:#A84A35;color:#fff!important;font:700 15px/1 Lato,sans-serif;text-decoration:none!important;text-transform:none;letter-spacing:0;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 html body .mxb a.mxb-r3btn:hover,html body .mxb button.mxb-r3btn:hover{background:#8F3D2B;border-color:#8F3D2B}
 html body .mxb a.mxb-r3btn:focus-visible,html body .mxb button.mxb-r3btn:focus-visible,html body .mxb .mxb-r3back:focus-visible{outline:2px solid #E9B7A6;outline-offset:3px}
