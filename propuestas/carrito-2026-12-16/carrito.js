@@ -1,7 +1,10 @@
-(function(){
+(function arranque(){
  /* Carrito emergente Micelio: reemplaza la barra lateral de Beer (#sidebar-cart) por una tarjeta flotante
     que sale del ícono del carrito. Edición de formato y molienda en el mismo panel. */
- if(window.mcCarrito||!window.Jumpseller||!Jumpseller.getCart)return;window.mcCarrito=true;
+ if(window.mcCarrito)return;
+ /* Jumpseller carga con defer: si aún no está, se reintenta (hasta ~15 s) */
+ if(!window.Jumpseller||!Jumpseller.getCart){arranque.n=(arranque.n||0)+1;if(arranque.n<60)setTimeout(arranque,250);return}
+ window.mcCarrito=true;
  var d=document,J=window.Jumpseller,cart=null,pags={},abierto=false,volver=null,ORD='mcCartOrden';
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  function pesos(n){return '$'+Math.round(+n||0).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
