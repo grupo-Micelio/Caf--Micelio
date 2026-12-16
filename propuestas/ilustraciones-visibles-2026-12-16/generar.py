@@ -17,14 +17,14 @@ def fondo(img):
 
 
 def d(sel, img, w, x):
-    return (sel + '{' + BASE + 'left:calc(50% %s %dpx - %gpx)!important;' % (sg(x), abs(x), w / 2)
+    return (sel + '{' + BASE + 'left:calc(50%% %s %dpx - %gpx)!important;' % (sg(x), abs(x), w / 2)
             + 'top:calc(50% - 65px)!important;right:auto!important;bottom:auto!important;'
             + 'width:%dpx!important;height:130px!important;transform:none!important;aspect-ratio:auto!important;' % w
             + fondo(img) + INV + FIN)
 
 
 def e(sel, img, x):
-    return (sel + '{' + BASE + 'left:calc(50% %s %dpx - 65px)!important;' % (sg(x), abs(x))
+    return (sel + '{' + BASE + 'left:calc(50%% %s %dpx - 65px)!important;' % (sg(x), abs(x))
             + 'top:-24px!important;right:auto!important;bottom:auto!important;'
             + 'width:130px!important;height:110px!important;transform:none!important;'
             + fondo(img) + 'opacity:.5!important;' + FIN)
