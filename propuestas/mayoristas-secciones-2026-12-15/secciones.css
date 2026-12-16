@@ -104,4 +104,6 @@ html body .mxb .mxb-r3fl{justify-content:space-between;gap:0}
 html body .mxb .mxb-r3fl img.mxb-r3fl__m{display:block!important;opacity:1;transform:scaleX(-1)}
 html body .mxb .mxb-r3fl img:nth-child(3){opacity:.6}
 }
+/* fotos redondas: sticky sin top no se mueve; hace que la red pase por detrás del círculo en vez de cortarse en cuadrado */
+html body .mxb .mxb-r3n__i img{position:sticky;top:auto;z-index:2}
 /* ===== FIN MAYORISTAS SECCIONES 15 dic ===== */
