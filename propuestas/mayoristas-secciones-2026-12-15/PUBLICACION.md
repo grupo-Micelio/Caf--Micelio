@@ -1,0 +1,25 @@
+# Rediseño de Mayoristas (propuesta 3): PUBLICADO 15-dic-2026 ~22:10 Chile (OK del dueño "Subámoslo. Go. Producción.")
+
+## Qué quedó en vivo (/mayoristas, bajo la portada y las cifras)
+1. "Súmate a la red de Micelio": 4 fotos redondas unidas por una hifa (Tueste propio, Cinco orígenes, Tu formato, Factura en cada pedido). Entran de a una con un pulso y la hifa se dibuja; al pasar el mouse la foto crece. En celular van 2x2 sin línea.
+2. Franja con foto: "Tú te ocupas de tus clientes. Nosotros, de tu café." con dos botones: "Escríbenos" (lleva al formulario; pasará a "Escríbenos al WhatsApp" cuando el dueño entregue el número) y "Agenda tu reunión" (página de reservas de Google Calendar "30 min with Micelio": lunes a viernes 9:00 a 17:00, 30 min, Google Meet).
+3. "Tres toques y conversamos": texto "Elige tu tipo de negocio, deja tu nombre y cómo contactarte. O pasa por nuestra cafetería." (enlace a Google Maps), flores (3 en web, 4 en celular) y formulario por pasos con barra de avance. Mismos campos y mismo envío que antes (/contact/send con ALTCHA): giro, nombre, empresa, email, telefono.
+- Se quitaron: tarjetas "Qué te ofrecemos" antiguas, "Tres pasos y estás sirviendo Micelio", "Elige cómo prefieres conversar" y la tarjeta "Pruébalos en nuestra barra".
+
+## Dónde está
+- HTML: custom-code-22627 (14.981 a 14.274 car.). Se reemplazaron las 3 section.mxb-sec por secciones.html. El script de envío al final del componente no se tocó.
+- layout.liquid (391.509 a 403.910 car.): CSS "MAYORISTAS SECCIONES 15 dic" … "FIN" tras FIN MAYORISTAS PORTADA 15 dic (micelio-ux); script micelio-mayoristas-secciones-js tras <!-- FIN MAYORISTAS PORTADA 15 dic -->, cierra con <!-- FIN MAYORISTAS SECCIONES 15 dic -->.
+- Activos: mc-may-tueste, mc-may-origenes, mc-may-formato, mc-may-factura (480x480), mc-may-servir (2880x1300), mc-may-servir-m (1080x1300), mc-may-flores (.webp).
+- La franja de foto lleva la clase mc-red-ok y z-index 2 para que la red de micelio no pase por encima.
+
+## Respaldos (activos del tema)
+- respaldo-custom-code-22627-2026-12-15-secciones.txt (HTML anterior, 14.981 car.)
+- respaldo-layout-2026-12-15-mayoristas-secciones.txt (layout anterior, 391.509 car.)
+
+## Deshacer
+1. Pegar respaldo-custom-code-22627-2026-12-15-secciones.txt en custom-code-22627 y guardar.
+2. Opcional: borrar del layout el bloque CSS y el script "MAYORISTAS SECCIONES 15 dic".
+
+## Verificado
+- En vivo a 1440 y 390 (iframes): 5 secciones, sin scroll horizontal, fotos cargan, formulario pasa de paso solo con datos válidos, reglas fuera de @media hover, llaves de micelio-ux en 0.
+- Pendiente del dueño: probar un envío real del formulario (ALTCHA solo la resuelve un visitante), pantallazo en teléfono, número de WhatsApp, y decidir si se renombra la agenda a español.
