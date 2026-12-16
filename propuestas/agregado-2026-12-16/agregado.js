@@ -3,7 +3,7 @@
     Variante: window.MC_ADD = 'A' (el café vuela), 'B' (píldora "Agregado"), 'C' (sello de carrito). */
  if(window.mcAgregado)return;
  var d=document,ult={el:null,card:null},vivos=[];
- function V(){return window.MC_ADD||'C'}
+ function V(){return window.MC_ADD||'B'}
  function quieto(){return window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches}
  var CARRO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.2L20 7.5H6.2"/><circle cx="9.6" cy="19.4" r="1.3"/><circle cx="17" cy="19.4" r="1.3"/></svg>';
  var TIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
