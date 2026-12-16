@@ -26,3 +26,6 @@
 
 ## 15-dic ~22:25: botón "Agenda tu reunión" también en la portada
 - A pedido del dueño, en la portada (section.mxb-h2) el botón "Escríbenos" quedó dentro de div.mxb-r3cta junto a "Agenda tu reunión" (clases mxb-r3btn; mismo enlace de reservas). custom-code-22627: 14.535 car. Para deshacer: volver a dejar solo <a class="mxb-h2__btn" href="#mxb-contacto">Escríbenos</a>.
+
+## 15-dic ~22:35: la red pasa por detrás de las fotos redondas
+Pedido: "los bordes están cuadrados, alinéalos con las fotos redondeadas y centradas". Causa: el script de la red deja un hueco rectangular alrededor de cada imagen. Arreglo: una regla al final del bloque MAYORISTAS SECCIONES en layout.liquid (`html body .mxb .mxb-r3n__i img{position:sticky;top:auto;z-index:2}`), que hace que el script no marque esas fotos y la red llegue hasta el borde redondo. Layout: 404.102 caracteres (antes 403.910). Deshacer: borrar esa regla y su comentario.
