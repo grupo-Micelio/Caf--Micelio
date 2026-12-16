@@ -8,8 +8,9 @@
  var CARRO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.2L20 7.5H6.2"/><circle cx="9.6" cy="19.4" r="1.3"/><circle cx="17" cy="19.4" r="1.3"/></svg>';
  var TIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
- /* Desde dónde sale: el último botón que se tocó fuera de una ventana (en el catálogo, el "Agregar" de la tarjeta) */
- d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button,a,input[type="submit"]');if(!b||b.closest('dialog,.mc-cart,.mc-add,header'))return;ult.el=b;ult.card=b.closest('.mc-card')},true);
+ /* Desde dónde sale: el último botón que se tocó fuera de una ventana (en el catálogo, el "Agregar" de la tarjeta).
+    Va en window porque la ficha rápida corta el clic en document antes de que llegue aquí. */
+ window.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button,a,input[type="submit"]');if(!b||b.closest('dialog,.mc-cart,.mc-add,header'))return;ult.el=b;ult.card=b.closest('.mc-card')},true);
  function icono(){var l=d.querySelectorAll('header [data-bs-target="#sidebar-cart"]');for(var i=0;i<l.length;i++){if(l[i].getClientRects().length)return l[i]}return null}
  function foto(){var c=ult.card,im=c&&c.isConnected&&c.querySelector('.mc-card__img img:not(.mc-card__img2)');if(!im)im=d.querySelector('.product-gallery__image:not(.product-gallery__image--thumb)');return im?(im.currentSrc||im.src):''}
  function centro(el){if(el&&el.isConnected){var r=el.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<innerHeight)return [r.left+r.width/2,r.top+r.height/2]}return [innerWidth/2,innerHeight*.72]}
@@ -66,7 +67,7 @@
  function avisar(nombre){
   if(!voz.isConnected&&d.body)d.body.appendChild(voz);voz.textContent='';setTimeout(function(){voz.textContent=(limpio(nombre)||'Producto')+' agregado al carrito'},60);
   var dlg=d.querySelector('dialog[open]');
-  if(dlg)dlg.addEventListener('close',function(){setTimeout(function(){correr(V())},80)},{once:true});else correr(V());
+  if(dlg)dlg.addEventListener('close',function(){setTimeout(function(){var f=d.activeElement,c=f&&f.closest&&f.closest('.mc-card');if(c){ult.el=f;ult.card=c}correr(V())},80)},{once:true});else correr(V());
  }
  /* El tema define addToCartNotification en un script con defer: se reemplaza cuando ya existe */
  function enganchar(){var f=window.addToCartNotification;if(typeof f!=='function'||f.mc)return !!(f&&f.mc);var n=function(nombre){try{avisar(nombre)}catch(e){}};n.mc=true;n.tema=f;window.addToCartNotification=n;return true}
