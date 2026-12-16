@@ -29,3 +29,6 @@
 
 ## 15-dic ~22:35: la red pasa por detrás de las fotos redondas
 Pedido: "los bordes están cuadrados, alinéalos con las fotos redondeadas y centradas". Causa: el script de la red deja un hueco rectangular alrededor de cada imagen. Arreglo: una regla al final del bloque MAYORISTAS SECCIONES en layout.liquid (`html body .mxb .mxb-r3n__i img{position:sticky;top:auto;z-index:2}`), que hace que el script no marque esas fotos y la red llegue hasta el borde redondo. Layout: 404.102 caracteres (antes 403.910). Deshacer: borrar esa regla y su comentario.
+
+## 15-dic ~22:45: franja clara bajo el pie de página
+Pedido: "está cortada la página". Causa: la red de fondo (micelio-red-js) medía el alto con document.body.scrollHeight, que incluye a la propia red; si la página se acortaba (por ejemplo al avanzar de paso en el formulario) quedaba una franja vacía bajo el pie. Arreglo: las 2 apariciones pasan a document.body.offsetHeight. Vale para todo el sitio. Layout sigue en 404.102 caracteres. Respaldo previo: respaldo-layout-2026-12-15-red-alto.txt. Deshacer: volver a scrollHeight en esas 2 líneas.
