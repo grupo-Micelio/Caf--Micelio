@@ -1,0 +1,157 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Lato,sans-serif;color:#39433A;background:#F4EFE6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.w{max-width:1280px;margin:0 auto;padding:0 32px}
+.e{font:700 13px/1 Lato;letter-spacing:.18em;text-transform:uppercase;color:#667667;margin:0 0 14px}
+h2{font:300 clamp(30px,3vw,46px)/1.08 Lato;margin:0;letter-spacing:-.01em}h2 b{font-weight:900}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 28px;border-radius:999px;background:#A84A35;color:#fff;font:700 15px Lato;border:0;text-decoration:none}
+.sec{padding:96px 0}.dark{background:#39433A;color:#EEF0EC}.dark .e{color:#9CA195}
+.tag{position:sticky;top:0;z-index:9;background:#1E2620;color:#EEF0EC;font:700 12px Lato;letter-spacing:.16em;text-transform:uppercase;padding:10px 32px}
+body:not(.p1) .P1,body:not(.p2) .P2,body:not(.p3) .P3{display:none}
+input,select{font:400 16px Lato;color:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(238,240,236,.35);display:inline-flex;align-items:center;font:700 14px Lato}
+.chip.on{background:#EEF0EC;color:#39433A;border-color:#EEF0EC}
+
+/* ---------- P1 ---------- */
+.p1a{background:#F4EFE6}.p1a__h{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;gap:24px}
+.p1a__g{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.p1c{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;color:#fff}
+.p1c img{width:100%;height:100%;object-fit:cover}.p1c::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,38,32,0) 45%,rgba(30,38,32,.85))}
+.p1c div{position:absolute;left:24px;right:24px;bottom:22px;z-index:1}.p1c h3{font:900 26px/1.1 Lato;margin:0 0 6px}.p1c p{font:400 15px/1.4 Lato;margin:0;color:#D3DACF}
+.p1a__f{display:flex;justify-content:center;gap:36px;margin-top:36px;font:700 13px Lato;letter-spacing:.14em;text-transform:uppercase;color:#667667;flex-wrap:wrap}
+.p1a__f span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#A84A35;margin-right:10px;vertical-align:2px}
+.p1b{background:#EEF0EC;padding:80px 0;text-align:center}
+.p1b__l{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px}
+.p1b__l svg{position:absolute;left:16.6%;width:66.8%;top:2px;height:28px;overflow:visible}
+.p1b__i{position:relative}.p1b__i i{display:block;width:14px;height:14px;border-radius:50%;background:#A84A35;margin:9px auto 22px;box-shadow:0 0 0 7px #EEF0EC}
+.p1b__i b{display:block;font:900 22px Lato;margin-bottom:6px}.p1b__i span{font:400 15px Lato;color:#667667}
+.p1k__g{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.p1k h2{font-size:clamp(38px,4.4vw,68px);color:#fff}.p1k__s{margin:22px 0 0;font:400 16px/1.6 Lato;color:#D3DACF}
+.f1{display:grid;gap:14px}.f1 label{font:700 12px Lato;letter-spacing:.14em;text-transform:uppercase;color:#9CA195;display:block}
+.f1 input{display:block;width:100%;height:52px;margin-top:8px;border-radius:12px;border:1px solid rgba(238,240,236,.3);background:transparent;padding:0 16px;color:#fff}
+.f1 .r{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* ---------- P2 ---------- */
+.p2a__g{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start}
+.p2a__ph{border-radius:18px;overflow:hidden;aspect-ratio:4/5}.p2a__ph img{width:100%;height:100%;object-fit:cover}
+.p2l{list-style:none;margin:36px 0 0;padding:0}.p2l li{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:26px 0;border-top:1px solid rgba(57,67,58,.2)}
+.p2l li:last-child{border-bottom:1px solid rgba(57,67,58,.2)}.p2l b{font:300 clamp(24px,2.4vw,36px)/1.1 Lato}.p2l b strong{font-weight:900}.p2l span{font:400 15px/1.4 Lato;color:#667667;text-align:right;max-width:280px}
+.p2b{background:#F4EFE6;padding:40px 0 110px;text-align:center;position:relative}
+.p2b img{width:150px;margin:0 auto 26px;opacity:.75}.p2b p{font:300 clamp(26px,3vw,44px)/1.25 Lato;max-width:900px;margin:0 auto}.p2b p b{font-weight:900}
+.p2k{background:#EEF0EC;text-align:center}
+.mad{font:300 clamp(24px,2.7vw,40px)/1.9 Lato;max-width:980px;margin:36px auto 40px}
+.mad u{text-decoration:none;display:inline-block;min-width:200px;border-bottom:2px solid #A84A35;color:#9CA195;font-weight:400;font-size:.62em;line-height:1.6;padding:0 10px;text-align:left;vertical-align:8px}
+.mad u.sel{color:#39433A;font-weight:700;min-width:0}.mad u.sel::after{content:" ▾";color:#A84A35}
+.p2k small{display:block;margin-top:22px;font:400 14px Lato;color:#667667}
+
+/* ---------- P3 ---------- */
+.p3a{background:#39433A;color:#EEF0EC;position:relative;overflow:hidden;text-align:center}
+.p3a .e{color:#9CA195}.p3a h2{color:#fff}
+.p3n{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px}
+.p3n svg{position:absolute;left:8%;width:84%;top:60px;height:80px;overflow:visible}
+.p3n__i{position:relative}.p3n__i img{width:200px;height:200px;border-radius:50%;object-fit:cover;margin:0 auto 22px;border:4px solid #39433A;box-shadow:0 0 0 1px rgba(238,240,236,.35)}
+.p3n__i b{display:block;font:900 21px Lato;color:#fff;margin-bottom:6px}.p3n__i span{font:400 15px/1.45 Lato;color:#D3DACF;display:block;max-width:230px;margin:0 auto}
+.p3b{position:relative;min-height:520px;display:flex;align-items:center;color:#fff;overflow:hidden}
+.p3b>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}.p3b::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(30,38,32,.9),rgba(30,38,32,.55) 55%,rgba(30,38,32,.15))}
+.p3b .w{position:relative;z-index:2;width:100%}.p3b h2{font-size:clamp(34px,3.8vw,58px);color:#fff;max-width:720px;margin-bottom:28px}
+.p3k{background:#F4EFE6}.p3k__g{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.p3card{background:#fff;border-radius:24px;padding:36px;box-shadow:0 18px 50px rgba(57,67,58,.12)}
+.p3bar{display:flex;gap:6px;margin-bottom:26px}.p3bar i{flex:1;height:4px;border-radius:4px;background:#E3E6DF}.p3bar i.on{background:#A84A35}
+.p3card small{font:700 12px Lato;letter-spacing:.14em;text-transform:uppercase;color:#9CA195}.p3card h3{font:900 26px Lato;margin:8px 0 22px}
+.p3opt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.p3opt span{height:58px;border-radius:14px;border:1px solid #D9DDD4;display:flex;align-items:center;justify-content:center;font:700 15px Lato}
+.p3opt span.on{background:#39433A;color:#fff;border-color:#39433A}.p3opt span:last-child{grid-column:1/-1}
+.p3card .btn{width:100%;justify-content:center;margin-top:20px}
+.p3k__t p:not(.e){font:400 17px/1.6 Lato;color:#515E52;max-width:440px;margin:18px 0 0}.p3k__t img{width:170px;margin-top:28px;opacity:.8}
+
+@media(max-width:767px){
+.w{padding:0 20px}.sec{padding:56px 0}h2{font-size:28px}.e{font-size:11px}
+.p1a__h{display:block;margin-bottom:24px}.p1a__g{grid-template-columns:1fr;gap:12px}.p1c{aspect-ratio:16/11}.p1c img{object-position:50% 22%}.p1c h3{font-size:22px}.p1a__f{gap:10px 22px;font-size:11px;justify-content:flex-start}
+.p1b{padding:52px 0;text-align:left}.p1b__l{grid-template-columns:1fr;margin-top:28px;gap:22px}.p1b__l svg{display:none}.p1b__i{padding-left:34px}.p1b__i i{position:absolute;left:0;top:-2px;margin:9px 0;box-shadow:none}.p1b__i b{font-size:19px}
+.p1k__g{grid-template-columns:1fr;gap:32px}.p1k h2{font-size:38px}.f1 .r{grid-template-columns:1fr}.btn{width:100%;justify-content:center}
+.p2a__g{grid-template-columns:1fr;gap:28px}.p2a__ph{aspect-ratio:16/11}.p2l{margin-top:24px}.p2l li{display:block;padding:18px 0}.p2l b{font-size:24px;display:block}.p2l span{text-align:left;display:block;margin-top:6px}
+.p2b{padding:16px 0 64px}.p2b img{width:110px}.p2b p{font-size:25px}
+.mad{font-size:23px;line-height:1.8;text-align:left;margin:24px 0 28px}.mad u{min-width:150px;font-size:.7em}.p2k{text-align:left}
+.p3n{grid-template-columns:1fr 1fr;gap:32px 14px;margin-top:36px}.p3n svg{display:none}.p3n__i img{width:128px;height:128px;margin-bottom:14px}.p3n__i b{font-size:17px}.p3n__i span{font-size:13.5px}
+.p3b{min-height:420px}.p3b::before{background:linear-gradient(180deg,rgba(30,38,32,.35),rgba(30,38,32,.9))}.p3b{align-items:flex-end;padding-bottom:40px}.p3b h2{font-size:30px}
+.p3k__g{grid-template-columns:1fr;gap:28px}.p3card{padding:24px}.p3card h3{font-size:22px}.p3k__t img{display:none}
+}
+</style></head><body>
+<script>document.body.className='p'+(new URLSearchParams(location.search).get('p')||1)</script>
+
+<!-- ================= P1 ================= -->
+<div class="P1">
+<section class="sec p1a"><div class="w">
+  <div class="p1a__h"><div><p class="e">Qué te ofrecemos</p><h2>Todo para tu barra, <b>desde un solo tostador</b></h2></div></div>
+  <div class="p1a__g">
+    <article class="p1c"><img src="granos-mano.jpg" alt=""><div><h3>Tueste propio</h3><p>Recién tostado en Puerto Varas, en pequeños lotes.</p></div></article>
+    <article class="p1c"><img src="bolsa-lago.jpg" alt=""><div><h3>Cinco orígenes</h3><p>Manzanares, Huila, Gaseke A1, Geisha y La Secreta Decaf.</p></div></article>
+    <article class="p1c"><img src="latte.jpg" alt=""><div><h3>Tu formato</h3><p>Grano entero o molido, en 250 g, 500 g y 1 kg.</p></div></article>
+  </div>
+  <div class="p1a__f"><span>Lista de precios para empresas</span><span>Factura en cada pedido</span><span>Retiro en Los Tilos 669</span></div>
+</div></section>
+<section class="p1b"><div class="w">
+  <p class="e">Cómo funciona</p><h2>Así de <b>simple</b></h2>
+  <div class="p1b__l">
+    <svg viewBox="0 0 800 28" preserveAspectRatio="none" fill="none" stroke="#9CA195" stroke-width="1.5"><path d="M0 14 C 80 -6, 140 34, 220 14 S 330 -4, 400 14 S 520 34, 600 14 S 720 -6, 800 14" vector-effect="non-scaling-stroke"/></svg>
+    <div class="p1b__i"><i></i><b>Nos escribes</b><span>Un formulario de un minuto.</span></div>
+    <div class="p1b__i"><i></i><b>Recibes la lista de precios</b><span>Con formatos y condiciones.</span></div>
+    <div class="p1b__i"><i></i><b>Haces tu pedido</b><span>Con factura electrónica.</span></div>
+  </div>
+</div></section>
+<section class="sec dark p1k"><div class="w p1k__g">
+  <div><p class="e">Hablemos</p><h2>Llevemos Micelio <b>a tu barra</b></h2><p class="p1k__s">Déjanos tus datos y te contactamos.<br>O pasa por Los Tilos 669, Puerto Varas, de lunes a domingo de 08:00 a 21:00.</p></div>
+  <div class="f1">
+    <div class="chips"><span class="chip on">Restaurante</span><span class="chip">Hotel</span><span class="chip">Cafetería</span><span class="chip">Panadería</span><span class="chip">Otro</span></div>
+    <div class="r"><label>Tu nombre<input></label><label>Tu negocio<input></label></div>
+    <div class="r"><label>Correo<input></label><label>Teléfono (opcional)<input></label></div>
+    <div><span class="btn">Quiero que me contacten →</span></div>
+  </div>
+</div></section>
+</div>
+
+<!-- ================= P2 ================= -->
+<div class="P2">
+<section class="sec"><div class="w p2a__g">
+  <div class="p2a__ph"><img src="granos-mano2.jpg" alt=""></div>
+  <div><p class="e">Qué te ofrecemos</p><h2>Un solo tostador <b>para toda tu barra</b></h2>
+    <ul class="p2l">
+      <li><b><strong>Tueste</strong> propio</b><span>Recién tostado en Puerto Varas, en pequeños lotes.</span></li>
+      <li><b><strong>Cinco</strong> orígenes</b><span>Manzanares, Huila, Gaseke A1, Geisha y La Secreta Decaf.</span></li>
+      <li><b><strong>Tu</strong> formato</b><span>Grano entero o molido, en 250 g, 500 g y 1 kg.</span></li>
+      <li><b><strong>Factura</strong> en cada pedido</b><span>Lista de precios para empresas.</span></li>
+    </ul></div>
+</div></section>
+<section class="p2b"><div class="w"><img src="mc-planta-05-rama-brotes.webp" alt="">
+  <p>Nos escribes, te enviamos la lista de precios <b>y haces tu pedido.</b></p></div></section>
+<section class="sec p2k"><div class="w">
+  <p class="e">Hablemos</p><h2>Cuéntanos <b>en una frase</b></h2>
+  <p class="mad">Hola, soy <u>tu nombre</u> de <u>tu negocio</u>, <u class="sel">un restaurante</u>. Escríbanme a <u>tu correo o teléfono</u>.</p>
+  <span class="btn">Enviar →</span>
+  <small>O pasa por Los Tilos 669, Puerto Varas, de lunes a domingo de 08:00 a 21:00.</small>
+</div></section>
+</div>
+
+<!-- ================= P3 ================= -->
+<div class="P3">
+<section class="sec p3a"><div class="w">
+  <p class="e">Qué te ofrecemos</p><h2>Súmate a la <b>red de Micelio</b></h2>
+  <div class="p3n">
+    <svg viewBox="0 0 800 80" preserveAspectRatio="none" fill="none" stroke="#9CA195" stroke-width="1.2"><path d="M0 40 C 90 0, 170 80, 266 40 S 440 0, 533 40 S 710 80, 800 40" vector-effect="non-scaling-stroke"/></svg>
+    <div class="p3n__i"><img src="tostadora.jpg" alt=""><b>Tueste propio</b><span>Recién tostado en Puerto Varas, en pequeños lotes.</span></div>
+    <div class="p3n__i"><img src="bolsa-helecho.jpg" alt=""><b>Cinco orígenes</b><span>Manzanares, Huila, Gaseke A1, Geisha y La Secreta Decaf.</span></div>
+    <div class="p3n__i"><img src="taza-barra.jpg" alt=""><b>Tu formato</b><span>Grano entero o molido, en 250 g, 500 g y 1 kg.</span></div>
+    <div class="p3n__i"><img src="entrega.jpg" alt=""><b>Factura en cada pedido</b><span>Lista de precios para empresas.</span></div>
+  </div>
+</div></section>
+<section class="p3b"><img src="servir.jpg" alt=""><div class="w">
+  <h2>Tú te ocupas de tus clientes. <b>Nosotros, de tu café.</b></h2><span class="btn" style="width:auto">Escríbenos →</span></div></section>
+<section class="sec p3k"><div class="w p3k__g">
+  <div class="p3k__t"><p class="e">Hablemos</p><h2>Tres toques <b>y conversamos</b></h2><p>Elige tu tipo de negocio, deja tu nombre y cómo contactarte. O pasa por Los Tilos 669, Puerto Varas, de lunes a domingo de 08:00 a 21:00.</p><img src="mc-planta-01-cerezas.webp" alt=""></div>
+  <div class="p3card"><div class="p3bar"><i class="on"></i><i></i><i></i></div><small>Paso 1 de 3</small><h3>¿Qué negocio tienes?</h3>
+    <div class="p3opt"><span class="on">Restaurante</span><span>Hotel</span><span>Cafetería</span><span>Panadería</span><span>Otro</span></div>
+    <span class="btn">Siguiente →</span></div>
+</div></section>
+</div>
+</body></html>
