@@ -23,3 +23,6 @@
 ## Verificado
 - En vivo a 1440 y 390 (iframes): 5 secciones, sin scroll horizontal, fotos cargan, formulario pasa de paso solo con datos válidos, reglas fuera de @media hover, llaves de micelio-ux en 0.
 - Pendiente del dueño: probar un envío real del formulario (ALTCHA solo la resuelve un visitante), pantallazo en teléfono, número de WhatsApp, y decidir si se renombra la agenda a español.
+
+## 15-dic ~22:25: botón "Agenda tu reunión" también en la portada
+- A pedido del dueño, en la portada (section.mxb-h2) el botón "Escríbenos" quedó dentro de div.mxb-r3cta junto a "Agenda tu reunión" (clases mxb-r3btn; mismo enlace de reservas). custom-code-22627: 14.535 car. Para deshacer: volver a dejar solo <a class="mxb-h2__btn" href="#mxb-contacto">Escríbenos</a>.
