@@ -70,6 +70,7 @@
     '<div class="mc-cart__ed" hidden></div>'+
     (aviso&&aviso==p.variant_id?'<p class="mc-cart__aviso" role="status">Cambio guardado</p>':'')+'</article>'}).join('');
   raiz.classList.remove('is-ed');
+  if(aviso)setTimeout(function(){var a=lista.querySelector('.mc-cart__aviso');if(a)a.remove()},2600);
   ps.forEach(function(p){if((p.options||[]).length)pagina(p.url).catch(function(){})});
  }
  function cargar(aviso,c){if(c&&c.products&&c.products_count!=null){pintar(c,aviso);return}J.getCart({callback:function(r){pintar(r,aviso)}})}
