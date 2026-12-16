@@ -32,3 +32,6 @@ Pedido: "los bordes están cuadrados, alinéalos con las fotos redondeadas y cen
 
 ## 15-dic ~22:45: franja clara bajo el pie de página
 Pedido: "está cortada la página". Causa: la red de fondo (micelio-red-js) medía el alto con document.body.scrollHeight, que incluye a la propia red; si la página se acortaba (por ejemplo al avanzar de paso en el formulario) quedaba una franja vacía bajo el pie. Arreglo: las 2 apariciones pasan a document.body.offsetHeight. Vale para todo el sitio. Layout sigue en 404.102 caracteres. Respaldo previo: respaldo-layout-2026-12-15-red-alto.txt. Deshacer: volver a scrollHeight en esas 2 líneas.
+
+## 15-dic ~22:50: logo del pie sin recorte cuadrado
+Pedido: "el pie de página debe ser redondeado". La red se cortaba en cuadrado alrededor del logo redondo del pie. Arreglo en layout.liquid, bloque "PIE LOGO REDONDO 15 dic" tras FIN MAYORISTAS SECCIONES: `html body footer .footer__picture{position:sticky!important;top:auto;z-index:2}`. Vale para todo el sitio. Layout: 404.370 caracteres. Deshacer: borrar ese bloque.
