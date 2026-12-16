@@ -8,6 +8,7 @@
 .mc-cart__p::before{content:"";position:absolute;top:-7px;right:var(--mc-cart-pico,24px);width:14px;height:14px;background:#FBFAF7;transform:rotate(45deg);border-radius:3px 0 0 0}
 .mc-cart__cab{display:flex;align-items:center;gap:10px;padding:20px 20px 12px}
 .mc-cart__cab h2{margin:0;font:700 21px/1.2 Lato,sans-serif;color:#39433A;letter-spacing:-.01em}
+.mc-cart__cab h2:focus{outline:none}
 .mc-cart__n{margin-left:auto;font-size:13px;color:#667667}
 .mc-cart__x{display:grid;place-items:center;width:34px;height:34px;margin:-6px -8px -6px 0;border:0;border-radius:50%;background:transparent;color:#39433A;cursor:pointer}
 .mc-cart__x:hover{background:rgba(57,67,58,.08)}

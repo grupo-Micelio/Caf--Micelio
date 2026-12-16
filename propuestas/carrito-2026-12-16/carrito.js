@@ -20,6 +20,7 @@
    var fmt=l.filter(function(o){return o.orden.some(function(id){return esFmt(o.vals[id])})})[0]||null,mol=l.filter(function(o){return o!==fmt})[0]||null;
    function pmin(id){var p=1e12;v.forEach(function(x){if((x.values||[]).some(function(o){return o.value.id==id}))p=Math.min(p,x.variant.price)});return p}
    if(fmt)fmt.orden.sort(function(a,b){return pmin(a)-pmin(b)});
+   if(mol)mol.orden.sort(function(a,b){return (/grano/i.test(mol.vals[b])?1:0)-(/grano/i.test(mol.vals[a])?1:0)});
    return {v:v,fmt:fmt,mol:mol};
   });
   pags[slug].catch(function(){delete pags[slug]});return pags[slug];
@@ -71,7 +72,7 @@
   raiz.classList.remove('is-ed');
   ps.forEach(function(p){if((p.options||[]).length)pagina(p.url).catch(function(){})});
  }
- function cargar(aviso){J.getCart({callback:function(c){pintar(c,aviso)}})}
+ function cargar(aviso,c){if(c&&c.products&&c.products_count!=null){pintar(c,aviso);return}J.getCart({callback:function(r){pintar(r,aviso)}})}
  function linea(id){return (cart&&cart.products||[]).filter(function(p){return p.id==id})[0]}
 
  function abrir(desde){
@@ -123,13 +124,13 @@
   var ord=orden(),i=ord.indexOf(p.variant_id),nv=x.variant.id;if(i>=0){var j=ord.indexOf(nv);if(j>=0)ord.splice(j,1);ord.splice(ord.indexOf(p.variant_id),1,nv)}guardaOrden(ord);
   try{J.addProductToCart(p.product_id,p.qty,o,{callback:function(r){
    var bien=r&&!r.status&&!r.error&&!r.errors&&r.products_count!=null;if(!bien){fallo(it);cargar();return}
-   J.updateCart(p.id,0,{callback:function(){cargar(nv)}});
+   J.updateCart(p.id,0,{callback:function(c){cargar(nv,c)}});
   }})}catch(e){fallo(it)}
  }
  function cantidad(it,dq){
   var p=linea(it.getAttribute('data-id'));if(!p)return;var q=Math.max(0,Math.min(50,p.qty+dq));if(q===p.qty)return;
   it.classList.add('is-busy');it.querySelector('output').textContent=q;
-  try{J.updateCart(p.id,q,{callback:function(){cargar()}})}catch(e){fallo(it);cargar()}
+  try{J.updateCart(p.id,q,{callback:function(c){cargar(null,c)}})}catch(e){fallo(it);cargar()}
  }
 
  raiz.addEventListener('click',function(e){
