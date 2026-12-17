@@ -16,8 +16,7 @@
   b.addEventListener('click',function(){ir(d);plan()});root.appendChild(b);
  }
  function armar(){
-  var s=S();if(!s){if(++k<60)setTimeout(armar,250);return}
-  if(s.slides.length<2)return;
+  var s=S();if(!s||s.slides.length<2){if(++k<120)setTimeout(armar,250);return} /* el tema crea el carrusel antes de sumarle las láminas */
   root.classList.add('mc-sl-on');flecha(-1);flecha(1);
   s.on('slideChange',plan);
   root.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){dentro=true;plan()}});
