@@ -1,0 +1,33 @@
+/* ===== LÁMINA 3 TUESTE 17 dic: video cuadrado del tostador, textos abajo a la izquierda como las láminas 1 y 2 ===== */
+html body #slide-slide-24231{background:#2B332C;--mc-sq:min(clamp(260px,34vw,520px),calc(100% - 200px))}
+html body #slide-slide-24231 .theme-slider__gallery{background:#2B332C url("ASSETS/mc-tueste-fondo.webp") 50% 50%/cover no-repeat}
+html body #slide-slide-24231 .theme-slider__picture{opacity:0!important}
+html body #slide-slide-24231 .theme-section__overlay{display:none!important}
+html body #slide-slide-24231 .mc-l3{position:absolute;z-index:1;top:50%;right:max(32px,calc(50vw - 608px));width:var(--mc-sq);aspect-ratio:1/1;height:auto;transform:translateY(-50%);pointer-events:none}
+html body #slide-slide-24231 .mc-l3::before{content:"";position:absolute;inset:-14px -14px 14px 14px;border:1px solid rgba(233,217,184,.28);border-radius:3px}
+html body #slide-slide-24231 .mc-l3__v{position:absolute;inset:0;overflow:hidden;border-radius:3px;background:#2B332C url("ASSETS/mc-tueste-poster.webp") 50% 50%/cover no-repeat;box-shadow:0 28px 60px rgba(15,20,16,.45)}
+html body #slide-slide-24231 .mc-l3__v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+html body #slide-slide-24231 .mc-l3__v video.is-on{opacity:1}
+html body #slide-slide-24231 .mc-l3__z{position:absolute;inset:0;animation:mc-l3-zoom 16s ease-in-out infinite alternate;transform-origin:50% 60%}
+@keyframes mc-l3-zoom{from{transform:scale(1)}to{transform:scale(1.09)}}
+html body #slide-slide-24231 .theme-slider__row{position:relative;z-index:2;background:linear-gradient(90deg,rgba(30,38,32,.92) 0%,rgba(30,38,32,.78) 32%,rgba(30,38,32,.35) 60%,rgba(30,38,32,.15) 100%),linear-gradient(180deg,rgba(30,38,32,.4) 0%,rgba(30,38,32,0) 30%,rgba(30,38,32,0) 70%,rgba(30,38,32,.5) 100%);justify-content:flex-start!important;align-items:flex-end!important;width:100%!important;max-width:none!important;margin:0!important;padding:0 32px 44px max(32px,calc(50vw - 608px))!important}
+html body #slide-slide-24231 .theme-slider__content{max-width:min(600px,calc(100vw - var(--mc-sq) - max(64px,calc(100vw - 1216px)) - 40px));align-items:flex-start!important;text-align:left!important;margin:0!important;padding:0!important}
+html body #slide-slide-24231 .theme-slider__content>*{margin-left:0!important;margin-right:auto!important;text-align:left!important}
+html body #slide-slide-24231 .theme-section__subtitle{display:block!important;margin:0 0 10px!important;font:500 15px/1 Lato,sans-serif!important;letter-spacing:.18em;text-transform:uppercase;color:#EEF0EC!important}
+html body #slide-slide-24231 .theme-section__subtitle:empty{display:none!important}
+html body #slide-slide-24231 h2.theme-section__title{margin:0 0 9px!important;font:300 clamp(34px,2.2vw,42px)/1.08 Lato,sans-serif!important;letter-spacing:-.01em;text-transform:none!important;color:#fff!important}
+html body #slide-slide-24231 h2.theme-section__title b{font-weight:900;display:block}
+html body #slide-slide-24231 .theme-section__description{display:block!important;margin:0 0 21px!important;font:400 15px/1.65 Lato,sans-serif!important;color:#D3DACF!important;max-width:440px}
+html body #slide-slide-24231 .theme-section__description:empty{display:none!important}
+@media(max-width:767px){
+html body #slide-slide-24231{--mc-sq:min(calc(100% - 44px),340px)}
+html body #slide-slide-24231 .mc-l3{top:40px;right:auto;left:22px;transform:none}
+html body #slide-slide-24231 .mc-l3::before{inset:-10px -10px 10px 10px}
+html body #slide-slide-24231 .theme-slider__row{background:linear-gradient(180deg,rgba(30,38,32,.2) 0%,rgba(30,38,32,.55) 50%,rgba(30,38,32,.94) 100%);padding:0 22px 56px!important}
+html body #slide-slide-24231 .theme-slider__content{max-width:none}
+html body #slide-slide-24231 .theme-section__subtitle{font-size:12px!important}
+html body #slide-slide-24231 h2.theme-section__title{font-size:30px!important}
+html body #slide-slide-24231 .theme-section__description{font-size:13.125px!important}
+}
+@media(prefers-reduced-motion:reduce){html body #slide-slide-24231 .mc-l3__z{animation:none}html body #slide-slide-24231 .mc-l3__v video{display:none}}
+/* ===== FIN LÁMINA 3 TUESTE 17 dic ===== */
