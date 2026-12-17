@@ -28,3 +28,8 @@ En la primera versión, a veces las flechas no aparecían: el tema crea el carru
 
 ## Nota de pruebas
 La herramienta del navegador deja de responder en una pestaña cuando un iframe de Inicio se carga con parámetros en la URL (por ejemplo `/?v0`). La página sigue funcionando (comprobado con un registro en localStorage leído desde otra pestaña). Para pruebas en iframe usar `/` sin parámetros.
+
+## Tercer guardado (17-dic, 20:33): flechas en los bordes
+El dueño vio las flechas "raras" en monitores anchos (quedaban sobre las fotos, a 900 px del centro) y pidió llevarlas a los bordes, solo en web. Ahora van siempre a `clamp(14px,2vw,40px)` del borde. El celular no cambió.
+- Layout: 452.039 a 451.993 caracteres. Respaldo previo: activo `respaldo-layout-2026-12-17-flechas.txt`.
+- Verificado en vivo: a 2844 px quedan a 40 px de cada borde; a 1440 px a 28 px; a 390 px igual que antes (10 px, flechas de 40 px). Sin scroll horizontal.

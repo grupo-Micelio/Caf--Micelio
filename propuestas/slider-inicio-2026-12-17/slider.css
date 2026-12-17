@@ -5,7 +5,7 @@
 .mc-sl-fl:hover{background:rgba(255,255,255,.28);border-color:rgba(255,255,255,.8)}
 .mc-sl-fl:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .mc-sl-fl svg{width:22px;height:22px;display:block}
-.mc-sl-fl--a{left:max(clamp(14px,2vw,40px),calc(50% - 900px))}
-.mc-sl-fl--s{right:max(clamp(14px,2vw,40px),calc(50% - 900px))}
+.mc-sl-fl--a{left:clamp(14px,2vw,40px)}
+.mc-sl-fl--s{right:clamp(14px,2vw,40px)}
 @media (max-width:767px){.mc-sl-fl{width:40px;height:40px;margin-top:-20px}.mc-sl-fl svg{width:17px;height:17px}.mc-sl-fl--a{left:10px}.mc-sl-fl--s{right:10px}}
 /* ===== FIN SLIDER INICIO 17 dic ===== */
