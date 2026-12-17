@@ -20,8 +20,8 @@ html body #slide-slide-24231 h2.theme-section__title b{font-weight:900;display:b
 html body #slide-slide-24231 .theme-section__description{display:block!important;margin:0 0 21px!important;font:400 15px/1.65 Lato,sans-serif!important;color:#D3DACF!important;max-width:440px}
 html body #slide-slide-24231 .theme-section__description:empty{display:none!important}
 @media(max-width:767px){
-html body #slide-slide-24231{--mc-sq:min(calc(100% - 44px),340px)}
-html body #slide-slide-24231 .mc-l3{top:64px;right:auto;left:22px;transform:none}
+html body #slide-slide-24231{--mc-sq:min(calc(100% - 44px),290px)}
+html body #slide-slide-24231 .mc-l3{top:40px;right:auto;left:22px;transform:none}
 html body #slide-slide-24231 .mc-l3::before{inset:-10px -10px 10px 10px}
 html body #slide-slide-24231 .theme-slider__row{background:linear-gradient(180deg,rgba(30,38,32,.2) 0%,rgba(30,38,32,.55) 50%,rgba(30,38,32,.94) 100%);padding:0 22px 56px!important}
 html body #slide-slide-24231 .theme-slider__content{max-width:none}
