@@ -33,3 +33,9 @@ La herramienta del navegador deja de responder en una pestaña cuando un iframe 
 El dueño vio las flechas "raras" en monitores anchos (quedaban sobre las fotos, a 900 px del centro) y pidió llevarlas a los bordes, solo en web. Ahora van siempre a `clamp(14px,2vw,40px)` del borde. El celular no cambió.
 - Layout: 452.039 a 451.993 caracteres. Respaldo previo: activo `respaldo-layout-2026-12-17-flechas.txt`.
 - Verificado en vivo: a 2844 px quedan a 40 px de cada borde; a 1440 px a 28 px; a 390 px igual que antes (10 px, flechas de 40 px). Sin scroll horizontal.
+
+## Cuarto guardado (17-dic, 20:45): la vuelta a la primera avanza hacia la derecha
+El dueño: al llegar a la última imagen "retorna desde la izquierda", raro. Ahora `centrar()` deja siempre una lámina a cada lado de la activa (mueve la primera al final o la última al inicio y salta sin animación antes de avanzar), también al tocar en celular. Las láminas cambian de orden en el código de la página; el script del video de la lámina 2 se guía por la clase activa y no le afecta.
+- Layout 451.993 a 452.505 caracteres. Respaldo previo: activo `respaldo-layout-2026-12-17-vuelta.txt`.
+- Verificado en vivo: a ancho de monitor 02772, 07208 (6 s), 24231 (8 s), 02772 (6 s, vuelta hacia la derecha), 07208; todas las transiciones hacia la derecha. A 390 px con las flechas: 4 veces adelante y 3 atrás, siempre en el sentido correcto. Sin errores.
+- Nota: la prueba con document.write en iframe no sirve para el slider (el tema deja el carrusel con 0 láminas); probar en la página real.
