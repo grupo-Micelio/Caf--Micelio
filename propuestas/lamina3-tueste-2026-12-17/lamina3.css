@@ -1,5 +1,5 @@
 /* ===== LÁMINA 3 TUESTE 17 dic: video cuadrado del tostador, textos abajo a la izquierda como las láminas 1 y 2 ===== */
-html body #slide-slide-24231{background:#2B332C;--mc-sq:min(clamp(260px,34vw,520px),calc(100% - 200px))}
+html body #slide-slide-24231{background:#2B332C;--mc-sq:clamp(260px,34vw,520px)}
 html body #slide-slide-24231 .theme-slider__gallery{background:#2B332C url("ASSETS/mc-tueste-fondo.webp") 50% 50%/cover no-repeat}
 html body #slide-slide-24231 .theme-slider__picture{opacity:0!important}
 html body #slide-slide-24231 .theme-section__overlay{display:none!important}
