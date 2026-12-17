@@ -17,8 +17,8 @@ var MOL={fino:{svg:dots(40,.95,7),hint:'Espresso y moka'},medio:{svg:dots(18,1.6
 function molKey(t){t=t.toLowerCase();if(/entero|grano/.test(t))return'grano';if(/fino/.test(t))return'fino';if(/medio/.test(t))return'medio';if(/grueso/.test(t))return'grueso';return null}
 function molCorta(m){m=m.replace(/^molido\s+/i,'').toLowerCase();return m.charAt(0).toUpperCase()+m.slice(1)}
 /* datos de la página del café */
-var pags={},listos={};
-function pagina(slug){if(!pags[slug])pags[slug]=fetch('/'+slug,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw r.status;return r.text()}).then(function(html){var i=html.indexOf('[{"variant":'),v=[];if(i>=0){var dd=0,j=i;for(;j<html.length;j++){var c=html[j];if(c==='[')dd++;else if(c===']'){dd--;if(!dd)break}}try{v=JSON.parse(html.slice(i,j+1))}catch(e){}}var r={v:v,doc:new DOMParser().parseFromString(html,'text/html')};listos[slug]=r;return r});pags[slug].catch(function(){delete pags[slug]});return pags[slug]}
+/* 17 dic: una sola descarga por café, compartida con el catálogo y el carrito (micelio-fichas-js) */
+function pagina(slug,baja){return window.mcFicha(slug,baja)}
 function opciones(v){var ops={};v.forEach(function(x){(x.values||[]).forEach(function(o){var k=o.value.option;(ops[k]=ops[k]||{id:k,vals:{},orden:[]});if(!ops[k].vals[o.value.id]){ops[k].vals[o.value.id]=o.value.name;ops[k].orden.push(o.value.id)}})});
  var l=Object.keys(ops).map(function(k){return ops[k]});
  var fmt=l.filter(function(o){return o.orden.some(function(id){return /\d\s*(grs?|g|kilos?|kg)\b/i.test(o.vals[id])})})[0],mol=l.filter(function(o){return o!==fmt})[0];
@@ -57,7 +57,7 @@ function abrir(card,desde){
    '<a class="mc-fr__link" href="/'+esc(slug)+'">Ver página del café <span aria-hidden="true">→</span></a></div>';
   inn.querySelector('.mc-fr__carga').outerHTML=h;pinta();hint();
  };
- if(listos[slug])pintar(listos[slug]);else pagina(slug).then(pintar,function(){if(act&&act.card===card){var c=inn.querySelector('.mc-fr__carga');if(c)c.innerHTML='No se pudo cargar. <a href="/'+esc(slug)+'">Abrir la página del café</a>'}});
+ var ya=window.mcFicha.lista(slug);if(ya)pintar(ya);else pagina(slug).then(pintar,function(){if(act&&act.card===card){var c=inn.querySelector('.mc-fr__carga');if(c)c.innerHTML='No se pudo cargar. <a href="/'+esc(slug)+'">Abrir la página del café</a>'}});
 }
 function cerrar(){if(dlg.open)dlg.close()}
 dlg.addEventListener('close',function(){d.documentElement.classList.remove('mc-fr-sin-scroll');if(volver&&volver.isConnected)volver.focus({preventScroll:true});act=null});
@@ -74,10 +74,11 @@ function agregar(){
   if(bien){if(typeof window.normalAddToCartCallback==='function'){try{normalAddToCartCallback(data,n,qty)}catch(e){}}else if(typeof window.updateHeaderCartCounter==='function'){try{updateHeaderCartCounter(data.products_count)}catch(e){}}fin(true)}
   else{var msg=data&&(data.message||(data.errors&&[].concat(data.errors)[0]));fin(false,typeof msg==='string'&&msg.length<90?msg:'')}}})}catch(e){fin(false)}
 }
-/* precarga: los datos de cada café se leen al cargar la página, para que la ficha abra al instante */
+/* precarga (17 dic): con la página ya cargada se piden de a dos y con prioridad baja (solo la sección del producto, unos 7 KB por café).
+   Con ahorro de datos o conexión 2G no se precarga: cada ficha se pide al tocar su tarjeta. */
 (function(){var sl=[].map.call(d.querySelectorAll('.mc-cat .mc-card[data-slug]'),function(c){return c.getAttribute('data-slug')}).filter(function(x,i,a){return a.indexOf(x)===i}),i=0;
- function sig(){if(i>=sl.length)return;var x=sl[i++];pagina(x).then(sig,sig)}
- function go(){sig();sig()}
+ function sig(){if(i>=sl.length)return;var x=sl[i++];pagina(x,true).then(sig,sig)}
+ function go(){var c=navigator.connection||{};if(c.saveData||/2g/.test(c.effectiveType||''))return;sig();sig()}
  if(d.readyState==='complete')setTimeout(go,300);else addEventListener('load',function(){setTimeout(go,300)})})();
 d.addEventListener('pointerover',function(e){var c=e.target.closest&&e.target.closest('.mc-cat .mc-card[data-slug]');if(c)pagina(c.getAttribute('data-slug'))},{passive:true});
 /* intercepta antes que el catálogo */

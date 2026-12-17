@@ -15,9 +15,10 @@
  function guardaOrden(o){try{sessionStorage.setItem(ORD,JSON.stringify(o.slice(-60)))}catch(e){}}
 
  /* Variantes de cada producto: se leen de su página (mismo método que la ficha rápida) */
- function pagina(slug){
-  if(!pags[slug])pags[slug]=fetch('/'+slug,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw r.status;return r.text()}).then(function(html){
-   var i=html.indexOf('[{"variant":'),v=[];if(i>=0){var dd=0,j=i;for(;j<html.length;j++){var c=html[j];if(c==='[')dd++;else if(c===']'){dd--;if(!dd)break}}try{v=JSON.parse(html.slice(i,j+1))}catch(e){}}
+ function pagina(slug,baja){
+  /* 17 dic: las variantes llegan por micelio-fichas-js (una sola descarga por café, compartida) */
+  if(!pags[slug])pags[slug]=window.mcFicha(slug,baja).then(function(r){
+   var v=r.v;
    var ops={};v.forEach(function(x){(x.values||[]).forEach(function(o){var k=o.value.option;(ops[k]=ops[k]||{id:k,vals:{},orden:[]});if(!ops[k].vals[o.value.id]){ops[k].vals[o.value.id]=o.value.name;ops[k].orden.push(o.value.id)}})});
    var l=Object.keys(ops).map(function(k){return ops[k]});
    var fmt=l.filter(function(o){return o.orden.some(function(id){return esFmt(o.vals[id])})})[0]||null,mol=l.filter(function(o){return o!==fmt})[0]||null;
@@ -74,7 +75,7 @@
     (aviso&&aviso==p.variant_id?'<p class="mc-cart__aviso" role="status">Cambio guardado</p>':'')+'</article>'}).join('');
   raiz.classList.remove('is-ed');
   if(aviso)setTimeout(function(){var a=lista.querySelector('.mc-cart__aviso');if(a)a.remove()},2600);
-  ps.forEach(function(p){if((p.options||[]).length)pagina(p.url).catch(function(){})});
+  (function sig(l){var p=l.shift();if(p)pagina(p.url,true).then(function(){sig(l)},function(){sig(l)})})(ps.filter(function(p){return (p.options||[]).length}));
  }
  function cargar(aviso,c){if(c&&c.products&&c.products_count!=null){pintar(c,aviso);return}J.getCart({callback:function(r){pintar(r,aviso)}})}
  function linea(id){return (cart&&cart.products||[]).filter(function(p){return p.id==id})[0]}

@@ -17,4 +17,10 @@
 .mc-add__tic{width:22px;height:22px;border-radius:50%;background:#A84A35;color:#fff;display:grid;place-items:center;flex:none}
 .mc-add__tic svg{width:12px;height:12px}
 .mc-add-voz{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mc-add__x,.mc-add__y,.mc-add__chip{will-change:transform,opacity}
+/* 17 dic: botón "Agregar al Carro" de la página de un café mientras la tienda confirma */
+.mc-add-busy{pointer-events:none;cursor:progress}
+.mc-add-busy>i{opacity:.85}
+@media (prefers-reduced-motion:no-preference){.mc-add-busy>i{animation:mc-add-late .8s ease-in-out infinite}}
+@keyframes mc-add-late{50%{transform:translateY(-3px)}}
 /* ===== FIN AGREGADO AL CARRITO 16 dic ===== */

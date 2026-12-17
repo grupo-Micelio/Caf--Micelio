@@ -7,7 +7,7 @@
 .mc-g2 .mc-card__img2{display:none!important}
 @media (prefers-reduced-motion:reduce){.mc-card .mc-card__img2{transition:none}}
 /* 2. Sin sello "PTS SCA" en catálogos ni fichas (Geisha incluida) */
-.mc-sello-mini,.mc-sello-h1,.mc-ficha-sello{display:none!important}
+.mc-sello-mini,.mc-sello-h1,.mc-ficha-sello,.mc-fr__sello{display:none!important}
 @media (max-width:575px){body .mc-cat .mc-card .mc-card__tag{display:none!important}}
 /* 3. Guía "¿Qué café va contigo?": solo la tabla de sabor, sin cambiar a la bolsa */
 .mc-g2--B .mc-card:hover .mc-g2-rueda,.mc-g2--B .mc-card:focus-within .mc-g2-rueda{opacity:1!important;transform:none!important}
