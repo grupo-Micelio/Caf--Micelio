@@ -1,9 +1,9 @@
 /* ===== LÁMINA 3 TUESTE 17 dic: video cuadrado del tostador, textos abajo a la izquierda como las láminas 1 y 2 ===== */
-html body #slide-slide-24231{background:#2B332C;--mc-sq:clamp(260px,34vw,520px)}
+html body #slide-slide-24231{background:#2B332C;--mc-sq:clamp(260px,30vw,460px)}
 html body #slide-slide-24231 .theme-slider__gallery{background:#2B332C url("ASSETS/mc-tueste-fondo.webp") 50% 50%/cover no-repeat}
 html body #slide-slide-24231 .theme-slider__picture{opacity:0!important}
 html body #slide-slide-24231 .theme-section__overlay{display:none!important}
-html body #slide-slide-24231 .mc-l3{position:absolute;z-index:1;top:50%;right:max(32px,calc(50vw - 608px));width:var(--mc-sq);aspect-ratio:1/1;height:auto;transform:translateY(-50%);pointer-events:none}
+html body #slide-slide-24231 .mc-l3{position:absolute;z-index:1;top:calc(50% + 42px);right:max(32px,calc(50vw - 608px));width:var(--mc-sq);aspect-ratio:1/1;height:auto;transform:translateY(-50%);pointer-events:none}
 html body #slide-slide-24231 .mc-l3::before{content:"";position:absolute;inset:-14px -14px 14px 14px;border:1px solid rgba(233,217,184,.28);border-radius:3px}
 html body #slide-slide-24231 .mc-l3__v{position:absolute;inset:0;overflow:hidden;border-radius:3px;background:#2B332C url("ASSETS/mc-tueste-poster.webp") 50% 50%/cover no-repeat;box-shadow:0 28px 60px rgba(15,20,16,.45)}
 html body #slide-slide-24231 .mc-l3__v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
@@ -21,7 +21,7 @@ html body #slide-slide-24231 .theme-section__description{display:block!important
 html body #slide-slide-24231 .theme-section__description:empty{display:none!important}
 @media(max-width:767px){
 html body #slide-slide-24231{--mc-sq:min(calc(100% - 44px),340px)}
-html body #slide-slide-24231 .mc-l3{top:40px;right:auto;left:22px;transform:none}
+html body #slide-slide-24231 .mc-l3{top:64px;right:auto;left:22px;transform:none}
 html body #slide-slide-24231 .mc-l3::before{inset:-10px -10px 10px 10px}
 html body #slide-slide-24231 .theme-slider__row{background:linear-gradient(180deg,rgba(30,38,32,.2) 0%,rgba(30,38,32,.55) 50%,rgba(30,38,32,.94) 100%);padding:0 22px 56px!important}
 html body #slide-slide-24231 .theme-slider__content{max-width:none}
