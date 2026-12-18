@@ -10,6 +10,7 @@
 .mc-td__lado:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,26,21,0) 38%,rgba(20,26,21,.72) 100%);transition:background .5s}
 .mc-td__lado-tx{position:absolute;z-index:1;left:clamp(22px,3.2vw,64px);right:24px;bottom:clamp(24px,3.2vw,60px);display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .mc-td__lado:first-child .mc-td__lado-tx{left:max(clamp(22px,3.2vw,64px),calc(50vw - 608px))}
+@supports (container-type:inline-size){.mc-td__duo{container-type:inline-size}.mc-td__lado:first-child .mc-td__lado-tx{left:max(clamp(22px,3.2vw,64px),calc(50cqw - 608px))}}
 .mc-td__n{font:700 12px/1 Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#E8E0D3}
 .mc-td__lado-t{font:300 clamp(30px,2.8vw,50px)/1.04 Lato,sans-serif;letter-spacing:-.01em}
 .mc-td__lado-t b{font-weight:900}
