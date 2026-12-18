@@ -1,0 +1,26 @@
+/* Propuesta C · "Portada corta": franja verde con la foto enmarcada y redondeada; los cafés aparecen antes. Cierre con tres botones redondos, como en Contacto. */
+.mc-cf-hero--c{background:#39433A}
+.mc-cf-hero--c .mc-cf-hero__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,4vw,72px);align-items:center;padding-top:clamp(40px,3.6vw,64px);padding-bottom:clamp(40px,3.6vw,64px)}
+.mc-cf-hero--c .mc-cf-hero__foto{position:relative;inset:auto;order:2;width:100%;aspect-ratio:16/9;max-height:420px;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(0,0,0,.7)}
+.mc-cf-hero--c .mc-cf-hero__foto::before{display:none}
+.mc-cf-hero--c .mc-cf-hero__txt{order:1}
+.mc-cf-mas--c .mc-cf-circs{display:flex;justify-content:center;gap:clamp(24px,5vw,72px);margin-top:30px}
+.mc-cf-circ{display:flex;flex-direction:column;align-items:center;width:150px;color:#39433A;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
+.mc-cf-circ__o{display:grid;place-items:center;width:76px;height:76px;margin-bottom:12px;border-radius:50%;background:#fff;color:#A84A35;
+  box-shadow:0 0 0 3px #F4EFE6,0 0 0 4.5px rgba(168,74,53,.55),0 12px 22px -14px rgba(57,67,58,.7);transition:transform .45s cubic-bezier(.2,.8,.2,1.3),background .3s,color .3s,box-shadow .3s}
+.mc-cf-circ__o svg{width:28px;height:28px;transition:transform .45s cubic-bezier(.2,.8,.2,1.3)}
+.mc-cf-circ b{font:900 15px/1.25 Lato,sans-serif;color:#39433A}
+.mc-cf-circ:hover .mc-cf-circ__o,.mc-cf-circ:focus-visible .mc-cf-circ__o{background:#A84A35;color:#F4EFE6;transform:translateY(-5px) scale(1.06);box-shadow:0 0 0 3px #F4EFE6,0 0 0 4.5px #A84A35,0 18px 26px -14px rgba(168,74,53,.75)}
+.mc-cf-circ:hover .mc-cf-circ__o svg{transform:rotate(-8deg) scale(1.08)}
+.mc-cf-circ:focus-visible{outline:0}
+.mc-cf-circ:focus-visible .mc-cf-circ__o{outline:3px solid #39433A;outline-offset:6px}
+@media (max-width:900px){
+  .mc-cf-hero--c .mc-cf-hero__in{grid-template-columns:1fr;gap:24px;padding-top:24px;padding-bottom:40px}
+  .mc-cf-hero--c .mc-cf-hero__foto{order:0;border-radius:16px;aspect-ratio:16/10}
+  .mc-cf-hero--c .mc-cf-hero__txt{order:1}
+  .mc-cf-mas--c .mc-cf-circs{gap:6px;width:100%;max-width:400px;justify-content:space-between;margin-top:24px}
+  .mc-cf-circ{width:auto;flex:1 1 0;min-width:0}
+  .mc-cf-circ__o{width:64px;height:64px;margin-bottom:9px}
+  .mc-cf-circ__o svg{width:24px;height:24px}
+  .mc-cf-circ b{font-size:13px}
+}
