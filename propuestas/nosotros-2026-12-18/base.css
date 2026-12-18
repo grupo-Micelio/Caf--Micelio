@@ -1,0 +1,159 @@
+/* =====================================================================
+   MAQUETA Nosotros 18 dic: base común de las 3 propuestas.
+   La barra y el pie son una réplica del tema Beer en vivo, solo para mostrar.
+   Lo que se publica es lo marcado "PUBLICAR" (portada común y cierre).
+   ===================================================================== */
+@font-face{font-family:Lato;font-weight:300;font-style:normal;font-display:swap;src:url(assets/lato/lato-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:Lato;font-weight:400;font-style:normal;font-display:swap;src:url(assets/lato/lato-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Lato;font-weight:400;font-style:italic;font-display:swap;src:url(assets/lato/lato-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:Lato;font-weight:700;font-style:normal;font-display:swap;src:url(assets/lato/lato-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Lato;font-weight:900;font-style:normal;font-display:swap;src:url(assets/lato/lato-latin-900-normal.woff2) format('woff2')}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scrollbar-gutter:stable;overflow-y:scroll}
+body{margin:0;background:#EEF0EC;font-family:Lato,sans-serif;color:#39433A;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+/* ---------- Barra superior (réplica) ---------- */
+.mx-hdr{position:relative;z-index:20;background:#39433A;height:84px;color:#fff}
+.mx-hdr__in{position:relative;height:100%;max-width:1920px;margin:0 auto}
+.mx-hdr__logo{position:absolute;left:50%;top:7px;transform:translateX(-50%);width:90px;height:70px}
+.mx-hdr__logo img{width:90px;height:70px;object-fit:contain}
+.mx-hdr__nav{position:absolute;top:28px;display:flex;align-items:center;gap:34px;font:400 14px/28px Lato,sans-serif;text-transform:uppercase;white-space:nowrap}
+.mx-hdr__nav a{text-decoration:none;color:#fff;position:relative}
+.mx-hdr__nav--l{right:calc(50% + 132px)}
+.mx-hdr__nav--r{left:calc(50% + 131px);gap:49px;top:20px;line-height:44px}
+.mx-hdr__nav a.is-on::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:#fff}
+.mx-hdr__chev{display:inline-block;width:9px;height:9px;margin-left:8px;vertical-align:1px;border-right:1.3px solid #fff;border-bottom:1.3px solid #fff;transform:rotate(45deg) scale(.7)}
+.mx-hdr__cart{width:44px;height:44px;border-radius:50%;background:#A84A35;display:inline-flex;align-items:center;justify-content:center;margin-left:-18px}
+.mx-hdr__cart svg{width:22px;height:22px}
+.mx-hdr__menu,.mx-hdr__word{display:none}
+@media (max-width:991px){
+  .mx-hdr{height:72px;border-radius:0 0 14px 14px}
+  .mx-hdr__nav--l,.mx-hdr__nav--r a,.mx-hdr__logo{display:none}
+  .mx-hdr__nav--r{left:auto;right:26px;top:14px}
+  .mx-hdr__cart{margin:0}
+  .mx-hdr__menu{display:flex;position:absolute;left:11px;top:14px;width:44px;height:44px;align-items:center;justify-content:center}
+  .mx-hdr__menu i{display:block;width:28px;height:2px;background:#fff;box-shadow:0 -9px 0 #fff,0 9px 0 #fff}
+  .mx-hdr__word{display:block;position:absolute;left:50%;top:25px;transform:translateX(-50%);width:116px;height:22px}
+}
+
+/* ---------- Pie (réplica del pie B publicado el 18 dic) ---------- */
+.mc-pie2{font-family:Lato,sans-serif;position:relative;z-index:3;text-align:left}
+.mc-pie2 a{text-decoration:none}
+.mc-pie2__eje{max-width:1280px;margin:0 auto;padding:0 32px}
+.mc-pie2__logo img{display:block;width:92px;height:auto}
+.mc-pie2__redes{display:flex;gap:12px}
+.mc-pie2__red{width:44px;height:44px;border-radius:50%;border:1px solid rgba(238,240,236,.38);display:flex;align-items:center;justify-content:center;color:#EEF0EC}
+.mc-pie2__red svg{width:20px;height:20px;display:block}
+.mc-pie2__copy{font-size:12px;line-height:1.6;color:#9CA195}
+.mc-pie2--b{background:#39433A;color:#EEF0EC}
+.mc-pie2--b .mc-pie2__fila{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;padding-top:56px;padding-bottom:44px}
+.mc-pie2--b .mc-pie2__marca p{margin:18px 0 0;font-size:15px;line-height:1.6;color:#EEF0EC}
+.mc-pie2--b .mc-pie2__marca p a{color:#EEF0EC;border-bottom:1px solid rgba(238,240,236,.35)}
+.mc-pie2--b .mc-pie2__marca p span{display:block;color:#C5CABF}
+.mc-pie2--b .mc-pie2__redes{margin-top:20px}
+.mc-pie2--b .mc-pie2__tit{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9CA195;margin:6px 0 14px}
+.mc-pie2--b .mc-pie2__col a{display:block;font-size:15px;color:#EEF0EC;padding:7px 0}
+.mc-pie2--b .mc-pie2__base{border-top:1px solid rgba(238,240,236,.14);padding-top:16px;padding-bottom:18px}
+@media (max-width:991px){
+  .mc-pie2--b .mc-pie2__fila{grid-template-columns:1fr 1fr;gap:30px 20px;padding-top:40px;padding-bottom:30px}
+  .mc-pie2--b .mc-pie2__marca{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .mc-pie2--b .mc-pie2__col--legal{grid-column:1/-1;border-top:1px solid rgba(238,240,236,.14);padding-top:22px}
+  .mc-pie2--b .mc-pie2__col a{padding:11px 0}
+  .mc-pie2--b .mc-pie2__base{text-align:center}
+}
+
+/* =====================================================================
+   PUBLICAR · NOSOTROS 18 dic · común a las 3 propuestas
+   ===================================================================== */
+.mc-nos{--b:#39433A;--b2:#515E52;--s:#667667;--n:#9CA195;--f:#EEF0EC;--c:#F4EFE6;--t:#FBF8F3;--tc:#A84A35;--tc2:#8F3D2B;--o:#1E2620;font-family:Lato,sans-serif;color:var(--b);overflow-x:clip}
+.mc-nos *{box-sizing:border-box}
+.mc-nos img{display:block;max-width:100%}
+.mc-nos h1,.mc-nos h2,.mc-nos h3,.mc-nos p{margin:0}
+.mc-nos-eje{max-width:1280px;margin:0 auto;padding:0 32px}
+.mc-nos-sec{position:relative;padding:104px 0}
+.mc-nos-sec--oscura{background:var(--b);color:#F4EFE6}
+.mc-nos-cab{max-width:640px;margin:0 0 44px}
+.mc-nos-cab--centro{margin-left:auto;margin-right:auto;text-align:center}
+.mc-nos-eyebrow{display:block;margin:0 0 12px;font:700 12px/1.2 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--s)}
+.mc-nos-sec--oscura .mc-nos-eyebrow{color:#B9BFB0}
+.mc-nos-tit{font:700 28px/1.2 Lato,sans-serif;letter-spacing:-.005em;color:var(--b)}
+.mc-nos-sec--oscura .mc-nos-tit{color:#F4EFE6}
+.mc-nos-baj{margin-top:12px;font:400 16px/1.6 Lato,sans-serif;color:var(--s)}
+.mc-nos-sec--oscura .mc-nos-baj{color:#C5CABF}
+
+/* Botones (iguales a Mayoristas) */
+.mc-nos-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--tc);color:#fff;font:700 15px/1 Lato,sans-serif;text-decoration:none;border:1.5px solid var(--tc);transition:background .25s,transform .25s,border-color .25s}
+.mc-nos-btn:hover{background:var(--tc2);border-color:var(--tc2);transform:translateY(-2px)}
+.mc-nos-btn--o{background:transparent;border-color:rgba(255,255,255,.75);color:#fff}
+.mc-nos-btn--o:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.mc-nos-btn:focus-visible,.mc-nos a:focus-visible,.mc-nos button:focus-visible{outline:3px solid #F4EFE6;outline-offset:3px}
+.mc-nos-acc{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ---------- Portada: misma lámina que Inicio, Mayoristas y Cafés ---------- */
+.mc-nos-hero{position:relative;display:flex;align-items:flex-end;min-height:720px;overflow:hidden;background:var(--o);color:#fff;isolation:isolate}
+.mc-nos-hero__bg{position:absolute;inset:0;z-index:-2;margin:0}
+.mc-nos-hero__bg img{width:100%;height:100%;object-fit:cover}
+.mc-nos-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(30,38,32,.9) 0%,rgba(30,38,32,.72) 30%,rgba(30,38,32,.28) 56%,rgba(30,38,32,0) 78%),linear-gradient(180deg,rgba(30,38,32,.42) 0%,rgba(30,38,32,0) 24%,rgba(30,38,32,0) 58%,rgba(30,38,32,.7) 100%)}
+.mc-nos-hero__in{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;width:100%;max-width:1280px;margin:0 auto;padding:150px 32px 64px}
+.mc-nos-hero__txt{max-width:600px}
+.mc-nos-hero__e{margin:0 0 10px;font:500 15px/1 Lato,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#EEF0EC}
+.mc-nos-hero h1{margin:0 0 14px;font:300 clamp(38px,3.2vw,56px)/1.06 Lato,sans-serif;letter-spacing:-.01em;color:#fff}
+.mc-nos-hero h1 b{display:block;font-weight:900}
+.mc-nos-hero__p{margin:0 0 26px;font:400 17px/1.6 Lato,sans-serif;color:#D3DACF;max-width:470px}
+/* Píldora de reconocimientos (igual a Mayoristas) */
+.mc-nos-premio{display:flex;align-items:center;gap:18px;flex:none;padding:16px 24px 16px 16px;border-radius:999px;background:rgba(30,38,32,.62);border:1px solid rgba(244,239,230,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;text-decoration:none;transition:background .25s,border-color .25s,transform .25s}
+.mc-nos-premio:hover{background:rgba(30,38,32,.82);border-color:rgba(244,239,230,.6);transform:translateY(-2px)}
+.mc-nos-premio__sellos{display:flex;flex:none}
+.mc-nos-premio__sellos img{width:84px;height:84px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(30,38,32,.9);padding:4px}
+.mc-nos-premio__sellos img+img{margin-left:-14px}
+.mc-nos-premio__t{display:block;text-align:left}
+.mc-nos-premio__t small{display:block;font:500 12px/1.2 Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#D3DACF;margin-bottom:6px}
+.mc-nos-premio__t b{display:block;font:900 20px/1.15 Lato,sans-serif;max-width:230px}
+.mc-nos-premio__t i{display:block;margin-top:6px;font:700 14px/1 Lato,sans-serif;font-style:normal;letter-spacing:.08em;color:#E9B7A6}
+
+/* ---------- Cierre: tostaduría y cafetería ---------- */
+.mc-nos-fin{padding:0 0 104px}
+.mc-nos-fin__grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.mc-nos-fin__c{position:relative;display:flex;align-items:flex-end;min-height:340px;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;isolation:isolate;background:var(--o)}
+.mc-nos-fin__c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mc-nos-fin__c::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(30,38,32,0) 25%,rgba(30,38,32,.86) 100%)}
+.mc-nos-fin__c:hover img{transform:scale(1.05)}
+.mc-nos-fin__t{padding:32px}
+.mc-nos-fin__t small{display:block;font:700 12px/1 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#D3DACF;margin-bottom:10px}
+.mc-nos-fin__t b{display:block;font:700 26px/1.2 Lato,sans-serif}
+.mc-nos-fin__btn{display:inline-flex;align-items:center;gap:8px;margin-top:18px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--tc);font:700 14px/1 Lato,sans-serif}
+
+@media (max-width:991px){
+  .mc-nos-hero__in{flex-direction:column;align-items:flex-start;gap:26px}
+}
+@media (max-width:767px){
+  .mc-nos-eje{padding:0 20px}
+  .mc-nos-sec{padding:72px 0}
+  .mc-nos-cab{margin-bottom:28px}
+  .mc-nos-tit{font-size:24px}
+  .mc-nos-baj{font-size:15px}
+  .mc-nos-hero{min-height:720px}
+  .mc-nos-hero::before{background:linear-gradient(180deg,rgba(30,38,32,.35) 0%,rgba(30,38,32,0) 22%,rgba(30,38,32,.55) 46%,rgba(30,38,32,.96) 70%)}
+  .mc-nos-hero__in{padding:120px 22px 40px;gap:22px}
+  .mc-nos-hero__e{font-size:12px}
+  .mc-nos-hero h1{font-size:32px}
+  .mc-nos-hero__p{font-size:15px;margin-bottom:20px}
+  .mc-nos-btn{min-height:48px;padding:0 22px;font-size:14px}
+  .mc-nos-premio{gap:12px;padding:10px 18px 10px 10px;max-width:100%}
+  .mc-nos-premio__sellos img{width:60px;height:60px;padding:3px}
+  .mc-nos-premio__t small{font-size:10.5px;margin-bottom:4px}
+  .mc-nos-premio__t b{font-size:15px;max-width:190px}
+  .mc-nos-premio__t i{font-size:12px;margin-top:4px}
+  .mc-nos-fin{padding-bottom:72px}
+  .mc-nos-fin__grid{grid-template-columns:1fr;gap:16px}
+  .mc-nos-fin__c{min-height:260px;border-radius:20px}
+  .mc-nos-fin__t{padding:24px}
+  .mc-nos-fin__t b{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .mc-nos *,.mc-nos *::before,.mc-nos *::after{animation:none!important;transition:none!important}
+}
+/* ===== FIN común NOSOTROS 18 dic ===== */

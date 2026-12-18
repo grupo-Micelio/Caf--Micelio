@@ -1,0 +1,159 @@
+/* ===== NOSOTROS 18 dic · PROPUESTA B "La barra" ===== */
+.mc-nos.js-revela .mc-nos-revela{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.mc-nos.js-revela .mc-nos-revela.is-visto{opacity:1;transform:none}
+
+/* ---------- Portada ---------- */
+.mc-b-hero .mc-nos-hero__bg img{object-position:50% 46%;animation:mcBEntra 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mcBEntra{from{transform:scale(1.07)}to{transform:scale(1)}}
+
+/* ---------- Reconocimientos ---------- */
+.mc-b-premios__grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:1040px;margin:0 auto}
+.mc-b-premios__grid::before{content:"";position:absolute;left:50%;top:24px;bottom:24px;width:1px;background:rgba(57,67,58,.18)}
+.mc-b-premio{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 48px}
+.mc-b-premio__sello{width:176px;height:176px;margin-bottom:24px;filter:drop-shadow(0 18px 24px rgba(30,38,32,.18));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.mc-b-premio:hover .mc-b-premio__sello{transform:rotate(-8deg) scale(1.04)}
+.mc-nos .mc-b-premio__cifra{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+.mc-b-premio__cifra b{font:900 64px/1 Lato,sans-serif;letter-spacing:-.03em;color:var(--b)}
+.mc-b-premio__cifra span{font:700 13px/1 Lato,sans-serif;letter-spacing:.16em;color:var(--s)}
+.mc-b-premio h3{font:700 17px/1.3 Lato,sans-serif;color:var(--b);margin-bottom:8px}
+.mc-b-premio__p{font:400 16px/1.6 Lato,sans-serif;color:var(--s);max-width:38ch}
+.mc-b-premio__links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.mc-b-premio__links a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(57,67,58,.3);font:700 14px/1 Lato,sans-serif;color:var(--b);text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.mc-b-premio__links a:hover{background:var(--b);border-color:var(--b);color:#fff}
+
+/* ---------- ¿Por qué Micelio? recorrido envolvente ---------- */
+.mc-b-mapa{position:relative;overflow:hidden;background:var(--o);color:#F4EFE6;isolation:isolate}
+.mc-b-mapa__amb{position:absolute;inset:-40px;z-index:-2}
+.mc-b-mapa__amb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(26px) saturate(1.1) brightness(.5);transform:scale(1.15);opacity:0;transition:opacity 1.2s ease}
+.mc-b-mapa__amb img.is-on{opacity:1}
+.mc-b-mapa::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(30,38,32,.88) 0%,rgba(30,38,32,.6) 45%,rgba(30,38,32,.25) 100%)}
+.mc-b-mapa__in{display:grid;grid-template-columns:5fr 6fr;gap:72px;align-items:center;padding-top:104px;padding-bottom:104px}
+.mc-b-mapa .mc-nos-eyebrow{color:#B9BFB0}
+.mc-b-mapa .mc-nos-tit{color:#F4EFE6}
+.mc-b-mapa .mc-nos-baj{color:#D3DACF;max-width:44ch}
+.mc-b-mapa__ruta{position:relative;list-style:none;margin:36px 0 0;padding:0 0 0 4px}
+.mc-b-mapa__ruta::before{content:"";position:absolute;left:15px;top:22px;bottom:22px;width:2px;background:repeating-linear-gradient(180deg,rgba(244,239,230,.35) 0 6px,transparent 6px 12px)}
+.mc-b-mapa__ruta li{position:relative}
+.mc-b-mapa__ruta button{display:flex;align-items:center;gap:18px;width:100%;min-height:52px;padding:0;border:0;background:none;color:#D3DACF;font:700 18px/1.2 Lato,sans-serif;text-align:left;cursor:pointer;transition:color .3s}
+.mc-b-mapa__ruta button:hover{color:#fff}
+.mc-b-mapa__ruta i{position:relative;flex:none;width:24px;height:24px;border-radius:50%;border:2px solid rgba(244,239,230,.55);background:var(--o);transition:background .4s,border-color .4s,box-shadow .4s}
+.mc-b-mapa__ruta li.is-on i{background:#F4EFE6;border-color:#F4EFE6;box-shadow:0 0 0 6px rgba(244,239,230,.14),0 0 24px rgba(244,239,230,.5)}
+.mc-b-mapa__ruta li.is-on button{color:#fff;font-size:26px;font-weight:900}
+.mc-b-mapa__ruta p{max-height:0;overflow:hidden;opacity:0;margin:0 0 0 42px;font:400 16px/1.6 Lato,sans-serif;color:#D3DACF;max-width:40ch;transition:max-height .6s cubic-bezier(.2,.7,.2,1),opacity .5s,margin .5s}
+.mc-b-mapa__ruta li.is-on p{max-height:120px;opacity:1;margin:2px 0 14px 42px}
+.mc-b-mapa__foto{position:relative;aspect-ratio:4/5;max-height:640px;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.7);justify-self:end;width:100%;max-width:520px}
+.mc-b-mapa__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1s ease,transform 6s ease-out}
+.mc-b-mapa__foto img.is-on{opacity:1;transform:scale(1)}
+.mc-b-mapa__barra{position:absolute;left:24px;right:24px;bottom:22px;height:3px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
+.mc-b-mapa__barra i{display:block;height:100%;width:0;background:#fff;border-radius:3px}
+.mc-b-mapa__barra i.is-corre{animation:mcBBarra 6s linear forwards}
+@keyframes mcBBarra{to{width:100%}}
+
+/* ---------- Nuestra historia: zigzag con línea que crece ---------- */
+.mc-b-hist__lista{position:relative;list-style:none;margin:0 auto;padding:12px 0 0;max-width:1080px;--avance:0}
+.mc-b-hist__lista::before,.mc-b-hist__lista::after{content:"";position:absolute;left:50%;top:0;width:2px;margin-left:-1px;border-radius:2px}
+.mc-b-hist__lista::before{bottom:0;background:rgba(57,67,58,.16)}
+.mc-b-hist__lista::after{height:calc(var(--avance) * 100%);background:var(--b)}
+.mc-b-hito{position:relative;display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;width:calc(50% - 44px);padding:16px;border-radius:22px;background:#FBF8F3;box-shadow:0 18px 40px -30px rgba(30,38,32,.5)}
+.mc-b-hito:nth-child(odd){margin-right:auto}
+.mc-b-hito:nth-child(even){margin-left:auto}
+.mc-b-hito+.mc-b-hito{margin-top:-70px}
+.mc-b-hito::before{content:"";position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#EEF0EC;border:3px solid var(--b)}
+.mc-b-hito:nth-child(odd)::before{right:-52px}
+.mc-b-hito:nth-child(even)::before{left:-52px}
+.mc-b-hito::after{content:"";position:absolute;top:50%;width:36px;height:2px;background:rgba(57,67,58,.25)}
+.mc-b-hito:nth-child(odd)::after{right:-36px}
+.mc-b-hito:nth-child(even)::after{left:-36px}
+.mc-b-hito__img{margin:0;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#E3E7DF}
+.mc-b-hito__img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mc-b-hito:hover .mc-b-hito__img img{transform:scale(1.07)}
+.mc-b-hito__img--dibujo{background:#F4EFE6;display:flex;align-items:center;justify-content:center}
+.mc-b-hito__img--dibujo img{width:82%;height:82%;object-fit:contain}
+.mc-b-hito__img--sello{background:var(--b);display:flex;align-items:center;justify-content:center}
+.mc-b-hito__img--sello img{width:70%;height:auto}
+.mc-b-hito__f{display:inline-block;margin-bottom:6px;font:700 12px/1.2 Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--s)}
+.mc-b-hito h3{font:900 21px/1.2 Lato,sans-serif;color:var(--b);margin-bottom:6px}
+.mc-b-hito p{font:400 15px/1.55 Lato,sans-serif;color:var(--s)}
+
+/* ---------- Equipo ---------- */
+.mc-b-equipo__grid{display:grid;grid-template-columns:4fr 8fr;gap:48px;align-items:start}
+.mc-b-equipo__intro .mc-nos-tit{margin-bottom:24px}
+.mc-b-equipo__foto{margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -40px rgba(30,38,32,.6)}
+.mc-b-equipo__foto img{width:100%;height:100%;object-fit:cover}
+.mc-b-personas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-top:62px}
+.mc-b-persona figure{position:relative;margin:0 0 18px;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#E3E7DF}
+.mc-b-persona figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.mc-b-persona__2{opacity:0;transform:scale(1.04)}
+.mc-b-persona:hover .mc-b-persona__2{opacity:1;transform:scale(1)}
+.mc-b-persona h3{font:900 20px/1.2 Lato,sans-serif;color:var(--b)}
+.mc-b-persona span{display:block;margin:6px 0 10px;font:700 11px/1 Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--s)}
+.mc-b-persona p{font:400 15px/1.55 Lato,sans-serif;color:var(--s)}
+
+/* ---------- Lo que hemos aprendido: polaroids ---------- */
+.mc-b-apr{overflow:hidden}
+.mc-b-apr__lista{list-style:none;margin:0;padding:12px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;max-width:1080px;margin:0 auto}
+.mc-b-pola{padding:14px 14px 26px;border-radius:6px;background:#FBF8F3;color:var(--b);box-shadow:0 30px 50px -28px rgba(0,0,0,.6);transform:rotate(var(--r));animation:mcBMece 7s ease-in-out var(--d) infinite;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.mc-b-pola:hover{animation-play-state:paused;transform:rotate(0) translateY(-8px) scale(1.03);position:relative;z-index:2}
+@keyframes mcBMece{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r) * -.4)) translateY(-6px)}}
+.mc-b-pola figure{margin:0 0 18px;aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:#E3E7DF}
+.mc-b-pola figure img{width:100%;height:100%;object-fit:cover}
+.mc-b-pola h3{padding:0 8px;font:900 24px/1.15 Lato,sans-serif;color:var(--b);margin-bottom:8px}
+.mc-b-pola p{padding:0 8px;font:400 15.5px/1.55 Lato,sans-serif;color:var(--s)}
+
+/* ---------- Galería en movimiento ---------- */
+.mc-b-gal{padding-bottom:88px;overflow:hidden}
+.mc-b-gal__fila{overflow:hidden;margin-top:14px}
+.mc-b-gal__pista{display:flex;gap:14px;width:max-content;animation:mcBGal 70s linear infinite}
+.mc-b-gal__fila--vuelta .mc-b-gal__pista{animation-direction:reverse;animation-duration:80s}
+.mc-b-gal__fila:hover .mc-b-gal__pista{animation-play-state:paused}
+.mc-b-gal__pista img{height:320px;width:auto;border-radius:18px;object-fit:cover;flex:none}
+@keyframes mcBGal{to{transform:translateX(-50%)}}
+
+/* ---------- Celular ---------- */
+@media (max-width:991px){
+  .mc-b-mapa__in{grid-template-columns:1fr;gap:36px}
+  .mc-b-mapa__foto{justify-self:stretch;max-width:none}
+  .mc-b-equipo__grid{grid-template-columns:1fr}
+  .mc-b-personas{padding-top:0}
+}
+@media (max-width:767px){
+  .mc-b-hero .mc-nos-hero__bg img{object-position:50% 30%}
+  .mc-b-premios__grid{grid-template-columns:1fr;gap:44px}
+  .mc-b-premios__grid::before{display:none}
+  .mc-b-premio{padding:0}
+  .mc-b-premio__sello{width:132px;height:132px;margin-bottom:16px}
+  .mc-b-premio__cifra b{font-size:52px}
+  .mc-b-premio__links{flex-direction:column;align-items:stretch;width:100%}
+  .mc-b-premio__links a{justify-content:center}
+  .mc-b-mapa__in{padding-top:72px;padding-bottom:72px;gap:28px}
+  .mc-b-mapa__izq{order:2}
+  .mc-b-mapa__foto{order:1;aspect-ratio:4/4.4;border-radius:22px}
+  .mc-b-mapa::before{background:linear-gradient(180deg,rgba(30,38,32,.4) 0%,rgba(30,38,32,.85) 55%)}
+  .mc-b-mapa__ruta{margin-top:24px}
+  .mc-b-mapa__ruta li.is-on button{font-size:22px}
+  .mc-b-mapa__ruta p{font-size:15px}
+  .mc-b-hist__lista::before,.mc-b-hist__lista::after{left:14px}
+  .mc-b-hito{width:auto;margin-left:40px!important;grid-template-columns:96px 1fr;gap:14px;padding:12px}
+  .mc-b-hito+.mc-b-hito{margin-top:16px}
+  .mc-b-hito::before{left:-34px!important;right:auto!important}
+  .mc-b-hito::after{left:-20px!important;right:auto!important;width:20px}
+  .mc-b-hito h3{font-size:18px}
+  .mc-b-hito p{font-size:14.5px}
+  .mc-b-personas{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px;scroll-padding-left:20px}
+  .mc-b-personas::-webkit-scrollbar{display:none}
+  .mc-b-persona{scroll-snap-align:start}
+  .mc-b-persona__2{display:none}
+  .mc-b-apr__lista{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:74%;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:18px 20px 30px;scroll-padding-left:20px}
+  .mc-b-apr__lista::-webkit-scrollbar{display:none}
+  .mc-b-pola{scroll-snap-align:start;animation:none;transform:rotate(calc(var(--r) * .6))}
+  .mc-b-pola h3{font-size:21px}
+  .mc-b-gal__pista img{height:200px;border-radius:14px}
+  .mc-b-gal__pista{gap:10px;animation-duration:50s}
+  .mc-b-gal__fila{margin-top:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .mc-nos.js-revela .mc-nos-revela{opacity:1;transform:none}
+  .mc-b-gal__fila{overflow-x:auto}
+  .mc-b-pola{animation:none}
+}
+/* ===== FIN NOSOTROS 18 dic · B ===== */

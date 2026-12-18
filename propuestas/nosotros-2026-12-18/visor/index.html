@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nosotros: 3 propuestas</title>
+<meta name="claude:search" content="Visor de tres propuestas de diseño para la página Nosotros de una tienda web de café de especialidad. Se elige la propuesta A, B o C y se recorre la página completa en vista web o celular, con sus animaciones y carruseles. Maqueta navegable de sitio web, comparación de diseños.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap">
+<style>
+:root{color-scheme:light;--b:#39433A;--s:#667667;--f:#EEF0EC;--t:#FBF8F3;--tc:#A84A35}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:#DDE1D9;color:var(--b);font:16px/1.5 Lato,system-ui,sans-serif}
+.barra{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:12px 20px;background:var(--b);color:#F4EFE6}
+.barra h1{margin:0 auto 0 0;font:900 20px/1.1 Lato,sans-serif}
+.barra h1 span{display:block;font:400 13px/1.3 Lato,sans-serif;color:#C5CABF}
+.grupo{display:flex;gap:6px;padding:4px;border-radius:999px;background:rgba(244,239,230,.1)}
+.grupo button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#F4EFE6;font:700 14px/1 Lato,sans-serif;cursor:pointer}
+.grupo button[aria-pressed="true"]{background:#F4EFE6;color:var(--b)}
+.grupo button:focus-visible{outline:3px solid #F4EFE6;outline-offset:2px}
+.escena{flex:1;display:flex;justify-content:center;min-height:0;overflow:hidden}
+.escena iframe{display:block;width:100%;height:100%;border:0;background:var(--f)}
+.escena.cel{padding:18px 0}
+.escena.cel iframe{width:390px;max-width:100%;border-radius:30px;box-shadow:0 0 0 10px #1E2620,0 24px 60px rgba(30,38,32,.4)}
+@media (max-width:700px){.modo{display:none}.escena.cel{padding:0}.escena.cel iframe{width:100%;border-radius:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <h1>Nosotros · 3 propuestas<span>Maqueta sin publicar. Toca, desliza y pasa el mouse: todo se mueve como en la página real.</span></h1>
+  <div class="grupo" role="group" aria-label="Propuesta">
+    <button type="button" data-p="a" aria-pressed="true">A · Los tres</button>
+    <button type="button" data-p="b" aria-pressed="false">B · La barra</button>
+    <button type="button" data-p="c" aria-pressed="false">C · La red</button>
+  </div>
+  <div class="grupo modo" role="group" aria-label="Vista">
+    <button type="button" data-m="web" aria-pressed="true">Web</button>
+    <button type="button" data-m="celular" aria-pressed="false">Celular</button>
+  </div>
+</header>
+<main class="escena" id="escena"><iframe id="vista" title="Propuesta A" src="a.html"></iframe></main>
+<script>
+{
+  const vista = document.getElementById('vista'), escena = document.getElementById('escena');
+  const nombres = {a: 'A · Los tres', b: 'B · La barra', c: 'C · La red'};
+  let p = 'a', m = 'web';
+  function leer(){
+    const h = location.hash.slice(1).split('-');
+    if (nombres[h[0]]) p = h[0];
+    m = h[1] === 'celular' ? 'celular' : 'web';
+  }
+  function mostrar(){
+    document.querySelectorAll('[data-p]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p));
+    document.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+    escena.classList.toggle('cel', m === 'celular');
+    if (!vista.src.endsWith('/' + p + '.html')) vista.src = p + '.html';
+    vista.title = 'Propuesta ' + nombres[p] + (m === 'celular' ? ', vista celular' : ', vista web');
+  }
+  function ir(){ const h = p + (m === 'celular' ? '-celular' : ''); if (location.hash.slice(1) !== h) location.hash = h; else mostrar(); }
+  document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => { p = b.dataset.p; ir(); }));
+  document.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { m = b.dataset.m; ir(); }));
+  addEventListener('hashchange', () => { leer(); mostrar(); });
+  leer(); mostrar();
+}
+</script>
+</body>
+</html>
