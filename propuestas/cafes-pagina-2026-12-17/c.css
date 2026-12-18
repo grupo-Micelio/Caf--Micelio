@@ -1,9 +1,8 @@
 /* Propuesta C · "Portada corta": franja verde con la foto enmarcada y redondeada; los cafés aparecen antes. Cierre con tres botones redondos, como en Contacto. */
 .mc-cf-hero--c{background:#39433A}
 .mc-cf-hero--c .mc-cf-hero__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,4vw,72px);align-items:center;padding-top:clamp(40px,3.6vw,64px);padding-bottom:clamp(40px,3.6vw,64px)}
-.mc-cf-hero--c .mc-cf-hero__foto{position:relative;inset:auto;order:2;width:100%;aspect-ratio:16/9;max-height:420px;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(0,0,0,.7)}
+.mc-cf-hero--c .mc-cf-hero__foto{position:relative;inset:auto;width:100%;aspect-ratio:16/9;max-height:420px;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(0,0,0,.7)}
 .mc-cf-hero--c .mc-cf-hero__foto::before{display:none}
-.mc-cf-hero--c .mc-cf-hero__txt{order:1}
 .mc-cf-mas--c .mc-cf-circs{display:flex;justify-content:center;gap:clamp(24px,5vw,72px);margin-top:30px}
 .mc-cf-circ{display:flex;flex-direction:column;align-items:center;width:150px;color:#39433A;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
 .mc-cf-circ__o{display:grid;place-items:center;width:76px;height:76px;margin-bottom:12px;border-radius:50%;background:#fff;color:#A84A35;
