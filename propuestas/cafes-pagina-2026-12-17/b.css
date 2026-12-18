@@ -5,7 +5,7 @@
 .mc-cf-hero--b .mc-cf-hero__in{min-height:clamp(480px,44vw,780px);align-items:flex-end}
 .mc-cf-hero--b .mc-cf-hero__txt{padding:0 0 clamp(52px,5.2vw,96px)}
 .mc-cf-cierre .mc-cierre{min-height:clamp(480px,32vw,1100px)}
-.mc-cf-cierre a.mc-cf-cierre__may{display:inline-block;margin-top:22px;font:700 15px/1.4 Lato,sans-serif;color:#F4EFE6;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;opacity:.9}
+.mc-cf-cierre a.mc-cf-cierre__may{display:table;margin:22px auto 0;font:700 15px/1.4 Lato,sans-serif;color:#F4EFE6;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;opacity:.9}
 .mc-cf-cierre a.mc-cf-cierre__may:hover{opacity:1;color:#fff}
 @media (max-width:900px){
   .mc-cf-hero--b .mc-cf-hero__foto img{object-position:58% 50%}

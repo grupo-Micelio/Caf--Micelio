@@ -14,7 +14,7 @@
 .mc-cf-hero .mc-cf-hero__eb{margin:0 0 14px;font:700 12px/1.5 Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#C9CEC4}
 .mc-cf-hero h2.mc-cf-hero__t{margin:0;font:300 clamp(34px,3.2vw,52px)/1.06 Lato,sans-serif;letter-spacing:-.01em;text-transform:none;text-align:left;color:#fff}
 .mc-cf-hero h2.mc-cf-hero__t b{font-weight:900;color:inherit!important}
-.mc-cf-hero .mc-cf-hero__lead{margin:16px 0 0;max-width:40ch;font:400 16px/1.55 Lato,sans-serif;color:rgba(244,239,230,.86)}
+.mc-cf-hero .mc-cf-hero__lead{margin:16px 0 0;max-width:46ch;font:400 16px/1.55 Lato,sans-serif;color:rgba(244,239,230,.86)}
 .mc-cf-hero a.mc-cf-hero__btn{display:inline-flex;align-items:center;height:52px;margin-top:28px;padding:0 30px;border-radius:999px;background:#A84A35;color:#fff;
   font:700 16px/1 Lato,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 14px 26px -16px rgba(0,0,0,.65);transition:background .25s,transform .25s}
 .mc-cf-hero a.mc-cf-hero__btn:hover{background:#93402D;transform:translateY(-2px)}
@@ -23,7 +23,7 @@
 /* --- Catálogo (custom-code-18819): mismos títulos que Inicio --- */
 #component-custom-code-18819 .mc-cat .mc-eyebrow,#component-custom-code-18819 .mc-accs .mc-eyebrow{margin:0 0 8px;font:700 12px/1.5 Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#667667}
 #component-custom-code-18819 .mc-cat__head h2{margin:0;font:700 28px/1.2 Lato,sans-serif;letter-spacing:0;text-transform:none;color:#39433A}
-#component-custom-code-18819 .mc-cat__head p:not(.mc-eyebrow){margin:10px 0 0;max-width:48ch;font:400 16px/1.55 Lato,sans-serif;color:#667667}
+#component-custom-code-18819 .mc-cat__head p:not(.mc-eyebrow){margin:10px 0 0;max-width:62ch;font:400 16px/1.55 Lato,sans-serif;color:#667667}
 #component-custom-code-18819 .mc-formas{display:none!important}
 #component-custom-code-18819 .mc-cat__head--fila{align-items:flex-end}
 #component-custom-code-18819 a.mc-accs__todos{flex:0 0 auto;font:700 15px/1.4 Lato,sans-serif;color:#A84A35;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;white-space:nowrap}
