@@ -1,0 +1,77 @@
+/* ===== FICHAS CAFÉ 14 dic: páginas de producto, propuesta B v2 (sin migas ni SKU, molienda con dibujos, descripción de un vistazo, sello SCA junto al nombre). Va con script micelio-fichas-js. Deshacer: borrar hasta FIN FICHAS CAFÉ y el script ===== */
+/* ---- común ---- */
+html body:has(.product-page) #theme-section-breadcrumbs{display:none!important}
+html body .product-page product-attributes.product-attributes{display:none!important}
+html body .product-page{padding-top:28px!important;padding-bottom:40px!important}
+@media (min-width:768px){html body .product-page .product-gallery{position:sticky;top:104px;align-self:flex-start}}
+html body .product-page .product-page__info>*{margin-bottom:0}
+html body .product-page .product-price{margin:6px 0 14px!important}
+html body .product-page .product-options__title{font:700 11px/1 Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#667667;margin:0 0 8px}
+html body .product-page .product-options__fieldset{margin:0 0 16px}
+html body .product-page .product-options__group{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;align-items:stretch!important}
+html body .product-page .product-options__group>label{width:auto!important;max-width:none!important;flex:none!important}
+html body .product-page .mc-tam .product-options__group{grid-template-columns:repeat(3,1fr)}
+html body .product-page label.product-options__selector{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;padding:10px 6px!important;margin:0!important;border:1px solid #cfd4cb!important;border-radius:14px!important;background:#fff!important;color:#39433A!important;font:600 12.5px/1.2 Lato,sans-serif!important;text-transform:none!important;transition:border-color .2s,background .2s,transform .2s;cursor:pointer}
+html body .product-page label.product-options__selector::before{display:none!important}
+html body .product-page label.product-options__selector:hover{border-color:#667667!important;transform:translateY(-1px)}
+html body .product-page label.product-options__selector:has(input:checked){background:#39433A!important;border-color:#39433A!important;color:#fff!important}
+html body .product-page label.product-options__selector:has(input:focus-visible){outline:2px solid #A84A35;outline-offset:2px}
+.mc-mol-ic{width:40px;height:40px;display:block}
+.mc-mol-ic circle,.mc-mol-ic path,.mc-mol-ic ellipse{fill:currentColor}
+.mc-mol-ic .ln{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+label:has(input:checked) .mc-mol-ic .g{animation:mcCae .55s cubic-bezier(.3,1.4,.5,1) both}
+label:hover .mc-mol-ic .g{animation:mcTiembla .6s ease-in-out}
+@keyframes mcCae{from{transform:translateY(-7px);opacity:0}to{transform:none;opacity:1}}
+@keyframes mcTiembla{0%,100%{transform:none}30%{transform:translate(.6px,-.8px)}60%{transform:translate(-.6px,.5px)}}
+.mc-bolsa-ic{display:block;transform-origin:50% 100%;transition:transform .3s}
+label:has(input:checked) .mc-bolsa-ic{animation:mcBolsa .5s ease both}
+@keyframes mcBolsa{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:none}}
+.mc-mol-hint{display:flex;align-items:center;gap:8px;margin:10px 2px 0;font:400 13px/1.35 Lato,sans-serif;color:#515E52}
+.mc-mol-hint b{color:#39433A}
+.mc-mol-hint svg{flex:none;color:#A84A35}
+html body .product-page .product-page__subtitle{display:none!important}
+html body .product-page .product-page__description{border:0!important;margin-top:4px!important;padding-top:0!important}
+html body .product-page product-form.product-form{margin-bottom:0!important}
+html body .product-page .product-page__body>.mc-ficha{margin-top:0!important}
+.mc-d-dup,.mc-d-vacio{display:none!important}
+.mc-d-lead{display:none!important} /* "saca el texto": queda en el HTML */
+.mc-d-lead strong,.mc-d-lead b{font-weight:700}
+html body .product-page .mc-ficha-head .mc-ficha-eyebrow,html body .product-page .mc-ficha-head h3{display:none!important}
+html body .product-page .mc-ficha-head{position:absolute;margin:0!important}
+.mc-sello-h1{display:inline-flex!important;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;margin-left:16px;width:78px;height:78px;border-radius:50%;background:#39433A!important;color:#fff!important;border:0!important;position:relative;top:-6px;box-shadow:inset 0 0 0 3px #39433A,inset 0 0 0 4px rgba(238,240,236,.55),0 6px 18px rgba(57,67,58,.22);animation:mcSello .7s cubic-bezier(.3,1.4,.5,1) both}
+.mc-sello-h1 b{font:900 30px/1 Lato,sans-serif!important;color:#fff!important;letter-spacing:-.01em}.mc-sello-h1 small{font:700 8px/1 Lato,sans-serif!important;letter-spacing:.2em;text-transform:uppercase;color:#EEF0EC!important;margin-top:4px;opacity:.9}
+@keyframes mcSello{from{transform:scale(.6) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.mc-sello-h1{animation:none!important}}
+html body .product-page .mc-ficha-notas{margin:0 0 14px!important}
+html body .product-page .product-page__description{padding-top:16px!important}
+html body .product-page .mc-ficha-frescura{margin-top:16px!important;padding:12px 16px!important}
+.mc-d-extra{margin:10px 0 0;border-top:1px solid #dfe3db;padding-top:8px}
+.mc-d-extra summary{cursor:pointer;font:700 12px/1 Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#515E52;list-style:none;padding:8px 0}
+.mc-d-extra summary::after{content:" +";color:#A84A35}
+.mc-d-extra[open] summary::after{content:" –"}
+.mc-d-extra p{font-size:14.5px!important;line-height:1.6!important;color:#515E52!important}
+html body .product-page ul.mc-chips{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:6px;margin:0 0 14px!important;padding:0!important;list-style:none!important}
+html body .product-page ul.mc-chips>li{display:inline-block!important;flex:none!important;margin:0!important;width:auto!important;list-style:none!important;border:1px solid #cfd4cb;border-radius:99px;padding:5px 12px;font:600 12.5px/1 Lato,sans-serif;color:#39433A;background:#fff}
+/* ---- B: de un vistazo ---- */
+.mc-vist{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}
+.mc-vist div{background:#fff;border:1px solid #e1e5dd;border-radius:14px;padding:12px 10px 11px;text-align:left}
+.mc-vist svg{color:#A84A35;display:block;margin-bottom:8px}
+.mc-vist small{display:block;font:700 10px/1 Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#667667;margin-bottom:5px}
+.mc-vist b{display:block;font:600 13.5px/1.3 Lato,sans-serif;color:#39433A}
+.mc-mas{margin:0;border:1px solid #d6dbd2;border-radius:14px;background:#fff;padding:0 14px}
+.mc-mas>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:13px 0;font:700 13px/1 Lato,sans-serif;color:#39433A}
+.mc-mas>summary::after{content:"+";font-size:18px;color:#A84A35;transition:transform .25s}
+.mc-mas[open]>summary::after{transform:rotate(45deg)}
+.mc-mas>div{padding:0 0 14px}
+html body .product-page .mc-mas .mc-ficha-eyebrow{margin-top:12px!important}
+@media (max-width:767.98px){
+ html body .product-page{padding-top:12px!important}
+ html body .product-page .product-options__group{grid-template-columns:repeat(4,1fr);gap:6px}
+ html body .product-page label.product-options__selector{min-height:68px;font-size:11.5px!important;border-radius:12px!important}
+ .mc-mol-ic{width:32px;height:32px}
+ .mc-vist{grid-template-columns:repeat(2,1fr)}
+ .mc-d-lead{font-size:15.5px!important}
+ .mc-sello-h1{width:60px;height:60px;margin-left:10px;top:-3px}.mc-sello-h1 b{font-size:22px!important}.mc-sello-h1 small{font-size:6.5px!important}
+}
+@media (prefers-reduced-motion:reduce){.mc-mol-ic .g,.mc-bolsa-ic{animation:none!important}label.product-options__selector{transition:none!important}}
+/* ===== FIN FICHAS CAFÉ 14 dic ===== */

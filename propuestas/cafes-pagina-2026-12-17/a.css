@@ -1,0 +1,14 @@
+/* Propuesta A · "La misma portada, ordenada": foto a la derecha que se funde con el verde, texto a la izquierda. Cierre en una línea con dos botones. */
+.mc-cf-hero--a .mc-cf-hero__foto{left:38%}
+.mc-cf-hero--a .mc-cf-hero__foto::before{right:auto;left:-1px;width:55%;background:linear-gradient(90deg,#39433A 0%,rgba(57,67,58,.72) 34%,rgba(57,67,58,0) 100%)}
+.mc-cf-hero--a .mc-cf-hero__in{min-height:clamp(420px,36vw,620px)}
+.mc-cf-hero--a .mc-cf-hero__txt{padding:72px 0}
+.mc-cf-mas--a .mc-cf-mas__btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:26px}
+@media (max-width:900px){
+  .mc-cf-hero--a .mc-cf-hero__foto{position:relative;left:auto;height:clamp(220px,58vw,420px)}
+  .mc-cf-hero--a .mc-cf-hero__foto::before{inset:auto 0 -1px 0;width:auto;height:55%;background:linear-gradient(0deg,#39433A,rgba(57,67,58,0))}
+  .mc-cf-hero--a .mc-cf-hero__in{display:block;min-height:0;margin-top:-36px;padding-bottom:44px}
+  .mc-cf-hero--a .mc-cf-hero__txt{padding:0}
+  .mc-cf-mas--a .mc-cf-mas__btns{flex-direction:column;align-items:stretch;width:100%;max-width:340px;gap:12px;margin-top:22px}
+  .mc-cf-mas--a .mc-cf-btn{justify-content:center}
+}

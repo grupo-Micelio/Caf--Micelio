@@ -1,0 +1,70 @@
+/* ===== PORTADA VISITA 12 dic 2026 (.mc-visita / .mc-grilla en custom-code-60885) ===== */
+#component-grid-layout-1{display:none!important}
+.mc-rincon h2{font-weight:700}
+/* ===== UN RINCÓN · opción B (.mc-rincon) ===== */
+.mc-rincon{padding:clamp(56px,7vw,112px) 0;background:#F4EFE6;font-family:'Lato',sans-serif;overflow-x:clip}
+.mc-rincon .mc-ab-wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,5vw,88px);align-items:center}
+.mc-rincon__fotos{position:relative;height:clamp(420px,36vw,620px)}
+.mc-rincon__f{position:absolute;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(30,38,32,.18);background:#2C342D}
+.mc-rincon__f img{width:100%;height:100%;object-fit:cover;transition:opacity 1.2s ease}
+.mc-rincon__f--a{left:0;top:6%;width:56%;height:80%}
+.mc-rincon__f--b{right:6%;top:0;width:38%;height:48%}
+.mc-rincon__f--c{right:0;bottom:0;width:44%;height:46%}
+.mc-rincon__sello{position:absolute;left:46%;bottom:2%;width:96px;height:96px;border-radius:50%;background:#39433A;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.mc-rincon__sello img{width:66px}
+.mc-rincon h2{font-size:clamp(28px,2.6vw,40px);line-height:1.12;margin:0 0 18px;color:#39433A}
+.mc-rincon p{font-size:16px;line-height:1.7;color:#515E52;margin:0 0 14px;max-width:56ch}
+.mc-rincon__firma{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.mc-rincon__firma span{font-size:13px;font-weight:700;border:1px solid rgba(57,67,58,.25);border-radius:999px;padding:6px 12px;color:#39433A}
+@media (max-width:991.98px){.mc-rincon .mc-ab-wrap{grid-template-columns:1fr}.mc-rincon__fotos{height:420px}}
+@media (prefers-reduced-motion:reduce){.mc-rincon__f img{transition:none}}
+
+/* ===== Grilla de fotos de portada: "bento" de bosque (propuesta 12 dic) ===== */
+.mc-grilla{position:relative;max-width:1280px;margin:0 auto;padding:24px 32px 88px}
+.mc-grilla__head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:0 0 22px}
+.mc-grilla__kicker{font:700 12px/1 Lato,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#667667;margin:0 0 10px}
+.mc-grilla__t{font:300 34px/1.15 Lato,sans-serif;color:#39433A;margin:0}
+.mc-grilla__t b{font-weight:700}
+.mc-grilla__ig{font:700 13px/1 Lato,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#39433A;text-decoration:none;border-bottom:1px solid #9CA195;padding-bottom:6px;white-space:nowrap}
+.mc-grilla__ig:hover,.mc-grilla__ig:focus-visible{border-color:#39433A}
+.mc-grilla__b{display:grid;gap:12px;grid-template-columns:1.25fr 1fr 1fr 1.25fr;grid-template-rows:230px 230px;
+ grid-template-areas:"a b c f" "a d e f"}
+.mc-grilla__c{position:relative;overflow:hidden;border-radius:14px;background:#DDE1D8;margin:0}
+.mc-grilla__c img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .7s ease}
+.mc-grilla__c img.is-out{opacity:0}
+.mc-grilla__c:hover img{transform:scale(1.04)}
+.mc-grilla__c figcaption{position:absolute;left:12px;bottom:12px;font:700 11px/1 Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(30,38,32,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:8px 11px;border-radius:999px}
+.mc-grilla__c--a{grid-area:a}.mc-grilla__c--b{grid-area:b}.mc-grilla__c--d{grid-area:d}.mc-grilla__c--e{grid-area:e}.mc-grilla__c--f{grid-area:f}
+.mc-grilla__nota{grid-area:c;border-radius:14px;background:#39433A;color:#EEF0EC;padding:22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.mc-grilla__nota svg{position:absolute;inset:0;width:100%;height:100%;opacity:.35;pointer-events:none}
+.mc-grilla__nota svg path{fill:none;stroke:#9CA195;stroke-width:1;stroke-linecap:round}
+.mc-grilla__nota p{position:relative;margin:0;font:300 19px/1.35 Lato,sans-serif}
+.mc-grilla__nota span{position:relative;font:700 11px/1.4 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9CA195}
+
+@media(max-width:991.98px){.mc-grilla__b{grid-template-columns:1fr 1fr;grid-template-rows:240px 160px 160px;grid-template-areas:"a f" "b c" "d e"}}
+@media(max-width:575.98px){.mc-grilla{padding:8px 16px 56px}.mc-grilla__head{flex-direction:column;align-items:flex-start;gap:14px}.mc-grilla__t{font-size:26px}
+ .mc-grilla__b{gap:8px;grid-template-rows:220px 150px 150px}.mc-grilla__nota{padding:16px}.mc-grilla__nota p{font-size:16px}.mc-grilla__c figcaption{font-size:10px;left:8px;bottom:8px;padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){.mc-grilla__c img{transition:none}.mc-grilla__c:hover img{transform:none}}
+.mc-grilla__c--f img{object-position:center 88%}
+.mc-grilla__nota span{white-space:normal}
+@media(max-width:575.98px){.mc-grilla__nota p{font-size:15px}.mc-grilla__nota span{font-size:10px}}
+
+/* ===== VISÍTANOS (reemplaza el texto de "Un rincón"; .mc-visita) ===== */
+.mc-visita .mc-ab-eyebrow{color:#667667}
+.mc-visita__estado{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#39433A;background:#FBF8F3;border:1px solid #E2D9CB;border-radius:999px;padding:6px 12px;margin:4px 0 18px}
+.mc-visita__estado::before{content:"";width:8px;height:8px;border-radius:50%;background:#9CA195}
+.mc-visita__estado.is-abierto::before{background:#4F8A5B;box-shadow:0 0 0 4px rgba(79,138,91,.18)}
+.mc-visita__datos{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:12px}
+.mc-visita__datos li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;background:#FBF8F3;border:1px solid #E8E0D3;border-radius:12px;font-size:14.5px;line-height:1.45;color:#515E52}
+.mc-visita__datos svg{width:22px;height:22px;flex:none;color:#39433A;margin-top:1px}
+.mc-visita__datos b{display:block;color:#39433A;font-size:15.5px}
+.mc-visita__cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.mc-visita__btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#39433A;color:#fff;font-weight:700;text-decoration:none;transition:background-color .25s ease}
+.mc-visita__btn:hover,.mc-visita__btn:focus-visible{background:#2A322B}
+.mc-visita__link{color:#39433A;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9CA195}
+/* grilla: zoom lento para dar vida a cada foto */
+@keyframes mcLento{from{transform:scale(1)}to{transform:scale(1.07)}}
+.mc-grilla__c img{animation:mcLento 14s ease-in-out infinite alternate}
+.mc-grilla__c:nth-child(2n) img{animation-delay:-5s}
+@media(prefers-reduced-motion:reduce){.mc-grilla__c img{animation:none}}
+/* ===== FIN portada visita 12 dic ===== */

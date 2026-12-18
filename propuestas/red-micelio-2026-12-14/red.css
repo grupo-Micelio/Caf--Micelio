@@ -1,0 +1,22 @@
+
+/* MICELIO-UX: red de micelio */
+#micelio-red{position:absolute;left:0;top:0;width:100%;height:0;z-index:1;pointer-events:none;overflow:hidden}
+#micelio-red canvas{position:absolute;left:0;display:block}
+body{position:relative}
+/* Orden de capas: fondos de las secciones → red de micelio → contenido.
+   Solo se suben los contenedores del contenido (no las secciones con fondo, o taparían la red).
+   Si algún texto o botón queda bajo las líneas, agrégale la clase "micelio-encima". */
+.micelio-encima,
+.container, .container-fluid{position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){ #micelio-red{opacity:.8} }
+/* Ajuste Micelio: la red pasa POR DETRÁS de tarjetas, fotos de producto y paneles (regla: nunca tapar producto) */
+.mc-card,.mc-acc,.mc-forma,.mc-guia__panel,.mc-guia__tabs,.product-block,.product-page__gallery,.product-gallery,.mc-ficha{position:relative;z-index:2}
+/* Fichas de producto: la sección trae fondo #EEF0EC (igual al body) y, al subir a z-index 2, tapaba toda la red.
+   Se deja transparente (no cambia el color) y la foto del producto lleva fondo propio, porque su PNG es transparente. */
+section.container-fluid.theme-section.product-page,section.container-fluid.theme-section.mc-rec-sec{background-color:transparent}
+.product-gallery__picture,.product-gallery__thumbs img{background-color:#EEF0EC}
+/* Bloques subidos por el script (tarjetas, fotos, botones con fondo) */
+.mc-red-encima{position:relative;z-index:2}
+.mc-red-z{z-index:2}
+/* Inicio: la cabecera "Cafés recién tostados" (z-index 2, mismo verde que su contenedor) dejaba un hueco sin red */
+#component-custom-code-97334 .mc-cafes-head{background-color:transparent}

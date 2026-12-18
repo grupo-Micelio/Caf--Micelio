@@ -1,0 +1,4 @@
+{% comment %} MC-SEO 12 dic 2026: título propio para portada y /all (antes: title = page_title) {% endcomment %}
+    {% assign mc_titulo = page_title %}
+    {% if template == 'home' %}{% assign mc_titulo = 'Micelio Café · Café de especialidad en Puerto Varas' %}{% elsif page_title == 'Productos' %}{% assign mc_titulo = 'Café de especialidad y accesorios | Micelio Café' %}{% endif %}
+    <title>{{ mc_titulo }}</title>

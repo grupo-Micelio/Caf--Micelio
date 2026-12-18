@@ -1,0 +1,11 @@
+/* ===== CARRITO PÁGINA 17 dic · OPCIÓN B "El mismo carrito emergente" (propuesta) ===== */
+html.mc-cpB,html.mc-cpB body{background:#EEF0EC!important}
+.mc-cpB main.cart-page .cart-page__content,.mc-cpB main.cart-page .cart-summary{visibility:hidden}
+.mc-cpB main.cart-page .cart-header{visibility:visible;position:fixed;top:28px;left:0;right:0;z-index:1;text-align:center;align-items:center!important}
+.mc-cpB main.cart-page .cart-header__menu{display:none!important}
+.mc-cpB .mc-cart{z-index:2}
+.mc-cpB .mc-cart__velo{background:transparent!important;backdrop-filter:none!important}
+.mc-cpB .mc-cart__p{top:112px!important;right:auto!important;left:50%!important;transform:translateX(-50%)!important;width:min(560px,calc(100vw - 24px))!important;max-height:calc(100vh - 136px)!important;box-shadow:0 30px 70px -30px rgba(57,67,58,.45)!important}
+.mc-cpB .mc-cart__p::before,.mc-cpB .mc-cart__p::after{display:none!important}
+@media (max-width:767px){.mc-cpB main.cart-page .cart-header{top:18px}.mc-cpB .mc-cart__p{top:84px!important;max-height:calc(100vh - 96px)!important}}
+/* ===== FIN CARRITO PÁGINA 17 dic · OPCIÓN B ===== */

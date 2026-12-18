@@ -1,0 +1,20 @@
+/* ===== CATÁLOGO NOCHE 14 dic ===== */
+/* 1. Segunda foto (reverso de la bolsa) al pasar el mouse; en celular se alterna sola mientras la tarjeta se ve */
+.mc-card .mc-card__img{position:relative}
+.mc-card .mc-card__img2{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease;pointer-events:none;z-index:1;background:#F2F2EF}
+@media (hover:hover){.mc-card:hover .mc-card__img2,.mc-card:focus-within .mc-card__img2{opacity:1}}
+.mc-card.mc-ver2 .mc-card__img2{opacity:1}
+.mc-g2 .mc-card__img2{display:none!important}
+@media (prefers-reduced-motion:reduce){.mc-card .mc-card__img2{transition:none}}
+/* 2. Sin sello "PTS SCA" en catálogos ni fichas (Geisha incluida) */
+.mc-sello-mini,.mc-sello-h1,.mc-ficha-sello,.mc-fr__sello{display:none!important}
+@media (max-width:575px){body .mc-cat .mc-card .mc-card__tag{display:none!important}}
+/* 3. Guía "¿Qué café va contigo?": solo la tabla de sabor, sin cambiar a la bolsa */
+.mc-g2--B .mc-card:hover .mc-g2-rueda,.mc-g2--B .mc-card:focus-within .mc-g2-rueda{opacity:1!important;transform:none!important}
+/* 4. "Retiro gratis en Puerto Varas" abre Google Maps */
+.mc-home-trust-item--mapa{cursor:pointer;transition:transform .25s ease,border-color .25s ease}
+.mc-home-trust-item--mapa:hover{transform:translateY(-2px)}
+.mc-trust-mapa{position:absolute;inset:0;z-index:3;border-radius:inherit}
+.mc-trust-mapa:focus-visible{outline:2px solid #EEF0EC;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.mc-home-trust-item--mapa{transition:none}.mc-home-trust-item--mapa:hover{transform:none}}
+/* ===== FIN CATÁLOGO NOCHE 14 dic ===== */

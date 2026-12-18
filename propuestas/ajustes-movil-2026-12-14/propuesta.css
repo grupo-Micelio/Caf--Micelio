@@ -1,0 +1,44 @@
+/* ===== FORMAS MINIMAL 14 dic ("Más formas de comprar", /all y /cafes) ===== */
+body .mc-formas .mc-formas__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body .mc-formas .mc-forma{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:0;padding:18px 16px 16px;border-radius:20px;text-decoration:none;transition:transform .25s,box-shadow .25s,border-color .25s}
+body .mc-formas .mc-forma>i.ph{display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:0;border-radius:50%;background:#EEF0EC;color:#39433A;font-size:24px;transition:background-color .25s,color .25s,transform .35s}
+body .mc-formas .mc-forma>span{display:block;font-size:0;line-height:0;margin:0}
+body .mc-formas .mc-forma>span b{display:block;font:700 16px/1.25 Lato,sans-serif;color:#39433A;margin:0}
+body .mc-formas .mc-forma>em{display:inline-flex;align-items:center;gap:6px;margin-top:auto;font:700 13.5px/1.2 Lato,sans-serif;font-style:normal;color:#A84A35}
+body .mc-formas .mc-forma>em i{transition:transform .25s}
+body .mc-formas .mc-forma:hover,body .mc-formas .mc-forma:focus-visible{transform:translateY(-3px);box-shadow:0 16px 30px -22px rgba(30,38,32,.55)}
+body .mc-formas .mc-forma:hover>i.ph,body .mc-formas .mc-forma:focus-visible>i.ph,body .mc-formas .mc-forma:active>i.ph{background:#A84A35;color:#fff;transform:rotate(-8deg) scale(1.05)}
+body .mc-formas .mc-forma:hover>em i,body .mc-formas .mc-forma:focus-visible>em i{transform:translateX(4px)}
+body .mc-formas .mc-forma:active{transform:scale(.98)}
+@media (min-width:768px){body .mc-formas .mc-formas__grid{max-width:640px}body .mc-formas .mc-forma{padding:22px 22px 20px}}
+@media (prefers-reduced-motion:reduce){body .mc-formas .mc-forma,body .mc-formas .mc-forma>i.ph,body .mc-formas .mc-forma>em i{transition:none;transform:none!important}}
+/* ===== FIN FORMAS MINIMAL 14 dic ===== */
+
+/* ===== PIE CELULAR 14 dic (solo ≤767 px) ===== */
+@media (max-width:767.98px){
+  body footer.footer .footer__container{padding-top:20px;padding-bottom:24px}
+  body footer.footer .footer__wrapper>.footer__column .footer__content{margin:0;padding:0}
+  body footer.footer .footer__wrapper{display:flex;flex-direction:column;align-items:center;gap:0}
+  body footer.footer .footer__wrapper>.footer__column{width:100%;padding:0 16px}
+  body footer.footer .footer__wrapper>.footer__column:has(.footer__logo){order:-1;margin:0 0 22px}
+  body footer.footer .footer__logo{max-height:52px;width:auto}
+  /* contacto: dos botones y la dirección */
+  body footer.footer .mc-pie-contacto .footer__title,body footer.footer .mc-pie-legal .footer__title{display:none}
+  body footer.footer .mc-pie-contacto{margin-top:0}
+  body footer.footer .mc-pie-contacto .footer__menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0}
+  body footer.footer .mc-pie-contacto .footer__item{margin:0;padding:0}
+  body footer.footer .mc-pie-contacto .footer__link{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:#fff;font:700 14px/1.2 Lato,sans-serif;text-decoration:none;transition:background-color .2s,border-color .2s}
+  body footer.footer .mc-pie-contacto .footer__link:active,body footer.footer .mc-pie-contacto .footer__link:hover{background:#A84A35;border-color:#A84A35}
+  body footer.footer .mc-pie-contacto .footer__item:last-child{grid-column:1/-1}
+  body footer.footer .mc-pie-contacto .footer__item:last-child .footer__link{border:0;min-height:0;padding:8px 0 0;font-weight:400;color:rgba(255,255,255,.75)}
+  body footer.footer .mc-pie-contacto .footer__item:last-child .footer__link:hover{background:none;color:#fff}
+  body footer.footer .footer__link i.ph{font-size:18px}
+  /* legales: cuadrícula 2 × 2 */
+  body footer.footer .footer__divider{margin:26px 0;opacity:.18}
+  body footer.footer .mc-pie-legal .footer__menu{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:0;padding:0}
+  body footer.footer .mc-pie-legal .footer__item{margin:0}
+  body footer.footer .mc-pie-legal .footer__link{font:400 13px/1.3 Lato,sans-serif;color:rgba(255,255,255,.7)}
+  body footer.footer .mc-pie-legal .footer__item.mc-pie-dup{display:none}
+  body footer.footer .footer__copyright{font-size:12px;line-height:1.6;color:rgba(255,255,255,.55)}
+}
+/* ===== FIN PIE CELULAR 14 dic ===== */

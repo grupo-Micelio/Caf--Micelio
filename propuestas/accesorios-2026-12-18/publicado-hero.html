@@ -1,0 +1,62 @@
+<!-- CAFÉS 17 dic + TODOS 18 dic + ACCESORIOS 18 dic · custom-code-66931. En /all y /cafes: portada "Del bosque a tu ritual" (html.mc-hero-on). En /all?vista=todos ("Ver todos los productos"): cabecera B "Dos mundos" (html.mc-hero-on mc-todos-on mc-td-b) sobre el catálogo actual. En /accesorios: html.mc-accs-on mc-ac-on mc-ac-b, cabecera B "Para preparar en casa." y grupos Equipos y Filtros (las tarjetas nativas las mueve micelio-accesorios-js). CSS: bloques "CAFÉS PÁGINA 17 dic", "TODOS LOS PRODUCTOS 18 dic" y "ACCESORIOS 18 dic" en layout.liquid. -->
+<section class="mc-hero mc-cf-hero mc-cf-hero--b" aria-labelledby="mc-hero-t">
+  <figure class="mc-cf-hero__foto"><img src="https://assets.jumpseller.com/store/micelio-cafe/themes/996583/mc-f-hongos.webp" alt="Hongos amarillos y musgo sobre una rama del bosque" width="1400" height="1011" fetchpriority="high"></figure>
+  <div class="mc-cf-hero__in">
+    <div class="mc-cf-hero__txt">
+      <p class="mc-cf-hero__eb">Café de especialidad en Puerto Varas</p>
+      <h2 class="mc-cf-hero__t" id="mc-hero-t">Del bosque<br><b>a tu ritual.</b></h2>
+      <div class="mc-cf-hero__ctas">
+        <a class="mc-cf-hero__btn" href="#cafes">Elige mi café</a>
+        <a class="mc-cf-hero__btn2" href="/all?sorting=position-asc&amp;vista=todos">Ver todos los productos <span class="mc-cf-hero__fl" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="mc-hero mc-td mc-td--b" aria-labelledby="mc-td-t">
+  <div class="mc-td__cab">
+    <div class="mc-cat__wrap">
+      <p class="mc-td__eb">Tienda Micelio</p>
+      <h2 class="mc-td__t" id="mc-td-t">Todos los <b>productos.</b></h2>
+    </div>
+  </div>
+  <div class="mc-td__duo">
+    <a class="mc-td__lado" href="#cafes">
+      <img src="https://assets.jumpseller.com/store/micelio-cafe/themes/996583/mc-td-mano.webp" alt="Mano con granos recién tostados sobre la tostadora" width="1600" height="1200" fetchpriority="high">
+      <span class="mc-td__lado-tx">
+        <span class="mc-td__n"><span data-n="cafes"></span> cafés</span>
+        <span class="mc-td__lado-t">Cafés de<br><b>especialidad</b></span>
+        <span class="mc-td__ir">Ver cafés <span aria-hidden="true">→</span></span>
+      </span>
+    </a>
+    <a class="mc-td__lado" href="#accesorios">
+      <img src="https://assets.jumpseller.com/store/micelio-cafe/themes/996583/mc-td-v60.webp" alt="Café filtrado en V60 de cobre" width="1600" height="1200">
+      <span class="mc-td__lado-tx">
+        <span class="mc-td__n"><span data-n="accs"></span> accesorios</span>
+        <span class="mc-td__lado-t">Para preparar<br><b>en casa</b></span>
+        <span class="mc-td__ir">Ver accesorios <span aria-hidden="true">→</span></span>
+      </span>
+    </a>
+  </div>
+</section>
+<section class="mc-hero mc-ac mc-ac--b" aria-labelledby="mc-ac-t">
+  <div class="mc-ac__cab"><div class="mc-ac__wrap"><h2 class="mc-ac__t" id="mc-ac-t">Para preparar <b>en casa.</b></h2></div></div>
+  <div class="mc-td__duo">
+    <a class="mc-td__lado" href="#equipos">
+      <img src="https://assets.jumpseller.com/store/micelio-cafe/themes/996583/mc-ac-aero.webp" alt="AeroPress Micelio sobre su jarra en la barra" width="1600" height="1200" fetchpriority="high">
+      <span class="mc-td__lado-tx">
+        <span class="mc-td__lado-t">Equipos de<br><b>preparación</b></span>
+        <span class="mc-td__ir">Ver equipos <span aria-hidden="true">→</span></span>
+      </span>
+    </a>
+    <a class="mc-td__lado" href="#filtros">
+      <img src="https://assets.jumpseller.com/store/micelio-cafe/themes/996583/mc-ac-v60.webp" alt="Agua caliente cayendo sobre el filtro de papel en un V60 de cobre" width="1600" height="1200">
+      <span class="mc-td__lado-tx">
+        <span class="mc-td__lado-t">Filtros<br><b>de papel</b></span>
+        <span class="mc-td__ir">Ver filtros <span aria-hidden="true">→</span></span>
+      </span>
+    </a>
+  </div>
+</section>
+<section class="mc-ac mc-ac__grupo mc-ac__grupo--eq" id="equipos" aria-labelledby="mc-ac-eq"><div class="mc-ac__wrap"><h2 class="mc-ac__h" id="mc-ac-eq">Equipos</h2><div class="mc-ac__grid" data-g="equipos"></div></div></section>
+<section class="mc-ac mc-ac__grupo mc-ac__grupo--fi" id="filtros" aria-labelledby="mc-ac-fi"><div class="mc-ac__wrap"><h2 class="mc-ac__h" id="mc-ac-fi">Filtros</h2><div class="mc-ac__grid" data-g="filtros"></div></div></section>
+<script>(function(){var s=document.currentScript,c=s&&s.parentNode||document,H=document.documentElement,p=location.pathname.replace(/\/+$/,''),cat=p==='/all'||p==='/cafes',todos=p==='/all'&&/[?&]vista=todos(&|$)/.test(location.search),hero=c.querySelector('.mc-cf-hero'),td=c.querySelector('.mc-td--b'),ac=c.querySelectorAll('.mc-ac');if(cat){H.classList.add('mc-hero-on');}if(todos){H.classList.add('mc-todos-on','mc-td-b');}if(p==='/accesorios'){H.classList.add('mc-accs-on');if(ac.length){H.classList.add('mc-ac-on','mc-ac-b');setTimeout(function(){if(!document.querySelector('.mc-ac__grid article')){H.classList.remove('mc-ac-on','mc-ac-b');[].forEach.call(ac,function(x){x.remove();});}},8000);}}else{[].forEach.call(ac,function(x){x.remove();});}if(hero&&(todos||!cat)){hero.remove();}if(td&&!todos){td.remove();}})();</script>

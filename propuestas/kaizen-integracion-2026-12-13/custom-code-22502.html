@@ -1,0 +1,57 @@
+<!-- Micelio · Encabezado A "Del bosque a tu ritual" (12 dic). Solo se muestra en /all y /cafes; oculta el banner de bolsas solo en esas páginas. -->
+<style>
+.mc-hero{position:relative;background:#1E2620;color:#F4EFE6;overflow:hidden;font-family:Lato,system-ui,sans-serif}
+.mc-hero *{box-sizing:border-box}
+.mc-hero__foto{position:absolute;top:0;right:0;bottom:0;left:36%;margin:0}
+.mc-hero__foto img{width:100%;height:100%;object-fit:cover;object-position:55% 50%;display:block}
+.mc-hero__foto::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:46%;background:linear-gradient(90deg,#1E2620 0%,rgba(30,38,32,0) 100%);z-index:1}
+.mc-hero__in{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:0 32px;min-height:640px;display:flex;align-items:center}
+.mc-hero__txt{max-width:560px;padding:88px 0}
+.mc-hero .mc-hero__eyebrow{margin:0 0 22px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#C9B98F}
+.mc-hero h2.mc-hero__t{margin:0;font-family:Lato,system-ui,sans-serif;font-size:clamp(56px,6.2vw,88px);line-height:.98;font-weight:300;letter-spacing:-.02em;text-transform:none;color:#F4EFE6;text-align:left}
+.mc-hero h2.mc-hero__t b{font-weight:900;color:#F4EFE6}
+.mc-hero .mc-hero__lead{margin:28px 0 0;max-width:450px;font-size:18px;line-height:1.6;color:#D3DACF}
+.mc-hero__ctas{display:flex;gap:28px;align-items:center;margin-top:34px;flex-wrap:wrap}
+.mc-hero a.mc-hero__btn{height:52px;padding:0 28px;border-radius:999px;background:#F4EFE6;color:#1E2620;display:inline-flex;align-items:center;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;transition:background .2s}
+.mc-hero a.mc-hero__btn:hover{background:#fff}
+.mc-hero a.mc-hero__link{font-weight:700;font-size:15px;color:#F4EFE6;text-decoration:underline;text-underline-offset:6px;white-space:nowrap}
+.mc-hero-on #component-template-image-1{display:none!important}
+@media (max-width:900px){
+  .mc-hero__foto{position:relative;left:auto;height:58vw;max-height:420px}
+  .mc-hero__foto::before{top:auto;left:0;right:0;width:auto;height:45%;bottom:-1px;background:linear-gradient(0deg,#1E2620 0%,rgba(30,38,32,0) 100%)}
+  .mc-hero__in{min-height:0;display:block;padding:0 20px 36px;margin-top:-56px}
+  .mc-hero__txt{padding:0}
+  .mc-hero h2.mc-hero__t{font-size:clamp(44px,11vw,64px)}
+  .mc-hero .mc-hero__lead{font-size:17px;margin-top:20px}
+  .mc-hero__ctas{gap:20px;margin-top:26px}
+}
+
+/* Kaizen: profundidad editorial, sin tarjeta promocional */
+.mc-hero{background:#1E2620;isolation:isolate}
+.mc-hero__foto{left:32%}
+.mc-hero__foto::before{width:55%;background:linear-gradient(90deg,#1E2620 0%,rgba(30,38,32,.72) 32%,transparent 100%)}
+.mc-hero__foto::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,24,18,.26),transparent 40%);pointer-events:none}
+.mc-hero__in{min-height:clamp(480px,47vw,710px)}
+.mc-hero__txt{position:relative;max-width:min(560px,100%)}
+.mc-hero__eyebrow::before{content:"";display:inline-block;width:28px;height:1px;background:currentColor;vertical-align:middle;margin-right:12px}
+.mc-hero a:focus-visible{outline:2px solid #F4EFE6;outline-offset:5px}
+.mc-hero__btn{justify-content:center}
+@media(max-width:900px){.mc-hero__foto{left:auto;height:clamp(220px,55vw,460px)}.mc-hero__foto::before{width:auto;height:50%;background:linear-gradient(0deg,#1E2620,transparent)}.mc-hero__in{min-height:0;padding:0 clamp(16px,5vw,32px) 44px;margin-top:-38px}.mc-hero__txt{max-width:100%}.mc-hero h2.mc-hero__t{font-size:clamp(39px,10vw,62px)}.mc-hero__ctas{gap:16px}.mc-hero a.mc-hero__link{display:inline-flex;align-items:center;min-height:44px;white-space:normal}}
+@media(max-width:360px){.mc-hero__ctas{align-items:stretch;flex-direction:column}.mc-hero a.mc-hero__btn{height:auto;min-height:48px;padding:12px 16px;white-space:normal}}
+@media(prefers-reduced-motion:reduce){.mc-hero *{transition:none!important;animation:none!important}}
+</style>
+<section class="mc-hero" aria-labelledby="mc-hero-t">
+  <figure class="mc-hero__foto"><img src="https://assets.jumpseller.com/store/micelio-cafe/themes/996583/mc-f-hongos.webp" alt="Hongos amarillos y musgo sobre una rama" width="1400" height="1011" fetchpriority="high"></figure>
+  <div class="mc-hero__in">
+    <div class="mc-hero__txt">
+      <p class="mc-hero__eyebrow">Café de especialidad en Puerto Varas</p>
+      <h2 class="mc-hero__t" id="mc-hero-t">Del bosque<br><b>a tu ritual.</b></h2>
+      <p class="mc-hero__lead">Tostado en pequeños lotes. Elige tu origen y tu formato.</p>
+      <div class="mc-hero__ctas">
+        <a class="mc-hero__btn" href="#cafes">Elegir mi café</a>
+        <a class="mc-hero__link" href="/all">Ver catálogo completo →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>(function(){var s=document.currentScript,h=s&&s.previousElementSibling,p=location.pathname.replace(/\/+$/,'');if(p==='/all'||p==='/cafes'){document.documentElement.classList.add('mc-hero-on');}else if(h&&h.classList.contains('mc-hero')){h.remove();}})();</script>

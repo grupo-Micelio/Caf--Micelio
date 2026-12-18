@@ -1,0 +1,116 @@
+/* ===== CONTACTO 17 dic (propuestas A, B y C) ===== */
+/* Tarjeta de Contacto: foto de la casa azul sin texto encima, título y 4 botones redondos como en "Ven a tomarte un café".
+   A: dibujos del dueño con la red rodeándolos · B: la red une los 4 botones con una taza · C: casa azul de borde a borde. */
+.mc-cx2{--v:#39433A;--v2:#515E52;--s:#667667;--n:#9CA195;--t:#A84A35;--t2:#8F3D2B;--cr:#FBF8F3;--cr2:#F4EFE6;--b:#E6DED1;
+  box-sizing:border-box;max-width:1268px;margin:0 auto;padding:56px 24px 64px;font-family:Lato,sans-serif;color:var(--v)}
+.mc-cx2 *,.mc-cx2 *::before,.mc-cx2 *::after{box-sizing:border-box}
+.mc-cx2 .mc-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mc-cx2__card{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:600px;background:var(--cr);border:1px solid var(--b);border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -44px rgba(57,67,58,.45)}
+.mc-cx2__foto{position:relative;margin:0;min-height:100%;overflow:hidden;background:#24304a}
+.mc-cx2__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;display:block;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.mc-cx2__txt{position:relative;display:flex;flex-direction:column;padding:clamp(36px,4.4vw,64px) clamp(28px,4vw,60px) clamp(32px,3.6vw,52px);isolation:isolate}
+.mc-cx2 .mc-cx2__t{margin:0;font:700 28px/1.2 Lato,sans-serif;color:var(--v);letter-spacing:0;text-transform:none}
+.mc-cx2 .mc-cx2__sub{margin:10px 0 0;font:400 16px/1.5 Lato,sans-serif;color:var(--s)}
+/* Botones redondos (mismo dibujo que .mc-vis__circ de Inicio) */
+.mc-cx2__circs{position:relative;z-index:2;display:flex;justify-content:space-between;gap:8px;margin:34px 0 0}
+.mc-cx2 a.mc-cx2__circ{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1 1 0;min-width:0;padding:0;margin:0;border:0;background:none;color:var(--v);text-align:center;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
+.mc-cx2__o{position:relative;display:grid;place-items:center;width:76px;height:76px;margin-bottom:9px;border-radius:50%;background:#fff;color:var(--t);
+  box-shadow:0 0 0 3px var(--cr2),0 0 0 4.5px rgba(168,74,53,.55),0 12px 22px -14px rgba(57,67,58,.7);transition:transform .45s cubic-bezier(.2,.8,.2,1.3),background .3s,color .3s,box-shadow .3s}
+.mc-cx2__o svg{width:28px;height:28px;transition:transform .45s cubic-bezier(.2,.8,.2,1.3)}
+.mc-cx2__circ b{display:block;font:900 15px/1.25 Lato,sans-serif;color:var(--v)}
+.mc-cx2__circ small{display:block;font:400 13.5px/1.25 Lato,sans-serif;color:var(--s)}
+.mc-cx2 a.mc-cx2__circ:hover .mc-cx2__o,.mc-cx2 a.mc-cx2__circ:focus-visible .mc-cx2__o{background:var(--t);color:var(--cr2);transform:translateY(-5px) scale(1.06);box-shadow:0 0 0 3px var(--cr2),0 0 0 4.5px var(--t),0 18px 26px -14px rgba(168,74,53,.75)}
+.mc-cx2 a.mc-cx2__circ:hover .mc-cx2__o svg{transform:rotate(-8deg) scale(1.08)}
+.mc-cx2 a.mc-cx2__circ:active .mc-cx2__o{transform:scale(.93)}
+.mc-cx2 a.mc-cx2__circ:focus-visible{outline:0}
+.mc-cx2 a.mc-cx2__circ:focus-visible .mc-cx2__o{outline:3px solid var(--v);outline-offset:6px}
+.mc-cx2__extra{position:relative;flex:1 1 auto;min-height:230px;margin-top:20px}
+.mc-cx2__svg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:visible}
+.mc-cx2__svg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mc-cx2__svg path{fill:none;stroke:#8A9184;stroke-linecap:round;stroke-linejoin:round}
+.mc-cx2__svg circle{fill:#8A9184}
+
+/* ---------- A · Dibujos y red ---------- */
+.mc-cx2--a .mc-cx2__extra{min-height:270px}
+.mc-cx2--a .mc-cx2__dib{position:absolute;left:0;right:0;bottom:-10px;z-index:1;display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,2vw,30px);pointer-events:none}
+.mc-cx2--a .mc-cx2__dib img{display:block;width:auto;max-width:32%;object-fit:contain;transform-origin:50% 100%}
+.mc-cx2--a .mc-cx2__dib img:nth-child(1){height:175px}
+.mc-cx2--a .mc-cx2__dib img:nth-child(2){height:235px}
+.mc-cx2--a .mc-cx2__dib img:nth-child(3){height:185px}
+
+/* ---------- B · La red une los botones con una taza ---------- */
+.mc-cx2--b .mc-cx2__extra{min-height:250px}
+.mc-cx2--b .mc-cx2__taza{position:absolute;left:50%;bottom:4px;z-index:1;width:150px;height:150px;margin-left:-75px;border-radius:50%;overflow:hidden;
+  box-shadow:0 0 0 4px var(--cr),0 0 0 5.5px rgba(168,74,53,.55),0 20px 34px -18px rgba(57,67,58,.7);transition:transform .5s cubic-bezier(.2,.8,.2,1.3)}
+.mc-cx2--b .mc-cx2__taza img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
+.mc-cx2--b .mc-cx2__txt.is-cerca .mc-cx2__taza{transform:scale(1.05)}
+.mc-cx2--b .mc-cx2__svg path.is-on{stroke:var(--t)!important;stroke-opacity:.95!important}
+
+/* ---------- C · Casa azul de borde a borde ---------- */
+.mc-cx2--c .mc-cx2__card{display:block;min-height:0;background:none;border:0;border-radius:0;overflow:visible;box-shadow:none}
+.mc-cx2--c .mc-cx2__foto{aspect-ratio:2/1;max-height:640px;min-height:0;width:100%;border-radius:20px}
+.mc-cx2--c .mc-cx2__foto img{object-position:50% 46%}
+.mc-cx2--c .mc-cx2__txt{width:min(980px,calc(100% - 64px));margin:-88px auto 0;align-items:center;text-align:center;background:var(--cr);border:1px solid var(--b);border-radius:20px;
+  padding:40px clamp(28px,4vw,64px) 38px;box-shadow:0 30px 60px -38px rgba(57,67,58,.5)}
+.mc-cx2--c .mc-cx2__sub{max-width:none}
+.mc-cx2--c .mc-cx2__circs{width:100%;max-width:720px;margin-top:30px}
+.mc-cx2--c .mc-cx2__extra{display:none}
+
+/* Movimiento (solo si la persona no pidió reducirlo) */
+@media (prefers-reduced-motion:no-preference){
+  .mc-cx2__card:hover .mc-cx2__foto img{transform:scale(1.035)}
+  .mc-cx2.mc-js .mc-cx2__svg path{stroke-dasharray:1;stroke-dashoffset:1}
+  .mc-cx2.mc-js .mc-cx2__svg circle{opacity:0}
+  .mc-cx2.mc-js.is-in .mc-cx2__svg path{animation:mc-cx2-crece var(--t,1.2s) cubic-bezier(.3,.6,.3,1) var(--d,0s) forwards}
+  .mc-cx2.mc-js.is-in .mc-cx2__svg circle{animation:mc-cx2-nodo .5s ease-out var(--d,0s) forwards}
+  .mc-cx2.mc-js .mc-cx2__svg path.mc-pulso{stroke:var(--t);stroke-dasharray:.06 .94;stroke-dashoffset:.06;opacity:0}
+  .mc-cx2.mc-js.is-in .mc-cx2__svg path.mc-pulso{animation:mc-cx2-pulso var(--t,4s) linear var(--d,2s) infinite}
+  .mc-cx2.mc-js .mc-cx2__dib img{opacity:0;transform:translateY(14px) scale(.96)}
+  .mc-cx2.mc-js.is-in .mc-cx2__dib img{animation:mc-cx2-sube .9s cubic-bezier(.2,.7,.2,1) forwards,mc-cx2-mece 7s ease-in-out 1.2s infinite alternate}
+  .mc-cx2.mc-js.is-in .mc-cx2__dib img:nth-child(2){animation-delay:.15s,1.5s}
+  .mc-cx2.mc-js.is-in .mc-cx2__dib img:nth-child(3){animation-delay:.3s,1.8s}
+  .mc-cx2.mc-js .mc-cx2__taza{opacity:0;transform:scale(.8)}
+  .mc-cx2.mc-js.is-in .mc-cx2__taza{animation:mc-cx2-taza .8s cubic-bezier(.2,.8,.2,1.3) 1.3s forwards}
+  .mc-cx2--c.mc-js .mc-cx2__foto img{transform:scale(1.08)}
+  .mc-cx2--c.mc-js.is-in .mc-cx2__foto img{transform:scale(1);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
+  .mc-cx2.mc-js .mc-cx2__circ{opacity:0;transform:translateY(12px)}
+  .mc-cx2.mc-js.is-in .mc-cx2__circ{animation:mc-cx2-sube .7s cubic-bezier(.2,.7,.2,1) forwards}
+  .mc-cx2.mc-js.is-in .mc-cx2__circ:nth-child(2){animation-delay:.1s}
+  .mc-cx2.mc-js.is-in .mc-cx2__circ:nth-child(3){animation-delay:.2s}
+  .mc-cx2.mc-js.is-in .mc-cx2__circ:nth-child(4){animation-delay:.3s}
+}
+@keyframes mc-cx2-crece{to{stroke-dashoffset:0}}
+@keyframes mc-cx2-nodo{to{opacity:.9}}
+@keyframes mc-cx2-pulso{0%{stroke-dashoffset:.06;opacity:0}6%{opacity:1}62%{opacity:1}70%,100%{stroke-dashoffset:-.94;opacity:0}}
+@keyframes mc-cx2-sube{to{opacity:1;transform:none}}
+@keyframes mc-cx2-mece{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+@keyframes mc-cx2-taza{to{opacity:1;transform:none}}
+
+/* Cierre "Únete a la red de Micelio" en Contacto: el mismo de Inicio, de borde a borde */
+.mc-cx2-cierre{margin:0 calc(50% - 50vw)}
+.mc-cx2-cierre .mc-cierre{min-height:clamp(480px,32vw,1200px)}
+
+/* Celular y tablet */
+@media (max-width:991px){
+  .mc-cx2{padding:28px 14px 40px}
+  .mc-cx2__card{grid-template-columns:1fr;min-height:0}
+  .mc-cx2__foto{aspect-ratio:4/3;min-height:0}
+  .mc-cx2__txt{padding:28px 20px 24px;align-items:center;text-align:center}
+  .mc-cx2 .mc-cx2__sub{max-width:30ch}
+  .mc-cx2__circs{width:100%;gap:4px;margin-top:26px}
+  .mc-cx2__o{width:62px;height:62px;margin-bottom:8px}
+  .mc-cx2__o svg{width:24px;height:24px}
+  .mc-cx2__circ b{font-size:13px}
+  .mc-cx2__circ small{font-size:11.5px}
+  .mc-cx2__extra{width:100%;min-height:180px;margin-top:14px}
+  .mc-cx2--a .mc-cx2__extra{min-height:175px}
+  .mc-cx2--a .mc-cx2__dib img:nth-child(1){height:104px}
+  .mc-cx2--a .mc-cx2__dib img:nth-child(2){height:140px}
+  .mc-cx2--a .mc-cx2__dib img:nth-child(3){height:110px}
+  .mc-cx2--b .mc-cx2__extra{min-height:200px}
+  .mc-cx2--b .mc-cx2__taza{width:120px;height:120px;margin-left:-60px}
+  .mc-cx2--c .mc-cx2__foto{aspect-ratio:4/5;max-height:none}
+  .mc-cx2--c .mc-cx2__txt{width:calc(100% - 20px);margin-top:-72px;padding:28px 16px 24px}
+  .mc-cx2-cierre .mc-cierre{min-height:520px;padding:110px 22px}
+}
+/* ===== FIN CONTACTO 17 dic ===== */

@@ -1,0 +1,67 @@
+/* Propuesta C · Tienda con filtros */
+.mc-c-cab{background:#F4EFE6;padding:56px 0 28px}
+.mc-c-cab__in{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.mc-c-cab__in > div{display:grid;gap:12px}
+.mc-c-cab__p{font:400 17px/1.5 Lato,sans-serif;color:#515E52}
+.mc-c-ord{display:flex;align-items:center;gap:10px;font:700 14px/1 Lato,sans-serif;color:#515E52}
+.mc-c-ord select{min-height:44px;padding:0 40px 0 16px;border:1px solid #D9D0C2;border-radius:999px;background:#fff;font:700 14px/1 Lato,sans-serif;color:#39433A}
+.mc-c-cuerpo{display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:start;padding-top:8px!important;padding-bottom:80px!important}
+.mc-c-lado{position:sticky;top:108px;padding:22px 20px;background:#FBF8F3;border:1px solid #E6DED1;border-radius:20px}
+.mc-c-lado__cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.mc-c-lado__cab p{font:700 17px/1 Lato,sans-serif;color:#39433A}
+.mc-c-limpiar{border:0;background:none;font:700 13px/1 Lato,sans-serif;color:#A84A35;cursor:pointer;text-decoration:underline}
+.mc-c-gr{margin:0;padding:16px 0 6px;border:0;border-top:1px solid #ECE4D8}
+.mc-c-gr legend{float:left;width:100%;margin-bottom:8px;font:700 12px/1.2 Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#667667}
+.mc-c-op{display:flex;align-items:center;gap:10px;width:100%;padding:7px 2px;border:0;background:none;font:400 15px/1.2 Lato,sans-serif;color:#39433A;text-align:left;cursor:pointer}
+.mc-c-op small{margin-left:auto;font-size:12.5px;color:#9CA195}
+.mc-c-op__box{flex:none;width:18px;height:18px;border:1.5px solid #9CA195;border-radius:5px;background:#fff;transition:background-color .15s ease,border-color .15s ease}
+.mc-c-op[aria-pressed="true"] .mc-c-op__box{background:#39433A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat;border-color:#39433A}
+.mc-c-op:hover{color:#A84A35}
+.mc-c-res__cab{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:44px;margin-bottom:16px}
+.mc-tienda .mc-c-res__t{font:700 18px/1 Lato,sans-serif!important;color:#39433A!important}
+.mc-c-activos{display:flex;gap:6px;flex-wrap:wrap}
+.mc-c-tag{padding:6px 11px;border-radius:999px;background:#39433A;color:#fff;font:700 12.5px/1 Lato,sans-serif}
+.mc-c-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mc-c-grid > li[hidden]{display:none}
+.mc-c-card{position:relative;display:flex;flex-direction:column;height:100%;background:#FBF8F3;border:1px solid #E6DED1;border-radius:20px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.mc-c-card:hover{transform:translateY(-4px);box-shadow:0 20px 36px -26px rgba(57,67,58,.5)}
+.mc-c-card__foto{display:block;aspect-ratio:1/1;background:#E9EAE5;overflow:hidden}
+.mc-c-card__foto .mc-t-foto{display:flex;width:100%;height:100%;object-fit:cover}
+.mc-c-card__txt{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:16px 18px 18px;flex:1}
+.mc-c-card__marca{font:700 11px/1.2 Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9CA195}
+.mc-tienda .mc-c-card__t{font:700 18px/1.25 Lato,sans-serif!important;color:#39433A!important}
+.mc-c-card__m{font:400 13.5px/1.45 Lato,sans-serif;color:#667667}
+.mc-c-card .mc-t-precio{margin-top:auto;padding-top:6px}
+/* Rama de cafeto (12 dic noche) */
+.mc-c-cab{position:relative;overflow:hidden}
+.mc-c-cab__in{position:relative}
+.mc-c-rama{width:420px;right:clamp(-280px,calc((100vw - 1280px)/2 - 380px),20px);top:50%;transform:translateY(-50%);opacity:.12}
+@media(max-width:1199.98px){.mc-c-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:991.98px){
+  .mc-c-cuerpo{grid-template-columns:minmax(0,1fr);gap:16px}
+  .mc-c-cuerpo > *{min-width:0}
+  .mc-c-lado{position:static;display:flex;gap:8px;overflow-x:auto;padding:0 16px 6px;margin:0 -16px;background:none;border:0;border-radius:0;scrollbar-width:none}
+  .mc-c-lado__cab{display:none}
+  .mc-c-gr{display:contents}
+  .mc-c-gr legend{display:none}
+  .mc-c-op{flex:none;width:auto;min-height:40px;padding:0 14px;border:1px solid #D9D0C2;border-radius:999px;background:#fff;font-size:14px;font-weight:700}
+  .mc-c-op small{margin-left:4px}
+  .mc-c-op__box{display:none}
+  .mc-c-op[aria-pressed="true"]{background:#39433A;border-color:#39433A;color:#fff}
+  .mc-c-op[aria-pressed="true"] small{color:#C9CDC3}
+}
+@media(max-width:575.98px){
+  .mc-c-cab{padding:36px 0 20px}
+  .mc-c-rama{width:220px;right:-90px;opacity:.10}
+  .mc-c-ord{width:100%}
+  .mc-c-ord select{flex:1}
+  .mc-c-grid{gap:10px}
+  .mc-c-card{border-radius:16px}
+  .mc-c-card__txt{padding:12px 12px 14px;gap:5px}
+  .mc-tienda .mc-c-card__t{font-size:15.5px!important}
+  .mc-c-card__m{font-size:12px}
+  .mc-c-card .mc-t-badge{font-size:9.5px;padding:3px 7px}
+  .mc-c-card .mc-t-precio{font-size:16px}
+  .mc-c-card .mc-t-precio small{font-size:12px}
+  .mc-c-cuerpo{padding-bottom:48px!important}
+}

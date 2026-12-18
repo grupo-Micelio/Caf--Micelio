@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Lato,sans-serif;background:#39433A}
+.h{position:relative;height:100vh;overflow:hidden;color:#fff;background:#39433A}
+.h__bg{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat}
+.h__ov{position:absolute;inset:0;background:#39433A;opacity:.4}
+.h__ct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px}
+.k{font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;margin-bottom:6px}
+.t{font-size:37.5px;font-weight:700;text-transform:uppercase;line-height:1.15;max-width:1100px}
+.b{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;margin-top:22px;border-radius:999px;background:#A84A35;color:#fff;font:700 15px/1 Lato;box-shadow:0 10px 20px -12px rgba(168,74,53,.9)}
+.b svg{width:16px;height:16px}
+.dots{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.5}.dots i:first-child{opacity:1}
+/* tríptico */
+.tri{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.tri div{background-size:cover}
+.grad{position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,38,32,.15),rgba(30,38,32,.62) 35%,rgba(30,38,32,.62) 65%,rgba(30,38,32,.15))}
+/* díptico */
+.di{position:absolute;inset:0;display:grid;grid-template-columns:44% 56%}
+.di__p{background:#39433A;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:0 64px 0 max(32px,calc((1920px - 1280px)/2 + 32px));position:relative;overflow:hidden}
+.di__p .t{font-size:44px;text-transform:none;font-weight:300;line-height:1.1}
+.di__p .t b{font-weight:900}
+.di__p .k{color:#D3DACF}
+.di__p .s{margin-top:14px;font-size:17px;line-height:1.55;color:#D3DACF;max-width:440px}
+.di__f{background-size:cover}
+.di__leaf{position:absolute;right:-40px;bottom:-30px;width:300px;opacity:.10}
+.m .t{font-size:26px}.m .k{font-size:12px}
+.m .di{grid-template-columns:1fr;grid-template-rows:52% 48%}
+.m .di__f{order:-1}
+.m .di__p{padding:24px 24px 0;justify-content:flex-start}
+.m .di__p .t{font-size:30px}
+.m .di__p .s{font-size:15px;margin-top:10px}
+.m .di__p .b{margin-top:16px}
+</style></head><body></body></html>

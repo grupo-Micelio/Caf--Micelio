@@ -1,0 +1,17 @@
+/* Propuesta B · "Como las láminas de Inicio": foto de borde a borde, textos abajo a la izquierda. Cierre oscuro con la red, igual que "Únete a la red". */
+.mc-cf-hero--b{background:#1F2620}
+.mc-cf-hero--b .mc-cf-hero__foto img{object-position:62% 50%}
+.mc-cf-hero--b .mc-cf-hero__foto::before{background:linear-gradient(90deg,rgba(31,38,32,.80) 0%,rgba(31,38,32,.42) 42%,rgba(31,38,32,0) 70%),linear-gradient(0deg,rgba(31,38,32,.55) 0%,rgba(31,38,32,0) 48%)}
+.mc-cf-hero--b .mc-cf-hero__in{min-height:clamp(480px,44vw,780px);align-items:flex-end}
+.mc-cf-hero--b .mc-cf-hero__txt{padding:0 0 clamp(52px,5.2vw,96px)}
+.mc-cf-cierre .mc-cierre{min-height:clamp(480px,32vw,1100px)}
+.mc-cf-cierre a.mc-cf-cierre__may{display:table;margin:22px auto 0;font:700 15px/1.4 Lato,sans-serif;color:#F4EFE6;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;opacity:.9}
+.mc-cf-cierre a.mc-cf-cierre__may:hover{opacity:1;color:#fff}
+@media (max-width:900px){
+  .mc-cf-hero--b .mc-cf-hero__foto img{object-position:58% 50%}
+  .mc-cf-hero--b .mc-cf-hero__foto::before{background:linear-gradient(0deg,rgba(31,38,32,.88) 0%,rgba(31,38,32,.5) 45%,rgba(31,38,32,.05) 75%)}
+  .mc-cf-hero--b .mc-cf-hero__in{min-height:clamp(520px,150vw,640px)}
+  .mc-cf-hero--b .mc-cf-hero__txt{padding-bottom:44px}
+  .mc-cf-cierre .mc-cierre{min-height:540px;padding:110px 22px}
+  .mc-cf-cierre a.mc-cf-cierre__may{font-size:14px}
+}
