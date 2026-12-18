@@ -1,0 +1,26 @@
+  {% comment %} PIE 18 dic: opción B (en columnas). Para deshacer, borrar hasta FIN PIE 18 dic y el bloque CSS del mismo nombre en layout.liquid {% endcomment %}
+  {% assign mc_pie_logo = store.logo %}
+  {% for child in component.children %}
+    {% if child.property == 'footer-about' and child.options.logo.url != blank %}
+      {% assign mc_pie_logo = child.options.logo.url %}
+    {% endif %}
+  {% endfor %}
+  <div class="mc-pie2 mc-pie2--b">
+    <div class="mc-pie2__eje mc-pie2__fila">
+      <div class="mc-pie2__marca">
+  <a class="mc-pie2__logo" href="{{ store.url }}" aria-label="Micelio Café, inicio"><img src="{{ mc_pie_logo }}" alt="Micelio Coffee Roasters" width="367" height="255" loading="lazy" decoding="async"></a>
+        <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Los+Tilos+669,+Puerto+Varas,+Chile" target="_blank" rel="noopener">Los Tilos 669, Puerto Varas</a><span>Lunes a domingo, 08:00 a 21:00</span></p>
+        <div class="mc-pie2__redes">
+          <a class="mc-pie2__red" href="https://www.instagram.com/grupo.miceliocafe/" target="_blank" rel="noopener" aria-label="Instagram de Micelio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg></a>
+          <a class="mc-pie2__red" href="https://wa.me/56986712768" target="_blank" rel="noopener" aria-label="WhatsApp de Micelio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.1A8 8 0 1 1 8.3 19L4 20z"/><path d="M9.3 8.6c-.3 2.6 3 5.9 5.7 5.9l.9-1.2-1.700-1-.8.7c-.9-.4-1.700-1.200-2.100-2.100l.7-.8-1-1.700z"/></svg></a>
+        </div>
+      </div>
+      <nav class="mc-pie2__col" aria-label="Tienda"><div class="mc-pie2__tit">Tienda</div><a href="/cafes">Cafés</a><a href="/accesorios">Accesorios</a><a href="/mayoristas">Mayoristas</a></nav>
+      <nav class="mc-pie2__col" aria-label="Micelio"><div class="mc-pie2__tit">Micelio</div><a href="/nosotros">Nosotros</a><a href="/contact">Contacto</a></nav>
+      <nav class="mc-pie2__col mc-pie2__col--legal" aria-label="Información legal"><div class="mc-pie2__tit">Legal</div><a href="/terminos-y-condiciones">Términos y condiciones</a><a href="/politica-de-reembolso">Política de reembolso</a><a href="/politica-de-privacidad">Política de privacidad</a></nav>
+    </div>
+    <div class="mc-pie2__eje mc-pie2__base">
+      <div class="mc-pie2__copy">© {{ 'now' | date: '%Y' }} {{ options.theme_store_name | default: store.name }}. {% t "All Rights Reserved" %}. · {{ powered_by }}</div>
+    </div>
+  </div>
+  {% comment %} FIN PIE 18 dic {% endcomment %}
