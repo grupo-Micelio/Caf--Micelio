@@ -73,4 +73,14 @@
 
 /* Página /accesorios (misma plantilla Categoría): sin los bloques de cafés */
 html.mc-accs-on #component-custom-code-18819,html.mc-accs-on #component-custom-code-55376{display:none!important}
+/* 17 dic 23:20 · botón "Ver todos los productos" en la portada (pedido del dueño) */
+.mc-cf-hero__ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:28px}
+.mc-cf-hero .mc-cf-hero__ctas a.mc-cf-hero__btn{margin-top:0}
+.mc-cf-hero a.mc-cf-hero__btn2{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;border:1.5px solid rgba(244,239,230,.8);background:rgba(20,26,21,.22);color:#F4EFE6;font:700 16px/1 Lato,sans-serif;text-decoration:none;white-space:nowrap;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .25s,color .25s,border-color .25s,transform .25s}
+.mc-cf-hero a.mc-cf-hero__btn2 .mc-cf-hero__fl{display:inline-block;transition:transform .25s}
+.mc-cf-hero a.mc-cf-hero__btn2:hover{background:#F4EFE6;border-color:#F4EFE6;color:#39433A;transform:translateY(-2px)}
+.mc-cf-hero a.mc-cf-hero__btn2:hover .mc-cf-hero__fl{transform:translateX(5px)}
+.mc-cf-hero a.mc-cf-hero__btn2:active,.mc-cf-hero a.mc-cf-hero__btn:active{transform:scale(.97)}
+.mc-cf-hero a.mc-cf-hero__btn2:focus-visible{outline:2px solid #F4EFE6;outline-offset:4px}
+@media (max-width:420px){.mc-cf-hero a.mc-cf-hero__btn,.mc-cf-hero a.mc-cf-hero__btn2{height:48px;padding:0 22px;font-size:15px}}
 /* ===== FIN CAFÉS PÁGINA 17 dic ===== */

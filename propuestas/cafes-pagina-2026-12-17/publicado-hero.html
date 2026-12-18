@@ -1,12 +1,15 @@
-<!-- CAFÉS 17 dic · PUBLICADO opción B · portada de /all y /cafes (custom-code-66931). CSS: bloque "CAFÉS PÁGINA 17 dic" en layout.liquid. En /accesorios marca html.mc-accs-on para ocultar los bloques de cafés. -->
+<!-- CAFÉS 17 dic · PUBLICADO opción B · portada de /all y /cafes (custom-code-66931). CSS: bloque "CAFÉS PÁGINA 17 dic" en layout.liquid. En /accesorios y en /all?vista=todos ("Ver todos los productos") marca html.mc-accs-on para ocultar los bloques de cafés y deja la grilla nativa. -->
 <section class="mc-hero mc-cf-hero mc-cf-hero--b" aria-labelledby="mc-hero-t">
   <figure class="mc-cf-hero__foto"><img src="https://assets.jumpseller.com/store/micelio-cafe/themes/996583/mc-f-hongos.webp" alt="Hongos amarillos y musgo sobre una rama del bosque" width="1400" height="1011" fetchpriority="high"></figure>
   <div class="mc-cf-hero__in">
     <div class="mc-cf-hero__txt">
       <p class="mc-cf-hero__eb">Café de especialidad en Puerto Varas</p>
       <h2 class="mc-cf-hero__t" id="mc-hero-t">Del bosque<br><b>a tu ritual.</b></h2>
-      <a class="mc-cf-hero__btn" href="#cafes">Elige mi café</a>
+      <div class="mc-cf-hero__ctas">
+        <a class="mc-cf-hero__btn" href="#cafes">Elige mi café</a>
+        <a class="mc-cf-hero__btn2" href="/all?sorting=position-asc&amp;vista=todos">Ver todos los productos <span class="mc-cf-hero__fl" aria-hidden="true">→</span></a>
+      </div>
     </div>
   </div>
 </section>
-<script>(function(){var s=document.currentScript,h=s&&s.previousElementSibling,p=location.pathname.replace(/\/+$/,'');if(p==='/all'||p==='/cafes'){document.documentElement.classList.add('mc-hero-on');}else{if(p==='/accesorios'){document.documentElement.classList.add('mc-accs-on');}if(h&&h.classList.contains('mc-hero')){h.remove();}}})();</script>
+<script>(function(){var s=document.currentScript,h=s&&s.previousElementSibling,H=document.documentElement,p=location.pathname.replace(/\/+$/,''),todos=p==='/all'&&/[?&]vista=todos(&|$)/.test(location.search);if((p==='/all'||p==='/cafes')&&!todos){H.classList.add('mc-hero-on');}else{if(p==='/accesorios'||todos){H.classList.add('mc-accs-on');}if(todos){H.classList.add('mc-todos-on');}if(h&&h.classList.contains('mc-hero')){h.remove();}}})();</script>
