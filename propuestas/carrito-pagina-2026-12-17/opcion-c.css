@@ -3,7 +3,7 @@ html.mc-cpC,html.mc-cpC body{background:#EEF0EC!important}
 .mc-cpC main.cart-page{max-width:680px;margin:0 auto;padding:0 20px 80px;font-family:Lato,sans-serif;color:#39433A}
 .mc-cpC .cart-page__container{display:block!important;margin:0!important}
 .mc-cpC .cart-page__content,.mc-cpC .cart-summary{width:auto!important;max-width:none!important;flex:none!important;padding:0!important;background:none!important;min-height:0!important}
-.mc-cpC .cart-header{padding:34px 0 0;text-align:center;border:0}
+.mc-cpC .cart-header{padding:34px 0 0;text-align:center;border:0;align-items:center!important}
 .mc-cpC .cart-header__logo{height:38px!important;width:auto}
 .mc-cpC .cart-header__menu{display:none!important}
 .mc-cpC .cart-page__header{display:flex;flex-direction:column;align-items:center;gap:8px;margin:30px 0 22px;border:0;padding:0}
@@ -25,8 +25,8 @@ html.mc-cpC,html.mc-cpC body{background:#EEF0EC!important}
 .mc-cpC .store-product__pricing{grid-area:price;display:flex!important;justify-content:flex-end;align-items:baseline;gap:4px}
 .mc-cpC .store-product__price{font:800 16px Lato,sans-serif;color:#39433A}
 .mc-cpC .store-product__price--qty{font:500 12px Lato,sans-serif;color:#9CA195}
-.mc-cpC .store-product__options{grid-area:opts;display:block!important;font:400 13px Lato,sans-serif;color:#667667}
-.mc-cpC .store-product__option{display:inline}
+.mc-cpC .store-product__options{grid-area:opts;display:block!important;flex-direction:row!important;font:400 13px Lato,sans-serif;color:#667667}
+.mc-cpC .store-product__option{display:inline!important;margin:0}
 .mc-cpC .store-product__option+.store-product__option::before{content:" · "}
 .mc-cpC .store-product__actions{grid-area:acts;display:flex!important;align-items:center;gap:12px;justify-content:flex-end}
 .mc-cpC .store-product__quantity{display:inline-flex!important;align-items:center;border:1px solid #E3E6DF;border-radius:999px;height:34px;padding:0 2px}
@@ -44,7 +44,7 @@ html.mc-cpC,html.mc-cpC body{background:#EEF0EC!important}
 .mc-cpC .mc-cp-nota{font:400 12.5px/1.5 Lato,sans-serif;color:#667667;margin:-4px 0 0}
 .mc-cpC .store-totals__button{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;border-radius:999px!important;background:#A84A35!important;border:0!important;color:#fff!important;font:800 16px Lato,sans-serif!important;text-transform:none!important;letter-spacing:0!important;margin-top:20px}
 .mc-cpC .store-totals__link{display:block;text-align:center;font:400 13.5px Lato,sans-serif;color:#515E52;margin-top:12px;text-decoration:underline;text-underline-offset:3px}
-.mc-cpC .mc-cp-envio{margin-top:16px;padding-top:12px;border-top:1px solid #E3E6DF}
+.mc-cpC .mc-cp-envio{display:block;width:100%;margin-top:16px;padding-top:12px;border-top:1px solid #E3E6DF}
 .mc-cpC .mc-cp-envio summary{cursor:pointer;font:700 14px Lato,sans-serif;color:#39433A;list-style:none;display:flex;justify-content:space-between}
 .mc-cpC .mc-cp-envio summary::after{content:"+";font-weight:400;color:#667667}
 .mc-cpC .mc-cp-envio select{border-radius:12px;border:1px solid #D6DAD2;height:42px}
