@@ -1,5 +1,14 @@
 # Diagramas nuevos con fondo blanco (18-dic-2026)
 
+> **REVERTIDO el 18-dic a las 19:40 (hora de Chile)**, a pedido del dueño: "revierte todo esto no me gusto como quedo en micorriza".
+> - Galería de Micorriza: se quitó el diagrama nuevo (imagen 86265012) y se volvió a subir la C1 antigua (`fotos-web\Micorriza Blend\c1.webp` del PC del dueño, la misma de antes). Quedó tercera como imagen 86265912. Orden: 85543722, 85543720, 86265912.
+> - layout.liquid: se pegó el respaldo `respaldo-layout-2026-12-18-diagramas.txt` (502.290 car., sha `2ebc5426…`). Antes de pegarlo se comprobó que nadie había guardado el layout después del 19:10 (sha `2629d8c0…`, el mismo de este cambio) y que la única diferencia eran los cambios a–e de abajo.
+> - Verificado en vivo: el mapa, el menú y la guía volvieron a `mc-sabor-micorriza.webp` y `mc-mini2-micorriza.webp` (hash idéntico al respaldo), ya no aparece `mc-diagrama-` ni el bloque "DIAGRAMAS 18 dic" en `/`, `/cafes`, `/micorriza` y `/geisha-montana-azul`, y no hay errores de consola en Inicio.
+> - Quedaron en el tema, sin usarse, los activos `mc-diagrama-micorriza.webp` y `mc-diagrama-mini-micorriza.webp` (no se borraron).
+> - Geisha no se tocó y queda con su diagrama de antes.
+>
+> Lo que sigue es el registro del cambio que se revirtió.
+
 Pedido del dueño (18-dic): cambiar los diagramas C1 de Micorriza y Geisha Montaña Azul por los nuevos, con fondo blanco, en la galería, en la ficha técnica y en las miniaturas. "Dame las pruebas y te voy a indicar si es que está correcto el trabajo."
 
 - **Micorriza: publicado** el 18-dic entre ~18:50 y 19:10 (hora de Chile).
