@@ -20,3 +20,8 @@ En A y C sale "Contacto" de la lista legal (ya está en el menú y hoy se oculta
 - CSS al final de micelio-ux. El HTML debe ir en el Liquid del pie (components/footer o equivalente), no por JS.
 - C necesita el logo en versión oscura (en la maqueta es el blanco con filtro) y revisar que la red de fondo no cruce el pie claro.
 - WhatsApp: wa.me/56986712768. Instagram: grupo.miceliocafe. Dirección y horario solo en B.
+
+## Elección (18-dic 08:42 Chile): opción A
+- `publicar-a.liquid`: va en components/footer.liquid (5.915 car. hoy), justo antes de `</footer>`. Toma el logo del componente footer-about.
+- `publicar-a.css`: al final de micelio-ux en layout.liquid (oculta .footer__container, no lo borra).
+- Deshacer: borrar ambos bloques "PIE 18 dic". Falta el OK del dueño para publicar.
