@@ -1,0 +1,588 @@
+{
+ "fecha": "2026-12-18",
+ "fuente": "/admin/cl/products/product/data y /data/options",
+ "productos": [
+  {
+   "nombre": "Huila Natural",
+   "id": 36248230,
+   "envio": {
+    "diameter": 0,
+    "height": 30,
+    "length": 30,
+    "weight": 1,
+    "width": 20,
+    "format": "box",
+    "required": true
+   },
+   "variantes": [
+    {
+     "id": "121366516",
+     "sku": "MIC007",
+     "opciones": "Molido fino / 250 gr",
+     "peso": 1
+    },
+    {
+     "id": "121366517",
+     "sku": "MIC007",
+     "opciones": "Molido Medio / 250 gr",
+     "peso": 1
+    },
+    {
+     "id": "121366518",
+     "sku": "MIC007",
+     "opciones": "Molido Grueso / 250 gr",
+     "peso": 1
+    },
+    {
+     "id": "121366519",
+     "sku": "MIC007",
+     "opciones": "Grano Entero / 250 gr",
+     "peso": 1
+    },
+    {
+     "id": "121366520",
+     "sku": "MIC008",
+     "opciones": "Molido fino / 500 gr",
+     "peso": 1
+    },
+    {
+     "id": "121366521",
+     "sku": "MIC009",
+     "opciones": "Molido fino / 1 kilo",
+     "peso": 1
+    },
+    {
+     "id": "121366522",
+     "sku": "MIC008",
+     "opciones": "Molido Medio / 500 gr",
+     "peso": 1
+    },
+    {
+     "id": "121366523",
+     "sku": "MIC009",
+     "opciones": "Molido Medio / 1 kilo",
+     "peso": 1
+    },
+    {
+     "id": "121366524",
+     "sku": "MIC008",
+     "opciones": "Molido Grueso / 500 gr",
+     "peso": 1
+    },
+    {
+     "id": "121366525",
+     "sku": "MIC009",
+     "opciones": "Molido Grueso / 1 kilo",
+     "peso": 1
+    },
+    {
+     "id": "121366526",
+     "sku": "MIC008",
+     "opciones": "Grano Entero / 500 gr",
+     "peso": 1
+    },
+    {
+     "id": "121366527",
+     "sku": "MIC009",
+     "opciones": "Grano Entero / 1 kilo",
+     "peso": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Manzanares",
+   "id": 36249927,
+   "envio": {
+    "diameter": 0,
+    "height": 20,
+    "length": 30,
+    "weight": 1,
+    "width": 20,
+    "format": "box",
+    "required": true
+   },
+   "variantes": [
+    {
+     "id": "121121804",
+     "sku": "MIC001",
+     "opciones": "Molido fino / 250 gr",
+     "peso": 1
+    },
+    {
+     "id": "121121805",
+     "sku": "MIC001",
+     "opciones": "Molido Medio / 250 gr",
+     "peso": 1
+    },
+    {
+     "id": "121121806",
+     "sku": "MIC001",
+     "opciones": "Molido Grueso / 250 gr",
+     "peso": 1
+    },
+    {
+     "id": "121121807",
+     "sku": "MIC001",
+     "opciones": "Grano Entero / 250 gr",
+     "peso": 1
+    },
+    {
+     "id": "121366564",
+     "sku": "MIC002",
+     "opciones": "Molido fino / 500 gr",
+     "peso": 1
+    },
+    {
+     "id": "121366565",
+     "sku": "MIC003",
+     "opciones": "Molido fino / 1 kilo",
+     "peso": 1
+    },
+    {
+     "id": "121366566",
+     "sku": "MIC002",
+     "opciones": "Molido Medio / 500 gr",
+     "peso": 1
+    },
+    {
+     "id": "121366567",
+     "sku": "MIC003",
+     "opciones": "Molido Medio / 1 kilo",
+     "peso": 1
+    },
+    {
+     "id": "121366568",
+     "sku": "MIC002",
+     "opciones": "Molido Grueso / 500 gr",
+     "peso": 1
+    },
+    {
+     "id": "121366569",
+     "sku": "MIC003",
+     "opciones": "Molido Grueso / 1 kilo",
+     "peso": 1
+    },
+    {
+     "id": "121366570",
+     "sku": "MIC002",
+     "opciones": "Grano Entero / 500 gr",
+     "peso": 1
+    },
+    {
+     "id": "121366571",
+     "sku": "MIC003",
+     "opciones": "Grano Entero / 1 kilo",
+     "peso": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Micorriza",
+   "id": 36257002,
+   "envio": {
+    "diameter": 0,
+    "height": 30,
+    "length": 30,
+    "weight": 1,
+    "width": 20,
+    "format": "box",
+    "required": true
+   },
+   "variantes": [
+    {
+     "id": "121129530",
+     "sku": "77698650569699",
+     "opciones": "Molido fino / 250 gr",
+     "peso": 1
+    },
+    {
+     "id": "121129531",
+     "sku": "77698650569699",
+     "opciones": "Molido Medio / 250 gr",
+     "peso": 1
+    },
+    {
+     "id": "121129532",
+     "sku": "77698650569699",
+     "opciones": "Molido Grueso / 250 gr",
+     "peso": 1
+    },
+    {
+     "id": "121129533",
+     "sku": "77698650569699",
+     "opciones": "Grano Entero / 250 gr",
+     "peso": 1
+    },
+    {
+     "id": "121366584",
+     "sku": "77698654383509",
+     "opciones": "Molido fino / 500 gr",
+     "peso": 1
+    },
+    {
+     "id": "121366585",
+     "sku": "77698656948312",
+     "opciones": "Molido fino / 1 kilo",
+     "peso": 1
+    },
+    {
+     "id": "121366586",
+     "sku": "77698654383509",
+     "opciones": "Molido Medio / 500 gr",
+     "peso": 1
+    },
+    {
+     "id": "121366587",
+     "sku": "77698656948312",
+     "opciones": "Molido Medio / 1 kilo",
+     "peso": 1
+    },
+    {
+     "id": "121366588",
+     "sku": "77698654383509",
+     "opciones": "Molido Grueso / 500 gr",
+     "peso": 1
+    },
+    {
+     "id": "121366589",
+     "sku": "77698656948312",
+     "opciones": "Molido Grueso / 1 kilo",
+     "peso": 1
+    },
+    {
+     "id": "121366590",
+     "sku": "77698654383509",
+     "opciones": "Grano Entero / 500 gr",
+     "peso": 1
+    },
+    {
+     "id": "121366591",
+     "sku": "77698656948312",
+     "opciones": "Grano Entero / 1 kilo",
+     "peso": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Gaseke A1",
+   "id": 36257316,
+   "envio": {
+    "diameter": 0,
+    "height": 30,
+    "length": 30,
+    "weight": 1,
+    "width": 20,
+    "format": "box",
+    "required": true
+   },
+   "variantes": [
+    {
+     "id": "121131300",
+     "sku": "77912717452013",
+     "opciones": "Molido fino / 250 gr",
+     "peso": 1
+    },
+    {
+     "id": "121131301",
+     "sku": "77912717452013",
+     "opciones": "Molido Medio / 250 gr",
+     "peso": 1
+    },
+    {
+     "id": "121131302",
+     "sku": "77912717452013",
+     "opciones": "Molido Grueso / 250 gr",
+     "peso": 1
+    },
+    {
+     "id": "121131303",
+     "sku": "77912717452013",
+     "opciones": "Grano Entero / 250 gr",
+     "peso": 1
+    },
+    {
+     "id": "121131304",
+     "sku": "77912730285728",
+     "opciones": "Molido fino / 500 gr",
+     "peso": 1
+    },
+    {
+     "id": "121131305",
+     "sku": "77912730285728",
+     "opciones": "Molido Medio / 500 gr",
+     "peso": 1
+    },
+    {
+     "id": "121131306",
+     "sku": "77912730285728",
+     "opciones": "Molido Grueso / 500 gr",
+     "peso": 1
+    },
+    {
+     "id": "121131307",
+     "sku": "77912730285728",
+     "opciones": "Grano Entero / 500 gr",
+     "peso": 1
+    },
+    {
+     "id": "121131308",
+     "sku": "77912732323482",
+     "opciones": "Molido fino / 1 kilo",
+     "peso": 1
+    },
+    {
+     "id": "121131309",
+     "sku": "77912732323482",
+     "opciones": "Molido Medio / 1 kilo",
+     "peso": 1
+    },
+    {
+     "id": "121131310",
+     "sku": "77912732323482",
+     "opciones": "Molido Grueso / 1 kilo",
+     "peso": 1
+    },
+    {
+     "id": "121131311",
+     "sku": "77912732323482",
+     "opciones": "Grano Entero / 1 kilo",
+     "peso": 1
+    }
+   ]
+  },
+  {
+   "nombre": "La Secreta Decaf",
+   "id": 36322154,
+   "envio": {
+    "diameter": 0,
+    "height": 30,
+    "length": 30,
+    "weight": 1,
+    "width": 20,
+    "format": "box",
+    "required": true
+   },
+   "variantes": [
+    {
+     "id": "121219313",
+     "sku": "MIC012",
+     "opciones": "Molido fino / 250 gr",
+     "peso": 1
+    },
+    {
+     "id": "121219314",
+     "sku": "MIC012",
+     "opciones": "Molido Medio / 250 gr",
+     "peso": 1
+    },
+    {
+     "id": "121219315",
+     "sku": "MIC012",
+     "opciones": "Molido Grueso / 250 gr",
+     "peso": 1
+    },
+    {
+     "id": "121219316",
+     "sku": "MIC012",
+     "opciones": "Grano Entero / 250 gr",
+     "peso": 1
+    },
+    {
+     "id": "121219317",
+     "sku": "MIC013",
+     "opciones": "Molido fino / 500 gr",
+     "peso": 1
+    },
+    {
+     "id": "121219318",
+     "sku": "MIC014",
+     "opciones": "Molido fino / 1 kilo",
+     "peso": 1
+    },
+    {
+     "id": "121219319",
+     "sku": "MIC013",
+     "opciones": "Molido Medio / 500 gr",
+     "peso": 1
+    },
+    {
+     "id": "121219320",
+     "sku": "MIC014",
+     "opciones": "Molido Medio / 1 kilo",
+     "peso": 1
+    },
+    {
+     "id": "121219321",
+     "sku": "MIC013",
+     "opciones": "Molido Grueso / 500 gr",
+     "peso": 1
+    },
+    {
+     "id": "121219322",
+     "sku": "MIC014",
+     "opciones": "Molido Grueso / 1 kilo",
+     "peso": 1
+    },
+    {
+     "id": "121219323",
+     "sku": "MIC013",
+     "opciones": "Grano Entero / 500 gr",
+     "peso": 1
+    },
+    {
+     "id": "121219324",
+     "sku": "MIC014",
+     "opciones": "Grano Entero / 1 kilo",
+     "peso": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Geisha Montaña Azul",
+   "id": 1235503349,
+   "envio": {
+    "diameter": 0,
+    "height": 20,
+    "length": 30,
+    "weight": 1,
+    "width": 20,
+    "format": "box",
+    "required": true
+   },
+   "variantes": [
+    {
+     "id": "124201132",
+     "sku": "78905818939160",
+     "opciones": "Molido fino / 200 grs",
+     "peso": 1
+    },
+    {
+     "id": "124201133",
+     "sku": "78905818939160",
+     "opciones": "Molido Medio / 200 grs",
+     "peso": 1
+    },
+    {
+     "id": "124201134",
+     "sku": "78905818939160",
+     "opciones": "Molido Grueso / 200 grs",
+     "peso": 1
+    },
+    {
+     "id": "124201135",
+     "sku": "78905818939160",
+     "opciones": "Grano Entero / 200 grs",
+     "peso": 1
+    },
+    {
+     "id": "124201136",
+     "sku": "78905824779056",
+     "opciones": "Molido fino / 400 grs",
+     "peso": 1
+    },
+    {
+     "id": "124201137",
+     "sku": "78905824779056",
+     "opciones": "Molido Medio / 400 grs",
+     "peso": 1
+    },
+    {
+     "id": "124201138",
+     "sku": "78905824779056",
+     "opciones": "Molido Grueso / 400 grs",
+     "peso": 1
+    },
+    {
+     "id": "124201139",
+     "sku": "78905824779056",
+     "opciones": "Grano Entero / 400 grs",
+     "peso": 1
+    }
+   ]
+  },
+  {
+   "nombre": "AeroPress Clear",
+   "id": 1235504879,
+   "envio": {
+    "diameter": 0,
+    "height": 0,
+    "length": 0,
+    "weight": 0.6,
+    "width": 0,
+    "format": "box",
+    "required": true
+   },
+   "variantes": []
+  },
+  {
+   "nombre": "Filtros AeroPress",
+   "id": 1235504881,
+   "envio": {
+    "diameter": 0,
+    "height": 0,
+    "length": 0,
+    "weight": 0.1,
+    "width": 0,
+    "format": "box",
+    "required": true
+   },
+   "variantes": []
+  },
+  {
+   "nombre": "Filtros Chemex",
+   "id": 1235504882,
+   "envio": {
+    "diameter": 0,
+    "height": 0,
+    "length": 0,
+    "weight": 0.4,
+    "width": 0,
+    "format": "box",
+    "required": true
+   },
+   "variantes": []
+  },
+  {
+   "nombre": "Filtros V60 100",
+   "id": 1235504884,
+   "envio": {
+    "diameter": 0,
+    "height": 0,
+    "length": 0,
+    "weight": 0.2,
+    "width": 0,
+    "format": "box",
+    "required": true
+   },
+   "variantes": []
+  },
+  {
+   "nombre": "Kit V60 Hario",
+   "id": 1235504888,
+   "envio": {
+    "diameter": 0,
+    "height": 0,
+    "length": 0,
+    "weight": 1.2,
+    "width": 0,
+    "format": "box",
+    "required": true
+   },
+   "variantes": []
+  },
+  {
+   "nombre": "Filtros V60 50",
+   "id": 1235504885,
+   "envio": {
+    "diameter": 0,
+    "height": 0,
+    "length": 0,
+    "weight": 0.1,
+    "width": 0,
+    "format": "box",
+    "required": true
+   },
+   "variantes": []
+  }
+ ]
+}
