@@ -38,3 +38,14 @@ URL de cada uno: `https://assets.jumpseller.com/store/micelio-cafe/themes/996583
 - /accesorios no muestra título visible (igual que las demás categorías: el título queda oculto a la vista y presente para SEO).
 - El producto "Filtros de papel V60 (100 unidades)" muestra una foto de Chemex en la grilla nativa; en el catálogo de /all ambos filtros V60 dicen "Foto pendiente".
 - "Compra por kilo" va al WhatsApp; la bolsa de 1 kg ya existe como formato en 5 cafés (no en Geisha).
+
+## 17-dic ~23:30 · botón "Ver todos los productos" (comentarios del dueño sobre la captura B)
+Pedidos: "agrega un botón interactivo que te derive al link de ver todos los productos, mantén la estética de la página" (junto a "Elige mi café") y "cambia accesorio por producto" (en el enlace de Accesorios).
+- Portada (66931 = `publicado-hero.html`, commit 77c6dae): segundo botón "Ver todos los productos →", borde crema sobre la foto; al pasar el mouse se llena de crema, el texto pasa a verde y la flecha se corre. En celular queda bajo "Elige mi café".
+- Catálogo (18819): el enlace de Accesorios dice "Ver todos los productos →".
+- Los dos llevan a `/all?sorting=position-asc&vista=todos`: el script de la portada, con `vista=todos`, no pone la portada ni los bloques de cafés (marca `mc-accs-on` y `mc-todos-on`) y deja la grilla nativa con los 12 productos, cafés primero, bajo la foto de las bolsas de la categoría.
+- /accesorios sigue existiendo, pero ya no tiene enlaces.
+- CSS: reglas nuevas al final del bloque "CAFÉS PÁGINA 17 dic" (antes de su FIN). Layout 479.745 → 481.015 car.
+- Respaldo: `respaldo-layout-2026-12-17-cafes-boton.txt` (479.745, verificado idéntico). Portada anterior = `publicado-hero.html` del commit 2c60afc. Catálogo anterior: mismo enlace con texto "Ver todos los accesorios" y href "/accesorios".
+- Deshacer: pegar la portada de 2c60afc en 66931; en 18819 volver el enlace; borrar del layout desde `/* 17 dic 23:20` hasta antes del FIN del bloque.
+- Verificado en vivo a 1920 y 390: sin scroll horizontal, los dos botones visibles, la vista de todos los productos sin portada ni bloques de cafés. Captura: `en-vivo-boton-todos-los-productos.jpg`.
