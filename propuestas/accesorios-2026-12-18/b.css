@@ -1,0 +1,24 @@
+/* ACCESORIOS 18 dic · B "Dos mundos": franja verde con título + dos fotos (usa .mc-td__duo/.mc-td__lado ya publicados en TODOS), luego Equipos sobre crema y Filtros sobre verde */
+.mc-ac--b{background:#39433A;color:#F4EFE6}
+.mc-ac--b .mc-ac__cab{padding:clamp(40px,4.4vw,80px) 0 clamp(28px,2.6vw,44px)}
+.mc-ac--b h2.mc-ac__t{color:#F4EFE6}
+.mc-ac__grupo{padding:clamp(56px,5vw,96px) 0;scroll-margin-top:84px}
+.mc-ac__grupo--eq{background:#F4EFE6}
+.mc-ac__grupo--eq .mc-ac__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.mc-ac__grupo--eq .mc-ac__grid .product-block__canvas{aspect-ratio:5/4}
+.mc-ac__grupo--eq .mc-ac__grid .product-block__title{font-size:20px!important}
+.mc-ac__grupo--eq .mc-ac__grid .product-block__price{font-size:18px!important}
+.mc-ac__grupo--fi{background:#39433A}
+.mc-ac__grupo--fi h2.mc-ac__h{color:#F4EFE6}
+.mc-ac__grupo--fi .mc-ac__grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mc-ac__grupo--fi .mc-ac__grid>.product-block{box-shadow:none}
+@media (max-width:991px){.mc-ac__grupo{scroll-margin-top:72px}.mc-ac__grupo--fi .mc-ac__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){
+  .mc-ac--b h2.mc-ac__t{font-size:40px}
+  .mc-ac__grupo{padding:48px 0 56px}
+  .mc-ac__grupo--eq .mc-ac__grid{grid-template-columns:1fr;gap:16px}
+  .mc-ac__grupo--eq .mc-ac__grid .product-block__canvas{aspect-ratio:4/3}
+  .mc-ac__grupo--eq .mc-ac__grid .product-block__title{font-size:17px!important}
+  .mc-ac__grupo--eq .mc-ac__grid .product-block__price{font-size:16px!important}
+  .mc-ac__grupo--fi .mc-ac__grid{gap:12px}
+}
