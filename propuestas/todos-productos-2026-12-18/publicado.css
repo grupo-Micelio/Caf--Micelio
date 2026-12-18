@@ -1,0 +1,98 @@
+/* ===== TODOS LOS PRODUCTOS 18 dic ===== */
+/* /all?sorting=position-asc&vista=todos (html.mc-todos-on, marcado por custom-code-66931): cabecera B "Dos mundos" + catálogo actual (18819) + cierre (55376). */
+/* Vista /all?vista=todos: html.mc-todos-on. Usa el catálogo actual (custom-code-18819): tarjetas de café y de accesorios. */
+html.mc-todos-on #component-custom-code-18819 .mc-formas,
+html.mc-todos-on #component-custom-code-18819 a.mc-accs__todos{display:none!important}
+html.mc-todos-on #component-custom-code-18819 .mc-accs__grid{display:grid!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px!important;overflow:visible!important;padding:0!important;margin:0!important;scroll-snap-type:none!important}
+html.mc-todos-on #component-custom-code-18819 .mc-acc{width:auto!important;min-width:0!important;border-radius:18px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+html.mc-todos-on #component-custom-code-18819 .mc-acc:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(30,38,32,.55)}
+html.mc-todos-on #component-custom-code-18819 .mc-acc__img{aspect-ratio:4/3!important;height:auto!important}
+html.mc-todos-on #component-custom-code-18819 .mc-acc__img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+html.mc-todos-on #component-custom-code-18819 .mc-acc:hover .mc-acc__img img{transform:scale(1.04)}
+html.mc-todos-on #component-custom-code-18819 .mc-acc__n{font:700 16px/1.35 Lato,sans-serif!important;padding:16px 18px 4px!important}
+html.mc-todos-on #component-custom-code-18819 .mc-acc__p{font:700 16px/1.3 Lato,sans-serif!important;padding:0 18px 18px!important}
+html.mc-todos-on #component-custom-code-18819 .mc-acc__sin{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:100%;background:#F4EFE6 var(--mc-td-planta,none) no-repeat right -24px bottom -30px/150px auto;color:#9CA195;font:600 13px Lato,sans-serif}
+@media (max-width:767px){
+  html.mc-todos-on #component-custom-code-18819 .mc-accs__grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  html.mc-todos-on #component-custom-code-18819 .mc-acc__n{font-size:14px!important;padding:12px 12px 2px!important}
+  html.mc-todos-on #component-custom-code-18819 .mc-acc__p{font-size:14px!important;padding:0 12px 14px!important}
+}
+/* textos de la cabecera, misma línea que Inicio, Contacto y la portada de cafés */
+.mc-td__eb{margin:0 0 14px;font:700 12px/1.2 Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.mc-td h2.mc-td__t{margin:0;font:300 clamp(36px,3.4vw,56px)/1.04 Lato,sans-serif;letter-spacing:-.01em;text-transform:none;text-align:left}
+.mc-td h2.mc-td__t b{font-weight:900;color:inherit!important}
+.mc-td a,.mc-td button{-webkit-tap-highlight-color:transparent}
+.mc-td a:focus-visible,.mc-td button:focus-visible{outline:2px solid #A84A35;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){html.mc-todos-on .mc-td *,html.mc-todos-on #component-custom-code-18819 *{transition:none!important;animation:none!important}}
+/* TODOS 18 dic · B "Dos mundos" */
+.mc-td--b{background:#39433A;color:#F4EFE6}
+.mc-td--b .mc-td__cab{padding:clamp(40px,4.4vw,80px) 0 clamp(28px,2.6vw,44px)}
+.mc-td--b .mc-td__eb{color:#C9B98F}
+.mc-td--b h2.mc-td__t{color:#F4EFE6;font-size:clamp(38px,4vw,68px)}
+.mc-td__duo{display:flex;height:clamp(380px,40vw,720px)}
+.mc-td__lado{position:relative;flex:1 1 0;min-width:0;overflow:hidden;display:block;color:#F4EFE6!important;text-decoration:none!important;transition:flex-grow .7s cubic-bezier(.2,.7,.2,1)}
+.mc-td__lado+.mc-td__lado{border-left:2px solid #39433A}
+.mc-td__lado img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.mc-td__lado:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,26,21,0) 38%,rgba(20,26,21,.72) 100%);transition:background .5s}
+.mc-td__lado-tx{position:absolute;z-index:1;left:clamp(22px,3.2vw,64px);right:24px;bottom:clamp(24px,3.2vw,60px);display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.mc-td__lado:first-child .mc-td__lado-tx{left:max(clamp(22px,3.2vw,64px),calc(50vw - 608px))}
+.mc-td__n{font:700 12px/1 Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#E8E0D3}
+.mc-td__lado-t{font:300 clamp(30px,2.8vw,50px)/1.04 Lato,sans-serif;letter-spacing:-.01em}
+.mc-td__lado-t b{font-weight:900}
+.mc-td__ir{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;border:1.5px solid rgba(244,239,230,.85);font:700 15px/1 Lato,sans-serif;transition:background .3s,color .3s,border-color .3s}
+.mc-td__ir span{transition:transform .3s}
+@media (hover:hover) and (min-width:768px){
+  .mc-td__duo:hover .mc-td__lado{flex-grow:.8}
+  .mc-td__duo .mc-td__lado:hover{flex-grow:1.25}
+  .mc-td__lado:hover img{transform:scale(1.07)}
+  .mc-td__lado:hover .mc-td__ir{background:#F4EFE6;color:#39433A;border-color:#F4EFE6}
+  .mc-td__lado:hover .mc-td__ir span{transform:translateX(4px)}
+}
+.mc-td__lado:focus-visible{outline:3px solid #A84A35;outline-offset:-3px}
+html.mc-td-b #component-custom-code-18819 .mc-cat,html.mc-td-b #component-custom-code-18819 .mc-accs{scroll-margin-top:84px}
+/* accesorios en verde oscuro: el cambio de fondo marca el paso de cafés a accesorios */
+html.mc-td-b #component-custom-code-18819 .mc-accs{background:#39433A;padding:clamp(64px,5vw,96px) 0}
+html.mc-td-b #component-custom-code-18819 .mc-accs .mc-eyebrow{color:#C9B98F}
+html.mc-td-b #component-custom-code-18819 .mc-accs .mc-cat__head h2{color:#F4EFE6;font-size:clamp(32px,2.6vw,44px)}
+html.mc-td-b #component-custom-code-18819 .mc-acc{border-color:transparent}
+@media (max-width:991px){html.mc-td-b #component-custom-code-18819 .mc-cat,html.mc-td-b #component-custom-code-18819 .mc-accs{scroll-margin-top:72px}}
+@media (max-width:767px){
+  .mc-td--b h2.mc-td__t{font-size:40px}
+  .mc-td__duo{flex-direction:column;height:auto}
+  .mc-td__lado{height:62vw;min-height:230px;max-height:340px}
+  .mc-td__lado:after{background:linear-gradient(90deg,rgba(20,26,21,.7) 0%,rgba(20,26,21,.25) 60%,rgba(20,26,21,0) 100%),linear-gradient(0deg,rgba(20,26,21,.5) 0%,rgba(20,26,21,0) 60%)}
+  .mc-td__lado:first-child .mc-td__lado-tx{left:20px}
+  .mc-td__lado+.mc-td__lado{border-left:0;border-top:2px solid #39433A}
+  .mc-td__lado-t{font-size:30px}
+  .mc-td__lado-tx{gap:10px}
+  .mc-td__ir{height:42px;padding:0 18px;font-size:14px}
+}
+.mc-td__n:has(span:empty){visibility:hidden}
+/* ===== FIN TODOS LOS PRODUCTOS 18 dic ===== */
+/* ===== MENÚ PRODUCTO 18 dic ===== */
+/* Desplegable nativo de Beer (flyout) bajo PRODUCTO: Cafés, Accesorios, Ver todos los productos. Se oculta el "Ver todo" automático del tema. */
+.header-flyout__item:has(>.header-flyout__link--last),.header-flyout__link--last,
+.sidebar-accordion__item:has(>.sidebar-accordion__button--last),.sidebar-accordion__button--last{display:none!important}
+/* celular (tarjeta del menú ≡): PRODUCTO lleva la bolsa como los demás ítems; los subítems van sin ícono, solo texto y flecha */
+#mobile-menu .sidebar-accordion__body .mc-mm-ic{display:none!important}
+#mobile-menu .sidebar-accordion__item--level1>button.sidebar-accordion__button:before{content:"";flex:0 0 22px;width:22px;height:22px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8h12l-1 11H7L6 8z'/%3E%3Cpath d='M9 8a3 3 0 0 1 6 0'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8h12l-1 11H7L6 8z'/%3E%3Cpath d='M9 8a3 3 0 0 1 6 0'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (min-width:992px){
+  .header-nav__item.dropdown{position:relative}
+  .header-nav__item.dropdown .header-nav__caret{font-size:11px;margin-left:4px;opacity:.7;transition:transform .25s}
+  .header-nav__item.dropdown:hover .header-nav__caret,.header-nav__item.dropdown:focus-within .header-nav__caret{transform:rotate(180deg)}
+  .header-nav__item.dropdown>.header-flyout{top:calc(100% + 30px)!important;left:50%!important;right:auto!important;width:250px;min-width:0;margin:0 0 0 -125px!important;padding:8px!important;background:#F4EFE6!important;border:0!important;border-radius:16px!important;box-shadow:0 24px 48px -18px rgba(20,26,21,.5)!important;overflow:visible!important;animation:mcFly .22s ease both}
+  /* el puente de hover de Beer (a::after) se pintaba blanco al bajar la tarjeta */
+  .header-nav__item.dropdown>a:after{background:transparent!important}
+  .header-nav__item.dropdown>.header-flyout:before{content:"";position:absolute;left:0;right:0;top:-32px;height:32px}
+  .header-nav__item.dropdown:focus-within>.header-flyout{display:block;visibility:visible}
+  .header-flyout__item{border:0!important;position:relative;z-index:1}
+  .header-flyout__link{display:flex!important;align-items:center;gap:8px;padding:12px 16px!important;border-radius:10px;color:#39433A!important;font:700 15px/1.2 Lato,sans-serif!important;letter-spacing:0;text-transform:none!important;white-space:nowrap;background:transparent;transition:background .2s,color .2s}
+  .header-nav__item.dropdown .header-flyout .header-flyout__link:hover,.header-nav__item.dropdown .header-flyout .header-flyout__link:focus-visible{background:rgba(57,67,58,.08)!important;color:#A84A35!important}
+  .header-flyout__link span{color:inherit!important}
+  .header-flyout__item:has(>a[href*="vista=todos"]){margin-top:6px;padding-top:6px;border-top:1px solid rgba(57,67,58,.14)!important}
+  .header-flyout__item:has(>a[href*="vista=todos"]) .header-flyout__link:after{content:"\2192";margin-left:auto;transition:transform .2s}
+  .header-flyout__item:has(>a[href*="vista=todos"]) .header-flyout__link:hover:after{transform:translateX(3px)}
+}
+@keyframes mcFly{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){.header-nav__item.dropdown>.header-flyout{animation:none}.header-nav__item.dropdown .header-nav__caret{transition:none}}
+/* ===== FIN MENÚ PRODUCTO 18 dic ===== */
