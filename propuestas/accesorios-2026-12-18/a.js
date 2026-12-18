@@ -13,4 +13,6 @@
     var top=bar.getBoundingClientRect().top+window.pageYOffset-(parseInt(getComputedStyle(bar).top,10)||84);
     if(window.pageYOffset>top+2)window.scrollTo({top:top,behavior:'smooth'});
   });
+  function mcSizes(){arts.forEach(function(a){var i=a.querySelector('img[srcset]');if(i)i.sizes=Math.ceil(i.parentNode.getBoundingClientRect().width*1.34)+'px';});}
+  requestAnimationFrame(mcSizes);
 })();
