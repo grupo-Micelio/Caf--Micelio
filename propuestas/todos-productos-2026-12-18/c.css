@@ -21,7 +21,7 @@
 html.mc-td-c #component-custom-code-18819 .mc-accs>.mc-cat__wrap>.mc-cat__head{display:none}
 html.mc-td-c #component-custom-code-18819 .mc-accs{padding-top:clamp(40px,4vw,64px)}
 html.mc-td-c #component-custom-code-18819 .mc-cat,html.mc-td-c .mc-td__franja{scroll-margin-top:84px}
-@media (max-width:991px){html.mc-td-c #component-custom-code-18819 .mc-cat,html.mc-td-c .mc-td__franja{scroll-margin-top:70px}}
+@media (max-width:991px){html.mc-td-c #component-custom-code-18819 .mc-cat,html.mc-td-c .mc-td__franja{scroll-margin-top:72px}}
 @media (max-width:767px){
   .mc-td--c{min-height:min(118vw,560px)}
   .mc-td__franja{min-height:min(96vw,440px)}

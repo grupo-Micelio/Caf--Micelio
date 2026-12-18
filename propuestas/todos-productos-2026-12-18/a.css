@@ -2,7 +2,7 @@
 .mc-td--a{background:#F4EFE6;padding:clamp(40px,4vw,72px) 0 clamp(28px,3vw,48px)}
 .mc-td--a .mc-td__in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:clamp(28px,4vw,72px)}
 .mc-td--a .mc-td__eb{color:#667667}
-.mc-td--a h2.mc-td__t{color:#39433A}
+.mc-td--a h2.mc-td__t{color:#39433A;font-size:clamp(40px,4vw,72px)}
 .mc-td--a .mc-td__foto{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 30px 60px -40px rgba(30,38,32,.6)}
 .mc-td--a .mc-td__foto img{width:100%;height:100%;object-fit:cover;display:block}
 .mc-td__barra{position:sticky;top:84px;z-index:20;background:rgba(244,239,230,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(57,67,58,.08)}
@@ -16,7 +16,9 @@ html.mc-td-a #component-custom-code-18819 .mc-td-off{display:none!important}
 html.mc-td-a #component-custom-code-18819 .mc-td-in{animation:mcTdIn .45s ease both}
 @keyframes mcTdIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 html.mc-td-a #component-custom-code-18819 .mc-cat{padding-top:56px!important}
-@media (max-width:991px){.mc-td__barra{top:var(--mc-td-top-m,70px)}}
+/* Beer deja .main-container con overflow-x:hidden y eso anula sticky: clip recorta igual sin crear scroll */
+@supports (overflow:clip){html.mc-td-a .main-container{overflow-x:clip!important;overflow-y:visible!important}}
+@media (max-width:991px){.mc-td__barra{top:var(--mc-td-top-m,72px)}}
 @media (max-width:767px){
   .mc-td--a .mc-td__in{grid-template-columns:1fr;gap:22px}
   .mc-td--a .mc-td__foto{order:-1;aspect-ratio:4/3;border-radius:18px}
