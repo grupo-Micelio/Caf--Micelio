@@ -26,5 +26,8 @@ Pedido del dueño (18-dic 09:32): la vista "ver todos los productos" no estaba a
 - Desplegable web al pasar el mouse y acordeón del celular.
 - No probado: teléfono real, reducir movimiento.
 
+## Ajuste 18-dic ~10:05 (pedido del dueño: "saca ese texto superior", "este igual")
+- Ocultos por CSS el sobretítulo "Tienda Micelio" y los contadores "6 cafés / 6 accesorios" de las fotos (`.mc-td--b .mc-td__eb,.mc-td--b .mc-td__n{display:none!important}`, en el bloque TODOS LOS PRODUCTOS). Layout 492.253 → 492.430 car. Deshacer: borrar esa línea.
+
 ## Pendiente del dueño
 - Fotos de los dos Filtros V60 (siguen "Foto pendiente").

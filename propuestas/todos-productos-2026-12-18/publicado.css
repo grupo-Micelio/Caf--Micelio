@@ -69,6 +69,8 @@ html.mc-td-b #component-custom-code-18819 .mc-acc{border-color:transparent}
   .mc-td__ir{height:42px;padding:0 18px;font-size:14px}
 }
 .mc-td__n:has(span:empty){visibility:hidden}
+/* 18 dic 10:05 · a pedido: sin "Tienda Micelio" sobre el título ni "6 cafés / 6 accesorios" sobre las fotos */
+.mc-td--b .mc-td__eb,.mc-td--b .mc-td__n{display:none!important}
 /* ===== FIN TODOS LOS PRODUCTOS 18 dic ===== */
 /* ===== MENÚ PRODUCTO 18 dic ===== */
 /* Desplegable nativo de Beer (flyout) bajo PRODUCTO: Cafés, Accesorios, Ver todos los productos. Se oculta el "Ver todo" automático del tema. */
