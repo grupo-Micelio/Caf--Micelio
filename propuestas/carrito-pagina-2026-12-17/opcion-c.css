@@ -3,20 +3,21 @@ html.mc-cpC,html.mc-cpC body{background:#EEF0EC!important}
 .mc-cpC main.cart-page{max-width:680px;margin:0 auto;padding:0 20px 80px;font-family:Lato,sans-serif;color:#39433A}
 .mc-cpC .cart-page__container{display:block!important;margin:0!important}
 .mc-cpC .cart-page__content,.mc-cpC .cart-summary{width:auto!important;max-width:none!important;flex:none!important;padding:0!important;background:none!important;min-height:0!important}
-.mc-cpC .cart-header{padding:34px 0 0;text-align:center;border:0;align-items:center!important}
+.mc-cpC .cart-header{padding:34px 0 24px;text-align:center;border:0;align-items:center!important}
 .mc-cpC .cart-header__logo{height:38px!important;width:auto}
 .mc-cpC .cart-header__menu{display:none!important}
-.mc-cpC .cart-page__header{display:flex;flex-direction:column;align-items:center;gap:8px;margin:30px 0 22px;border:0;padding:0}
+.mc-cpC .cart-page__header{display:flex;gap:8px;border:0}
 .mc-cpC .cart-page__title{font:300 36px/1.05 Lato,sans-serif;color:#39433A;margin:0}
 .mc-cpC .cart-page__title b{font-weight:900}
 .mc-cpC .cart-page__clear-cart{font:400 12.5px Lato,sans-serif;color:#9CA195;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;order:2}
 .mc-cpC .cart-area__content{background:#fff;border-radius:24px 24px!important 0 0;padding:6px 26px 0;box-shadow:0 1px 2px rgba(57,67,58,.05)}
-.mc-cpC .cart-area__content .cart-page__header{margin:0;padding:0;height:0;overflow:visible}
+.mc-cpC .cart-area__content .cart-page__header{flex-direction:row;justify-content:space-between;align-items:baseline;margin:20px 0 2px;padding:0 0 14px;border-bottom:1px solid #E3E6DF!important}
+.mc-cpC .cart-area__content .cart-page__title{font-size:26px}
 .mc-cpC .cart-products{display:block!important;margin:0!important}
 .mc-cpC .store-product{width:100%!important;max-width:none!important;padding:0!important;margin:0!important;border-bottom:1px dashed #D6DAD2}
 .mc-cpC .store-product:last-child{border-bottom:0}
 .mc-cpC .store-product__wrapper{display:grid!important;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;background:none;border:0!important;padding:18px 0;box-shadow:none}
-.mc-cpC .store-product__anchor{width:64px;height:80px;border-radius:10px!important;background:#EEF0EC;overflow:hidden;display:block}
+.mc-cpC .store-product__anchor{width:64px!important;height:80px!important;min-width:0!important;flex:none!important;margin:0!important;border-radius:10px!important;background:#EEF0EC;overflow:hidden;display:block}
 .mc-cpC .store-product__image{width:100%!important;height:100%!important;object-fit:contain;padding:5px}
 .mc-cpC .store-product__info{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"data price" "opts acts";gap:4px 14px;align-items:center;padding:0!important}
 .mc-cpC .store-product__data{grid-area:data}
@@ -49,7 +50,10 @@ html.mc-cpC,html.mc-cpC body{background:#EEF0EC!important}
 .mc-cpC .mc-cp-envio summary::after{content:"+";font-weight:400;color:#667667}
 .mc-cpC .mc-cp-envio select{border-radius:12px!important;border:1px solid #D6DAD2;height:42px}
 .mc-cpC #estimate_shipping_button{border-radius:999px!important;border:1px solid #39433A;background:#fff;color:#39433A;height:42px;margin-top:12px}
-.mc-cpC #component-cart-cross-selling-1{margin-top:32px}
+.mc-cpC #component-cart-cross-selling-1{margin:0!important}
+.mc-cpC .cart-summary{margin-top:-1px!important}
+.mc-cpC .cart-area__content{padding-bottom:0!important;margin-bottom:0!important}
+.mc-cpC .cart-page__content>*{margin-bottom:0!important}
 .mc-cp-barra{display:none}
 @media (max-width:767px){
  .mc-cpC main.cart-page{padding:0 12px 60px}
@@ -57,7 +61,7 @@ html.mc-cpC,html.mc-cpC body{background:#EEF0EC!important}
  .mc-cpC .cart-summary__wrapper{padding:4px 16px 22px;border-radius:0 0 20px 20px}
  .mc-cpC .cart-page__title{font-size:30px}
  .mc-cpC .store-product__wrapper{grid-template-columns:56px minmax(0,1fr);gap:12px;padding:14px 0}
- .mc-cpC .store-product__anchor{width:56px;height:70px}
+ .mc-cpC .store-product__anchor{width:56px!important;height:70px!important}
  .mc-cpC .store-product__info{grid-template-areas:"data price" "opts opts" "acts acts"}
  .mc-cpC .store-product__actions{justify-content:flex-start;margin-top:4px}
 }
