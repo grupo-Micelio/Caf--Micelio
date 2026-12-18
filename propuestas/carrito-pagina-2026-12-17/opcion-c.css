@@ -1,0 +1,64 @@
+/* ===== CARRITO PÁGINA 17 dic · OPCIÓN C "Una sola columna" (propuesta) ===== */
+html.mc-cpC,html.mc-cpC body{background:#EEF0EC!important}
+.mc-cpC main.cart-page{max-width:680px;margin:0 auto;padding:0 20px 80px;font-family:Lato,sans-serif;color:#39433A}
+.mc-cpC .cart-page__container{display:block!important;margin:0!important}
+.mc-cpC .cart-page__content,.mc-cpC .cart-summary{width:auto!important;max-width:none!important;flex:none!important;padding:0!important;background:none!important;min-height:0!important}
+.mc-cpC .cart-header{padding:34px 0 0;text-align:center;border:0}
+.mc-cpC .cart-header__logo{height:38px!important;width:auto}
+.mc-cpC .cart-header__menu{display:none!important}
+.mc-cpC .cart-page__header{display:flex;flex-direction:column;align-items:center;gap:8px;margin:30px 0 22px;border:0;padding:0}
+.mc-cpC .cart-page__title{font:300 36px/1.05 Lato,sans-serif;color:#39433A;margin:0}
+.mc-cpC .cart-page__title b{font-weight:900}
+.mc-cpC .cart-page__clear-cart{font:400 12.5px Lato,sans-serif;color:#9CA195;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;order:2}
+.mc-cpC .cart-area__content{background:#fff;border-radius:24px 24px 0 0;padding:6px 26px 0;box-shadow:0 1px 2px rgba(57,67,58,.05)}
+.mc-cpC .cart-area__content .cart-page__header{margin:0;padding:0;height:0;overflow:visible}
+.mc-cpC .cart-products{display:block!important;margin:0!important}
+.mc-cpC .store-product{width:100%!important;max-width:none!important;padding:0!important;margin:0!important;border-bottom:1px dashed #D6DAD2}
+.mc-cpC .store-product:last-child{border-bottom:0}
+.mc-cpC .store-product__wrapper{display:grid!important;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;background:none;border:0!important;padding:18px 0;box-shadow:none}
+.mc-cpC .store-product__anchor{width:64px;height:80px;border-radius:10px;background:#EEF0EC;overflow:hidden;display:block}
+.mc-cpC .store-product__image{width:100%!important;height:100%!important;object-fit:contain;padding:5px}
+.mc-cpC .store-product__info{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"data price" "opts acts";gap:4px 14px;align-items:center;padding:0!important}
+.mc-cpC .store-product__data{grid-area:data}
+.mc-cpC .store-product__attributes{display:none!important}
+.mc-cpC .store-product__name{font:800 16.5px/1.2 Lato,sans-serif;margin:0;color:#39433A}
+.mc-cpC .store-product__pricing{grid-area:price;display:flex!important;justify-content:flex-end;align-items:baseline;gap:4px}
+.mc-cpC .store-product__price{font:800 16px Lato,sans-serif;color:#39433A}
+.mc-cpC .store-product__price--qty{font:500 12px Lato,sans-serif;color:#9CA195}
+.mc-cpC .store-product__options{grid-area:opts;display:block!important;font:400 13px Lato,sans-serif;color:#667667}
+.mc-cpC .store-product__option{display:inline}
+.mc-cpC .store-product__option+.store-product__option::before{content:" · "}
+.mc-cpC .store-product__actions{grid-area:acts;display:flex!important;align-items:center;gap:12px;justify-content:flex-end}
+.mc-cpC .store-product__quantity{display:inline-flex!important;align-items:center;border:1px solid #E3E6DF;border-radius:999px;height:34px;padding:0 2px}
+.mc-cpC .store-product__handler{width:28px;height:28px;border:0!important;background:none!important;color:#515E52!important;display:grid;place-items:center;padding:0}
+.mc-cpC .store-product__handler i{font-size:18px}
+.mc-cpC .store-product__input{width:26px!important;text-align:center;border:0!important;font:800 14px Lato,sans-serif!important;background:none!important;padding:0}
+.mc-cpC .store-product__delete{font-size:0!important;width:30px;height:30px;border:0!important;background:none!important;color:#9CA195!important;padding:0;position:relative}
+.mc-cpC .store-product__delete::before{content:"×";font:300 24px/30px Lato,sans-serif}
+.mc-cpC .cart-summary__wrapper{background:#fff;border-radius:0 0 24px 24px;padding:6px 26px 26px;border-top:2px solid #39433A;box-shadow:0 18px 40px -26px rgba(57,67,58,.35);display:flex;flex-direction:column}
+.mc-cpC .cart-summary__block{order:2;margin:0;padding:0;border:0;background:none}
+.mc-cpC .store-totals__content{display:flex;flex-direction:column;gap:10px;padding-top:16px}
+.mc-cpC .store-totals__content>.d-flex{font:400 15px Lato,sans-serif;color:#515E52}
+.mc-cpC .store-totals__content>.d-flex:last-of-type{font-weight:900;font-size:21px;color:#39433A;padding-top:8px}
+.mc-cpC .store-totals__content .store-totals__price{font-weight:inherit;font-size:inherit;color:inherit}
+.mc-cpC .mc-cp-nota{font:400 12.5px/1.5 Lato,sans-serif;color:#667667;margin:-4px 0 0}
+.mc-cpC .store-totals__button{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;border-radius:999px!important;background:#A84A35!important;border:0!important;color:#fff!important;font:800 16px Lato,sans-serif!important;text-transform:none!important;letter-spacing:0!important;margin-top:20px}
+.mc-cpC .store-totals__link{display:block;text-align:center;font:400 13.5px Lato,sans-serif;color:#515E52;margin-top:12px;text-decoration:underline;text-underline-offset:3px}
+.mc-cpC .mc-cp-envio{margin-top:16px;padding-top:12px;border-top:1px solid #E3E6DF}
+.mc-cpC .mc-cp-envio summary{cursor:pointer;font:700 14px Lato,sans-serif;color:#39433A;list-style:none;display:flex;justify-content:space-between}
+.mc-cpC .mc-cp-envio summary::after{content:"+";font-weight:400;color:#667667}
+.mc-cpC .mc-cp-envio select{border-radius:12px;border:1px solid #D6DAD2;height:42px}
+.mc-cpC #estimate_shipping_button{border-radius:999px;border:1px solid #39433A;background:#fff;color:#39433A;height:42px;margin-top:12px}
+.mc-cpC #component-cart-cross-selling-1{margin-top:32px}
+.mc-cp-barra{display:none}
+@media (max-width:767px){
+ .mc-cpC main.cart-page{padding:0 12px 60px}
+ .mc-cpC .cart-area__content{padding:4px 16px 0;border-radius:20px 20px 0 0}
+ .mc-cpC .cart-summary__wrapper{padding:4px 16px 22px;border-radius:0 0 20px 20px}
+ .mc-cpC .cart-page__title{font-size:30px}
+ .mc-cpC .store-product__wrapper{grid-template-columns:56px minmax(0,1fr);gap:12px;padding:14px 0}
+ .mc-cpC .store-product__anchor{width:56px;height:70px}
+ .mc-cpC .store-product__info{grid-template-areas:"data price" "opts opts" "acts acts"}
+ .mc-cpC .store-product__actions{justify-content:flex-start;margin-top:4px}
+}
+/* ===== FIN CARRITO PÁGINA 17 dic · OPCIÓN C ===== */

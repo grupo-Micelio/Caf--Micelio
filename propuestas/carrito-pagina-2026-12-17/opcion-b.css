@@ -1,0 +1,5 @@
+/* ===== CARRITO PÁGINA 17 dic · OPCIÓN B (propuesta) ===== */
+html.mc-cpB,html.mc-cpB body{background:#39433A!important}
+.mc-cpB main.cart-page .cart-page__container{visibility:hidden}
+.mc-cpB main.cart-page::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#515E52 0,#39433A 70%)}
+/* ===== FIN CARRITO PÁGINA 17 dic · OPCIÓN B ===== */
