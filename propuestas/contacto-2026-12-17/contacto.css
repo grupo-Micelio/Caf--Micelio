@@ -103,6 +103,7 @@
   .mc-cx2__circ b{font-size:13px}
   .mc-cx2__circ small{font-size:11.5px}
   .mc-cx2__extra{width:100%;min-height:180px;margin-top:14px}
+  .mc-cx2--a .mc-cx2__extra{min-height:175px}
   .mc-cx2--a .mc-cx2__dib img:nth-child(1){height:104px}
   .mc-cx2--a .mc-cx2__dib img:nth-child(2){height:140px}
   .mc-cx2--a .mc-cx2__dib img:nth-child(3){height:110px}

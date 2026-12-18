@@ -19,7 +19,7 @@ def boton(href, icon, b, small, nueva=True):
 BOTONES = "\n        ".join([
     boton(IG, "ig", "Instagram", "Síguenos"),
     boton(WA, "wa", "WhatsApp", "Escríbenos"),
-    boton(AG, "ag", "Agenda tu reunión", "Por videollamada"),
+    boton(AG, "ag", "Agenda tu reunión", "Videollamada"),
     boton(MAPA, "pin", "Cómo llegar", "Puerto Varas"),
 ])
 ALT = "Fachada azul de Micelio Café en Puerto Varas al atardecer, con el letrero iluminado"
