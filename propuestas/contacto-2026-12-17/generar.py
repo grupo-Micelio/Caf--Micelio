@@ -15,7 +15,7 @@ ICON = {
 }
 def boton(href, icon, b, small, nueva=True):
     t = ' target="_blank" rel="noopener"' if nueva else ''
-    return f'<a class="mc-cx2__circ" href="{href}"{t}><span class="mc-cx2__o">{ICON[icon]}</span><b>{b}</b><small>{small}</small></a>'
+    return f'<a class="mc-cx2__circ" href="{href}"{t}><span class="mc-cx2__o">{ICON[icon]}</span><b>{b}</b></a>'  # sin subtextos (pedido del dueño 17-dic 22:19)
 BOTONES = "\n        ".join([
     boton(IG, "ig", "Instagram", "Síguenos"),
     boton(WA, "wa", "WhatsApp", "Escríbenos"),
@@ -25,8 +25,8 @@ BOTONES = "\n        ".join([
 ALT = "Fachada azul de Micelio Café en Puerto Varas al atardecer, con el letrero iluminado"
 def foto(op):
     if op == "c":
-        return (f'<picture><source media="(max-width:991px)" srcset="@A@mc-ct-casa.webp">'
-                f'<img src="@A@mc-ct-casa-h.webp" alt="{ALT}" width="2000" height="1125" fetchpriority="high"></picture>')
+        return (f'<picture><source media="(max-width:991px)" srcset="@A@mc-ct-casa-c.webp">'
+                f'<img src="@A@mc-ct-casa-c-h.webp" alt="{ALT}" width="2336" height="1314" fetchpriority="high"></picture>')
     return (f'<picture><source media="(max-width:991px)" srcset="@A@mc-ct-casa-m.webp">'
             f'<img src="@A@mc-ct-casa.webp" alt="{ALT}" width="1080" height="1350" fetchpriority="high"></picture>')
 EXTRA = {
@@ -66,4 +66,12 @@ for op in "abc":
 {CIERRE}
 '''
     open(os.path.join(D, f"opcion-{op}.html"), "w").write(html)
+# Versión publicada (opción C, elegida por el dueño 17-dic 22:19): envoltorio .mc-ct, sin capa de red, activos del tema
+TEMA = "https://assets.jumpseller.com/store/micelio-cafe/themes/996583/"
+c = open(os.path.join(D, "opcion-c.html")).read()
+c = c.replace('      <div class="mc-cx2__svg" aria-hidden="true"></div>\n', '').replace('      \n    </div>', '    </div>')
+c = c.replace("@A@", TEMA)
+cab, cuerpo = c.split("\n", 1)
+c = cab.replace("opción C · Casa azul de borde a borde", "PUBLICADO opción C · Casa azul de borde a borde").replace("CSS en contacto.css, script en contacto.js.", "CSS: bloque \"CONTACTO 17 dic\" en layout.liquid; script micelio-contacto-js.") + '\n<div class="mc-ct">\n' + cuerpo.rstrip() + '\n</div>\n'
+open(os.path.join(D, "publicado-c.html"), "w").write(c)
 print("ok")
