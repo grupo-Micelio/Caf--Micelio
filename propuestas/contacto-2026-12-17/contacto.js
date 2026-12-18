@@ -15,11 +15,11 @@
 
   /* A: hifas que nacen del borde inferior y de los lados y se detienen al llegar a cada dibujo */
   function dibujaA(W,H,movil){
-    var r=rng(7), out='', n=0, max=movil?46:80, paso=movil?18:24;
+    var r=rng(7), out='', n=0, max=movil?60:110, paso=movil?18:24;
     var dib=[].map.call(S.querySelectorAll('.mc-cx2__dib img'),function(i){var b=rel(i);return {cx:b.cx,cy:b.cy+b.h*.08,rx:b.w*.5+10,ry:b.h*.5+8}});
     if(!dib.length) return '';
-    var techo=rel(S.querySelector('.mc-cx2__circs')); var yMin=techo.y+techo.h+14;
-    function choca(x,y){for(var i=0;i<dib.length;i++){var a=(x-dib[i].cx)/dib[i].rx,b=(y-dib[i].cy)/dib[i].ry;if(a*a+b*b<1) return true}return y<yMin}
+    var techo=rel(S.querySelector('.mc-cx2__circs')); var yMin=techo.y+techo.h+6;
+    function choca(x,y){for(var i=0;i<dib.length;i++){var a=(x-dib[i].cx)/dib[i].rx,b=(y-dib[i].cy)/dib[i].ry;if(a*a+b*b<1) return true}return false}
     function cerca(x,y){var m=dib[0],dm=1e9;dib.forEach(function(d){var q=(d.cx-x)*(d.cx-x)+(d.cy-y)*(d.cy-y);if(q<dm){dm=q;m=d}});return m}
     function crece(x,y,ang,prof,d){
       if(n>=max) return; n++;
@@ -29,17 +29,18 @@
         ang+=(r()-.5)*1.1+dif*(prof?.12:.2);
         var l=paso*(.6+r()*.8); x+=Math.cos(ang)*l; y+=Math.sin(ang)*l; largo+=l;
         if(choca(x,y)){toco=true;break}
-        if(x<-30||x>W+30||y>H+30) break;
+        if(x<-30||x>W+30||y>H+30||y<yMin-34) break;
         pts.push([x,y]);
         if(prof<2&&r()<.3) crece(x,y,ang+(r()<.5?-1:1)*(.6+r()*.7),prof+1,d+largo/220);
       }
       if(pts.length<2) return;
-      var t=Math.max(.5,largo/200), g=[1.6,1.1,.8][prof]*(movil?.8:1), op=[.7,.55,.45][prof], f=pts[pts.length-1];
+      var t=Math.max(.5,largo/200), g=[1.7,1.2,.9][prof]*(movil?.8:1), op=[.8,.65,.5][prof], f=pts[pts.length-1];
       out+=linea(curva(pts),g,op,d,t);
       if(prof<1) out+=linea(curva(pts),(g+1).toFixed(1),1,d+t+r()*2.5,3+r()*3,'mc-pulso');
       out+=nodo(f[0],f[1],toco?(movil?2.4:3):(movil?1.6:2),d+t);
     }
     var k=movil?5:7, i;
+    [].forEach.call(S.querySelectorAll('.mc-cx2__circ'),function(a,ix){var b=rel(a);crece(b.cx+(r()-.5)*10,b.y+b.h+8,Math.PI/2+(r()-.5)*.4,0,.1+ix*.1)});
     for(i=0;i<k;i++) crece(W*(i+.5)/k+(r()-.5)*30,H+16,-Math.PI/2+(r()-.5)*.5,0,i*.08);
     for(i=0;i<(movil?1:2);i++){crece(-16,yMin+(H-yMin)*(.35+i*.35),0,0,.2+i*.1);crece(W+16,yMin+(H-yMin)*(.35+i*.35),Math.PI,0,.25+i*.1)}
     return out;
@@ -50,7 +51,7 @@
     var r=rng(19), out='', taza=S.querySelector('.mc-cx2__taza'); if(!taza) return '';
     var tz=rel(taza), os=S.querySelectorAll('.mc-cx2__o');
     [].forEach.call(os,function(o,idx){
-      var a=rel(o), x0=a.cx, y0=a.y+a.h+4, ang0=Math.atan2(tz.cy-y0,tz.cx-x0);
+      var a=rel(o), lab=rel(o.parentNode), x0=a.cx, y0=lab.y+lab.h+8, ang0=Math.atan2(tz.cy-y0,tz.cx-x0);
       var x1=tz.cx+Math.cos(Math.PI+ang0)*0, y1=tz.y+2, n=movil?7:9, pts=[[x0,y0]];
       x1=tz.cx+(x0-tz.cx)*.16; y1=tz.cy-Math.sqrt(Math.max(0,tz.w*tz.w/4-(x1-tz.cx)*(x1-tz.cx)))+2;
       for(var i=1;i<n;i++){

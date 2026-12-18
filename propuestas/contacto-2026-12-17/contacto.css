@@ -10,7 +10,7 @@
 .mc-cx2__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;display:block;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
 .mc-cx2__txt{position:relative;display:flex;flex-direction:column;padding:clamp(36px,4.4vw,64px) clamp(28px,4vw,60px) clamp(32px,3.6vw,52px);isolation:isolate}
 .mc-cx2 .mc-cx2__t{margin:0;font:700 28px/1.2 Lato,sans-serif;color:var(--v);letter-spacing:0;text-transform:none}
-.mc-cx2 .mc-cx2__sub{margin:10px 0 0;font:400 16px/1.5 Lato,sans-serif;color:var(--s);max-width:34ch}
+.mc-cx2 .mc-cx2__sub{margin:10px 0 0;font:400 16px/1.5 Lato,sans-serif;color:var(--s)}
 /* Botones redondos (mismo dibujo que .mc-vis__circ de Inicio) */
 .mc-cx2__circs{position:relative;z-index:2;display:flex;justify-content:space-between;gap:8px;margin:34px 0 0}
 .mc-cx2 a.mc-cx2__circ{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1 1 0;min-width:0;padding:0;margin:0;border:0;background:none;color:var(--v);text-align:center;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
@@ -27,15 +27,16 @@
 .mc-cx2__extra{position:relative;flex:1 1 auto;min-height:230px;margin-top:20px}
 .mc-cx2__svg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:visible}
 .mc-cx2__svg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.mc-cx2__svg path{fill:none;stroke:var(--n);stroke-linecap:round;stroke-linejoin:round}
-.mc-cx2__svg circle{fill:var(--n)}
+.mc-cx2__svg path{fill:none;stroke:#8A9184;stroke-linecap:round;stroke-linejoin:round}
+.mc-cx2__svg circle{fill:#8A9184}
 
 /* ---------- A · Dibujos y red ---------- */
-.mc-cx2--a .mc-cx2__dib{position:absolute;left:0;right:0;bottom:-6px;z-index:1;display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,2vw,30px);pointer-events:none}
-.mc-cx2--a .mc-cx2__dib img{display:block;width:auto;max-width:34%;object-fit:contain;transform-origin:50% 100%}
-.mc-cx2--a .mc-cx2__dib img:nth-child(1){height:150px}
-.mc-cx2--a .mc-cx2__dib img:nth-child(2){height:205px}
-.mc-cx2--a .mc-cx2__dib img:nth-child(3){height:160px}
+.mc-cx2--a .mc-cx2__extra{min-height:270px}
+.mc-cx2--a .mc-cx2__dib{position:absolute;left:-12px;right:-12px;bottom:-10px;z-index:1;display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,2vw,30px);pointer-events:none}
+.mc-cx2--a .mc-cx2__dib img{display:block;width:auto;max-width:36%;object-fit:contain;transform-origin:50% 100%}
+.mc-cx2--a .mc-cx2__dib img:nth-child(1){height:175px}
+.mc-cx2--a .mc-cx2__dib img:nth-child(2){height:235px}
+.mc-cx2--a .mc-cx2__dib img:nth-child(3){height:185px}
 
 /* ---------- B · La red une los botones con una taza ---------- */
 .mc-cx2--b .mc-cx2__extra{min-height:250px}
@@ -47,9 +48,9 @@
 
 /* ---------- C · Casa azul de borde a borde ---------- */
 .mc-cx2--c .mc-cx2__card{display:block;min-height:0;background:none;border:0;border-radius:0;overflow:visible;box-shadow:none}
-.mc-cx2--c .mc-cx2__foto{aspect-ratio:21/9;max-height:620px;min-height:0;width:100%;border-radius:20px}
-.mc-cx2--c .mc-cx2__foto img{object-position:50% 52%}
-.mc-cx2--c .mc-cx2__txt{width:min(980px,calc(100% - 64px));margin:-132px auto 0;align-items:center;text-align:center;background:var(--cr);border:1px solid var(--b);border-radius:20px;
+.mc-cx2--c .mc-cx2__foto{aspect-ratio:2/1;max-height:640px;min-height:0;width:100%;border-radius:20px}
+.mc-cx2--c .mc-cx2__foto img{object-position:50% 46%}
+.mc-cx2--c .mc-cx2__txt{width:min(980px,calc(100% - 64px));margin:-88px auto 0;align-items:center;text-align:center;background:var(--cr);border:1px solid var(--b);border-radius:20px;
   padding:40px clamp(28px,4vw,64px) 38px;box-shadow:0 30px 60px -38px rgba(57,67,58,.5)}
 .mc-cx2--c .mc-cx2__sub{max-width:none}
 .mc-cx2--c .mc-cx2__circs{width:100%;max-width:720px;margin-top:30px}
