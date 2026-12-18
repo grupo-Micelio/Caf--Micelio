@@ -11,6 +11,7 @@
 .mc-ac__met{padding:clamp(56px,5vw,96px) 0;background:#F4EFE6;scroll-margin-top:84px}
 .mc-ac__met--inv{background:#EEF0EC}
 .mc-ac__met-in{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center}
+.mc-ac__met--inv .mc-ac__met-in{grid-template-columns:7fr 5fr}
 .mc-ac__met--inv .mc-ac__met-foto{order:2}
 .mc-ac__met--sin .mc-ac__met-in{grid-template-columns:5fr 7fr}
 .mc-ac__met--sin .mc-ac__met-tx{grid-column:2}
@@ -25,7 +26,7 @@
   .mc-ac__sobre{gap:18px;bottom:28px}
   .mc-ac__metodos a{height:40px;padding:0 16px;font-size:14px}
   .mc-ac__met{padding:40px 0 48px}
-  .mc-ac__met-in,.mc-ac__met--sin .mc-ac__met-in{grid-template-columns:1fr;gap:20px}
+  .mc-ac__met-in,.mc-ac__met--inv .mc-ac__met-in,.mc-ac__met--sin .mc-ac__met-in{grid-template-columns:1fr;gap:20px}
   .mc-ac__met--inv .mc-ac__met-foto{order:0}
   .mc-ac__met--sin .mc-ac__met-tx{grid-column:auto}
   .mc-ac__met-foto{aspect-ratio:4/3;border-radius:18px}
