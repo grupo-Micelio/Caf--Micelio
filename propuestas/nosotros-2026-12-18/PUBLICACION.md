@@ -132,3 +132,9 @@ Pedido del dueño 10:19-10:30 (línea tocable integrada, flechas solo en celular
 - Respaldos (activos): respaldo-micelio-ux-css-2026-12-19-historia.txt, respaldo-micelio-ux-js-2026-12-19-historia.txt, respaldo-custom-code-70521-2026-12-19-historia.txt.
 - Deshacer: pegar respaldo-custom-code-70521-2026-12-19-historia.txt en el Código personalizado y borrar los dos bloques "historia 19 dic" (estilo y script). Sin tocar lo demás.
 - Revisado en vivo a 1924 y 394 px: 1 h1, 0 imágenes rotas, sin scroll horizontal, línea crece hasta 100 %, ramitas encendidas, foto #37 carga (600x750), flechas ocultas en web y visibles en celular (la deshabilitada se oculta).
+
+## 19-dic 16:55 Chile: arreglo del arrastre con mouse en "Nuestra historia"
+- Problema (dueño): al tomar una foto con el mouse y deslizar, la foto quedaba pegada al cursor. Causa: el navegador iniciaba el arrastre nativo de la imagen, eso cancelaba el puntero y el script viejo de arrastre nunca recibía el "soltar"; seguía moviendo la línea con el mouse sin botón.
+- Arreglo dentro del bloque "historia 19 dic" de micelio-ux.js (= historia.js del commit d463e92, sha c1d8b59049bb1c07): fotos con draggable=false, dragstart bloqueado y liberación forzada al cancelar el puntero, salir de la ventana o mover sin botón.
+- Probado en maqueta con mouse real (Playwright): antes, tras soltar, el mouse seguía moviendo la línea (450 px); después, suelta y la línea se acomoda a la foto siguiente. En vivo: 9 de 9 fotos sin arrastre nativo.
+- Respaldo: respaldo-micelio-ux-js-2026-12-19-historia-arrastre.txt. Deshacer: pegar el historia.js del commit 958ad40 en ese bloque.
