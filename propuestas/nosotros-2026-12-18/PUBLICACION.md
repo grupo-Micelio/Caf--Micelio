@@ -76,6 +76,8 @@ El único texto con poco contraste es la fila decorativa repetida de la cinta de
 
 Antes de guardar se probó con el bloque nuevo inyectado sobre la página real (sin guardar) a 1905 y 375 px: cambiaban exactamente esos 21 colores, 3 tamaños y 4 espacios, y nada más.
 
+Captura de antes y después enviada al dueño (portada en computador y celular, y tarjeta del equipo): `ajuste-antes-despues.jpg`, en esta carpeta de project-files. Es la maqueta con las fotos finales; no va al repositorio porque muestra personas.
+
 ## Ajustes al tema Beer encontrados al probar sin guardar
 
 Se compararon los estilos calculados de la página real con los de la maqueta a 2545, 1905 y 375 px:
