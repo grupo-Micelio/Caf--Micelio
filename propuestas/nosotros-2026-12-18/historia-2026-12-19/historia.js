@@ -33,7 +33,7 @@
   }
   function dibujar(){ var a=inicio(), t=a+vis*W; if(crece){ crece.style.left=a.toFixed(1)+'px'; crece.style.width=(vis*W).toFixed(1)+'px'; } per.style.left=t.toFixed(1)+'px'; ramas.forEach(function(r){ var on=r.x<vis-.004; r.p.classList.toggle('is-on',on); r.c.classList.toggle('is-on',on); }); }
   function crecer(){ var d=meta-vis; if(Math.abs(d)<.0012||quieto){ vis=meta; dibujar(); anim=0; return; } vis+=d*.045; dibujar(); anim=requestAnimationFrame(crecer); }
-  function pintar(){ var m=max(), p=m?pista.scrollLeft/m:0; p=Math.min(1,Math.max(0,p)); meta=visto?Math.max(p,.04):0; fa.disabled=pista.scrollLeft<4; fs.disabled=pista.scrollLeft>m-4; if(!anim) anim=requestAnimationFrame(crecer); }
+  function pintar(){ var m=max(), p=m?pista.scrollLeft/m:0; p=Math.min(1,Math.max(0,p)); meta=visto?p:0; fa.disabled=pista.scrollLeft<4; fs.disabled=pista.scrollLeft>m-4; if(!anim) anim=requestAnimationFrame(crecer); }
   if('IntersectionObserver' in window){ new IntersectionObserver(function(e){ if(e[0].isIntersecting&&!visto){ visto=true; pintar(); } },{threshold:.3}).observe(s); } else { visto=true; }
   if(document.documentElement.classList.contains('mc-captura')){ visto=true; quieto=true; }
   [fa,fs].forEach(function(b){ b.addEventListener('click',function(){ pista.scrollBy({left:paso()*(b===fa?-1:1),behavior:quieto?'auto':'smooth'}); }); });
