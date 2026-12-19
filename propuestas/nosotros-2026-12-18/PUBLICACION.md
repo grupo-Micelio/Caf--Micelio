@@ -30,6 +30,8 @@ Cuando estén las 16: pegar `publicar/a-publicar.html` en el Código personaliza
 
 Dos botones de vidrio iguales a los del slider de Inicio (`.mc-sl-fl`: 40 px, borde blanco al 50 %, fondo blanco al 12 % con desenfoque), a 10 px de cada borde y al 40 % del alto de la portada, donde el dueño puso el comentario. Pasan a la foto anterior o siguiente y reinician el turno automático de 4,5 s. Solo existen bajo 768 px: en computador las tres fotos se ven a la vez. Con "reducir movimiento" no hay turno automático, pero las flechas funcionan.
 
+Captura para el dueño (maqueta en celular con las tres fotos finales y las flechas): `flechas-portada-celular.jpg`, en esta carpeta de project-files; se arma con `scripts/captura_flechas.js`. No va al repositorio porque muestra personas.
+
 ## Respaldos (activos del tema 996583)
 
 - `respaldo-layout-2026-12-19-nosotros.txt`: layout antes de A, 504.290 car.
