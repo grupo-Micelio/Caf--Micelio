@@ -1,0 +1,52 @@
+/* ---------- Lo que hemos aprendido · propuesta nueva "Una a la vez" ---------- */
+.mc-a-ap2{padding:104px 0}
+.mc-a-ap2__eje{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,96px);align-items:center}
+.mc-a-ap2__escena{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#2E372F;box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.mc-a-ap2__escena img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s ease,transform 6.5s ease-out}
+.mc-a-ap2__escena img.is-on{opacity:1;transform:scale(1);z-index:1}
+.mc-a-ap2__escena::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 60%,rgba(30,38,32,.35));pointer-events:none}
+.mc-a-ap2__fl{display:none}
+.mc-nos .mc-a-ap2__t{margin-bottom:40px}
+.mc-a-ap2__t .mc-nos-eyebrow{margin-bottom:12px}
+.mc-a-ap2__lista{list-style:none;margin:0;padding:0 0 0 34px;position:relative}
+.mc-a-ap2__lista::before{content:"";position:absolute;left:7px;top:22px;bottom:22px;width:1.5px;background:rgba(244,239,230,.22)}
+.mc-a-ap2__l{position:relative;padding:14px 0;border-bottom:1px solid rgba(244,239,230,.12)}
+.mc-a-ap2__l:last-child{border-bottom:0}
+.mc-a-ap2__l button{all:unset;cursor:pointer;display:block;width:100%;position:relative}
+.mc-a-ap2__l button:focus-visible{outline:2px solid #E9B7A6;outline-offset:6px;border-radius:4px}
+.mc-a-ap2__l i{position:absolute;left:-34px;top:50%;width:15px;height:15px;margin-top:-7.5px;border-radius:50%;background:#39433A;border:1.5px solid rgba(244,239,230,.45);transition:background .4s,border-color .4s,transform .4s}
+.mc-a-ap2__l.is-on i{background:#E9B7A6;border-color:#E9B7A6;transform:scale(1.25);box-shadow:0 0 0 6px rgba(233,183,166,.16)}
+.mc-nos .mc-a-ap2__l h3{font:900 clamp(28px,2.7vw,44px)/1.1 Lato,sans-serif;letter-spacing:-.02em;color:rgba(244,239,230,.38);transition:color .4s}
+.mc-a-ap2__l button:hover h3{color:rgba(244,239,230,.7)}
+.mc-nos .mc-a-ap2__l.is-on h3{color:#F4EFE6}
+.mc-nos .mc-a-ap2__l p{font:400 18px/1.6 Lato,sans-serif;color:#C5CABF;max-width:44ch;max-height:0;overflow:hidden;opacity:0;transition:max-height .6s ease,opacity .5s ease,margin .6s ease}
+.mc-nos .mc-a-ap2__l.is-on p{max-height:9em;opacity:1;margin-top:12px}
+.mc-a-ap2__barra{display:block;height:2px;margin-top:16px;background:rgba(244,239,230,.12);border-radius:2px;overflow:hidden;opacity:0;transition:opacity .4s}
+.mc-a-ap2__barra::after{content:"";display:block;height:100%;width:100%;background:#E9B7A6;transform:scaleX(0);transform-origin:left}
+.mc-a-ap2.is-anda .mc-a-ap2__l.is-on .mc-a-ap2__barra{opacity:1}
+.mc-a-ap2.is-anda .mc-a-ap2__l.is-on .mc-a-ap2__barra::after{animation:mcAp2Barra 6s linear forwards}
+@keyframes mcAp2Barra{to{transform:scaleX(1)}}
+.mc-captura .mc-a-ap2__l.is-on .mc-a-ap2__barra{opacity:1}
+.mc-captura .mc-a-ap2__l.is-on .mc-a-ap2__barra::after{animation:none;transform:scaleX(.45)}
+@media (max-width:767px){
+  .mc-a-ap2{padding:56px 0 60px}
+  .mc-a-ap2__eje{grid-template-columns:1fr;gap:28px}
+  .mc-a-ap2__texto{order:-1;display:contents}
+  .mc-a-ap2__t{order:-2}
+  .mc-nos .mc-a-ap2__t{margin-bottom:0}
+  .mc-a-ap2__escena{order:-1;aspect-ratio:4/4.4;border-radius:18px}
+  .mc-a-ap2__lista{order:0}
+  .mc-a-ap2__fl{position:absolute;top:50%;z-index:3;width:40px;height:40px;margin:-20px 0 0;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer}
+  .mc-a-ap2__fl::after{content:"";position:absolute;inset:-6px}
+  .mc-a-ap2__fl svg{width:17px;height:17px;display:block}
+  .mc-a-ap2__fl--a{left:10px}.mc-a-ap2__fl--s{right:10px}
+  .mc-a-ap2__lista{padding-left:30px}
+  .mc-a-ap2__l i{left:-30px}
+  .mc-nos .mc-a-ap2__l h3{font-size:24px}
+  .mc-nos .mc-a-ap2__l p{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .mc-a-ap2__escena img,.mc-a-ap2__l p,.mc-a-ap2__l i{transition:none}
+  .mc-a-ap2__escena img{transform:none}
+  .mc-a-ap2__barra{display:none}
+}
