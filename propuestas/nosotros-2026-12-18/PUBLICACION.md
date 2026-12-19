@@ -117,3 +117,8 @@ Teléfono real (solo ancho de 390 px en el computador) y "reducir movimiento" en
 - Respaldos (activos): respaldo-micelio-ux-css-2026-12-19-aprendido.txt, respaldo-micelio-ux-js-2026-12-19-aprendido.txt, respaldo-custom-code-70521-2026-12-19-aprendido.txt.
 - Deshacer: pegar respaldo-custom-code-70521-2026-12-19-aprendido.txt en el Código personalizado y borrar los dos bloques "aprendido 19 dic".
 - Verificado en vivo a 1905 y 375: 1 h1, 0 imágenes rotas, sin scroll horizontal, rota sola, flechas solo en celular.
+
+## 19-dic 10:12 Chile · Fotos reales: Nosotros completa
+- El dueño subió las 16 fotos con personas con el subidor (16/16 verificadas por hash). custom-code-70521 = publicar/a-publicar.html (commit 6e65ea6, incluye "Lo que hemos aprendido" nueva). Fin del modo provisional.
+- Respaldo de la versión provisional: activo respaldo-custom-code-70521-2026-12-19-fotos-reales.txt.
+- Verificado en vivo a 1905 y 375: 1 h1, 0 imágenes rotas, 0 data-mc-foto, sin scroll horizontal.
