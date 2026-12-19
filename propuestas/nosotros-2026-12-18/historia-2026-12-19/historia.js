@@ -40,4 +40,13 @@
   function soltar(){ if(!arr) return; arr=false; via.classList.remove('is-arrastre'); pista.style.scrollSnapType=''; }
   via.addEventListener('pointerup',soltar); via.addEventListener('pointercancel',soltar);
   pista.addEventListener('scroll',pintar,{passive:true}); addEventListener('resize',function(){ armar(); pintar(); }); armar(); pintar();
+  /* arreglo 19-dic: la imagen quedaba pegada al mouse (el arrastre nativo de la foto cancelaba el puntero y nunca llegaba el "soltar") */
+  [].forEach.call(pista.querySelectorAll('img'),function(i){ i.draggable=false; });
+  pista.addEventListener('dragstart',function(e){ e.preventDefault(); });
+  var tomado=false;
+  pista.addEventListener('pointerdown',function(e){ if(e.pointerType==='mouse'&&e.button===0) tomado=true; });
+  function liberar(){ if(!tomado) return; tomado=false; window.dispatchEvent(new PointerEvent('pointerup',{pointerType:'mouse'})); pista.classList.remove('is-arrastre'); }
+  addEventListener('pointerup',function(){ tomado=false; });
+  addEventListener('pointercancel',liberar); addEventListener('blur',liberar); document.addEventListener('mouseleave',liberar);
+  addEventListener('pointermove',function(e){ if(tomado&&e.pointerType==='mouse'&&e.buttons===0) liberar(); },{passive:true});
 })();
