@@ -1,0 +1,11 @@
+/* ===== RED INTERACTIVA 19 dic ===== */
+/* Fuera el brillo que seguía al mouse y el desplazamiento del fondo (no gustaron) */
+.mc-cierre::after{display:none!important}
+.mc-cierre__red svg{transform:none!important;transition:none!important}
+.mc-cierre{cursor:crosshair}
+.mc-cierre a,.mc-cierre__btn{cursor:pointer}
+.mc-ri{position:absolute;inset:0;z-index:-1;pointer-events:none;display:block}
+/* Contacto: sin la línea de @usuario y frase centrada en bloque parejo */
+.mc-cx2-cierre .mc-cierre__lugar{display:none}
+.mc-cx2-cierre .mc-cierre .mc-cierre__t{max-width:7.2em;text-wrap:balance;text-align:center;margin-inline:auto}
+/* ===== FIN RED INTERACTIVA 19 dic ===== */
