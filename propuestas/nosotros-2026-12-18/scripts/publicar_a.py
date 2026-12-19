@@ -17,6 +17,34 @@ h = re.sub(r'(["\s,])(?:fotos|assets)/', lambda m: m.group(1) + BASE, h)
 assert 'fotos/' not in h.replace(BASE, '') and '"assets/' not in h
 open(os.path.join(OUT, 'a-publicar.html'), 'w', encoding='utf-8').write(h)
 
+# HTML provisional: mientras el dueño no sube las 16 fotos de personas (no pasan por el repositorio público),
+# cada una parte con una foto de la casa ya subida (o la inicial, en los retratos) y lleva en data-mc-foto su
+# dirección final: el script la cambia sola cuando el archivo existe en el tema.
+def inicial(letra):
+    return ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%23515E52'/%3E"
+            "%3Ctext x='48' y='62' text-anchor='middle' font-family='Lato,Arial,sans-serif' font-size='40' font-weight='700' fill='%23F4EFE6'%3E"
+            + letra + "%3C/text%3E%3C/svg%3E")
+PROV = {'a-vale': BASE + 'mc-n-barra.webp', 'a-leo': BASE + 'mc-n-taza.webp', 'a-stefan': BASE + 'mc-n-tueste.webp',
+        'premio-2025': BASE + 'mc-n-c-casa.webp', 'premio-2026': BASE + 'mc-n-c-cafes.webp', 'equipo': BASE + 'mc-n-c-casa.webp',
+        'h-2022': BASE + 'mc-n-g-lago.webp', 'h-2024': BASE + 'mc-n-g-letrero.webp', 'h-2025': BASE + 'mc-n-g-vitrina.webp',
+        'h-casa': BASE + 'mc-n-c-casa.webp', 'h-tostaduria': BASE + 'mc-n-g-tostador.webp', 'h-apertura': BASE + 'mc-n-g-latte.webp',
+        'g-barra': BASE + 'mc-n-productores.webp',
+        'p-vale': inicial('V'), 'p-leo': inicial('L'), 'p-stefan': inicial('S')}
+prov, hechos = h, 0
+for clave, reemplazo in PROV.items():
+    final = BASE + 'mc-n-' + clave + '.webp'
+    patron = re.compile(r'<img src="' + re.escape(final) + r'"([^>]*?) alt="([^"]*)"([^>]*)>')
+    assert len(patron.findall(prov)) == 1, clave
+    def cambio(m, reemplazo=reemplazo, final=final, clave=clave):
+        alt = m.group(2) if clave.startswith('p-') else ''   # la inicial sí representa a la persona
+        return ('<img src="' + reemplazo + '"' + m.group(1) + ' alt="' + alt + '"' + m.group(3)
+                + ' data-mc-foto="' + final + '" data-mc-alt="' + m.group(2) + '">')
+    prov = patron.sub(cambio, prov)
+    hechos += 1
+assert hechos == 16 and prov.count('data-mc-foto=') == 16
+assert all((BASE + 'mc-n-' + c + '.webp') not in re.sub(r'data-mc-foto="[^"]*"', '', prov) for c in PROV)
+open(os.path.join(OUT, 'a-publicar-provisional.html'), 'w', encoding='utf-8').write(prov)
+
 # CSS: bloque común de base.css + a.css + ajuste en vivo del tema Beer
 base = open(os.path.join(B, 'base.css'), encoding='utf-8').read()
 i = base.index('PUBLICAR · NOSOTROS 18 dic · común')
@@ -57,4 +85,4 @@ assert '{{' not in js and '{%' not in js and '</script' not in js
 bloque = '<!-- NOSOTROS 18 dic -->\n<script id="micelio-nosotros-a-js">\n' + js + '\n</script>\n<!-- FIN NOSOTROS 18 dic -->'
 open(os.path.join(OUT, 'a-publicar.js.html'), 'w', encoding='utf-8').write(bloque)
 
-print('html', len(h), 'css', len(css), 'js', len(bloque), 'llaves', css.count('{'))
+print('html', len(h), 'provisional', len(prov), 'css', len(css), 'js', len(bloque), 'llaves', css.count('{'))

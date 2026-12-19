@@ -107,6 +107,7 @@
 .mc-a-trio__p img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:mcATrioEntra 1.4s cubic-bezier(.2,.7,.2,1) both}
 .mc-a-trio__p:nth-child(2) img{animation-delay:.15s}
 .mc-a-trio__p:nth-child(3) img{animation-delay:.3s}
+.mc-a-hero .mc-a-trio__fl{display:none}
 @keyframes mcATrioEntra{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:scale(1)}}
 
 /* ---------- Reconocimientos ---------- */
@@ -243,6 +244,13 @@
   .mc-a-trio__p{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
   .mc-a-trio__p.is-on{opacity:1}
   .mc-a-trio__p img{animation:none;object-position:50% 20%}
+  /* Flechas de la portada: iguales a las del slider de Inicio (vidrio, 40 px) */
+  .mc-a-hero .mc-a-trio__fl{position:absolute;top:40%;z-index:3;width:40px;height:40px;margin:-20px 0 0;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background-color .2s ease,border-color .2s ease}
+  .mc-a-hero .mc-a-trio__fl::after{content:"";position:absolute;inset:-6px}
+  .mc-a-hero .mc-a-trio__fl:hover{background:rgba(255,255,255,.28);border-color:rgba(255,255,255,.8)}
+  .mc-a-hero .mc-a-trio__fl svg{width:17px;height:17px;display:block}
+  .mc-a-hero .mc-a-trio__fl--a{left:10px}
+  .mc-a-hero .mc-a-trio__fl--s{right:10px}
   .mc-a-hero::before{background:linear-gradient(180deg,rgba(30,38,32,.35) 0%,rgba(30,38,32,0) 22%,rgba(30,38,32,.5) 48%,rgba(30,38,32,.95) 72%)}
   /* Reconocimientos: se deslizan de lado */
   .mc-a-premios__grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px 6px;scroll-padding-left:20px}

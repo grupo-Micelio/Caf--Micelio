@@ -13,12 +13,22 @@
     $$('.mc-nos-revela').forEach(function(el){ io.observe(el); });
   }
 
-  /* Portada en celular: las tres fotos se turnan */
-  var fotos = $$('.mc-a-trio__p'), turno = 0;
-  if(!quieto && !captura) setInterval(function(){
-    if(!celu.matches || document.hidden) return;
-    fotos[turno].classList.remove('is-on'); turno = (turno + 1) % fotos.length; fotos[turno].classList.add('is-on');
-  }, 4500);
+  /* Fotos de personas: mientras no estén subidas al tema se ve una foto de la casa; al subirlas con su nombre aparecen solas */
+  $$('img[data-mc-foto]').forEach(function(im){
+    var p = new Image();
+    p.onload = function(){ if(!p.naturalWidth) return; im.alt = im.getAttribute('data-mc-alt') || ''; im.src = p.src; im.removeAttribute('data-mc-foto'); };
+    p.src = im.getAttribute('data-mc-foto');
+  });
+
+  /* Portada en celular: las tres fotos se turnan, solas y con las flechas */
+  var fotos = $$('.mc-a-trio__p'), turno = 0, relojTrio = 0;
+  function verFoto(i){ fotos[turno].classList.remove('is-on'); turno = (i + fotos.length) % fotos.length; fotos[turno].classList.add('is-on'); }
+  function andarTrio(){
+    clearInterval(relojTrio); if(quieto || captura) return;
+    relojTrio = setInterval(function(){ if(celu.matches && !document.hidden) verFoto(turno + 1); }, 4500);
+  }
+  $$('.mc-a-trio__fl').forEach(function(b){ b.addEventListener('click', function(){ verFoto(turno + (+b.getAttribute('data-dir'))); andarTrio(); }); });
+  andarTrio();
 
   /* ¿Por qué Micelio?: paneles que se abren solos y al tocarlos */
   var caja = raiz.querySelector('[data-mc-paneles]');
