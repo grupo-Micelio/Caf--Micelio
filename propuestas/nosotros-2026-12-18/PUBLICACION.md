@@ -13,7 +13,8 @@ El dueño eligió **"A · Los tres"** en la tarjeta (18-dic-2026, 22:54 Chile), 
 | Revisión en vivo | 2545 px: un h1, 35 imágenes, ninguna rota, sin errores de consola, sin scroll horizontal. 1905 px: 288 de 288 elementos con el mismo estilo que la maqueta. 375 px: flechas en los bordes (40 px, a 40 % del alto), pasan las tres fotos, sin scroll horizontal. La red animada no cruza la portada |
 | Segunda revisión, 18-dic 23:54 Chile | Layout releído: 534.786 car., los otros hilos aún no lo guardan. El bloque CSS y el script en vivo son idénticos byte a byte a `publicar/a-publicar.css` y `publicar/a-publicar.js.html` (SHA-256 `7fc2a718fde488a6…` y `b1e270ba6e8574da…`). Página en vivo igual: a 2545 px un h1, 35 imágenes, ninguna rota; a 375 px flechas en (10, 340) y (325, 340), 40 × 40, pasan 0 > 1 > 2 > 1. Sin mención del alcalde ni de otra dirección |
 | CSS y JS llevados a archivos del tema (19-dic 00:03, hilo "Revisar y corregir código de la tienda") | Verificado 00:12: el bloque CSS está idéntico en `assets/micelio-ux.css` (mismo SHA-256, es lo último del archivo) y el script idéntico en `assets/micelio-ux.js`, dentro de su `try/catch`. `layout.liquid` mide 47.964 car. y ya no tiene nada de Nosotros. /nosotros en vivo igual: sin errores de consola; a 3181 y 1901 px un h1, ninguna imagen rota y sin scroll horizontal; a 371 px las flechas pasan 0 > 1 > 2 > 1 |
-| 16 fotos de personas (las sube el dueño, de `fotos-personas-A.zip`) | **Pendiente** (23:54: 0 de 16 en el tema) |
+| Ajuste de contraste, letra mínima de 12 px y cuatro espacios (19-dic 00:36) | Publicado y revisado en vivo a 3181, 1905 y 375 px. Detalle en la sección "Ajuste del 19-dic 00:36" |
+| 16 fotos de personas (las sube el dueño, de `fotos-personas-A.zip`) | **Pendiente** (19-dic 00:40: 0 de 16 en el tema) |
 | Cambiar la página a `publicar/a-publicar.html` (versión final, sin respaldo) | Pendiente: cuando estén las 16 fotos |
 
 ### Modo provisional (mientras faltan las fotos de personas)
@@ -37,16 +38,43 @@ Captura para el dueño (maqueta en celular con las tres fotos finales y las flec
 
 - `respaldo-layout-2026-12-19-nosotros.txt`: layout antes de A, 504.290 car. (solo referencia: el layout ya no lleva el CSS ni el JS).
 - `respaldo-custom-code-70521-2026-12-19-nosotros.txt`: HTML de la página Nosotros del 12-dic, 17.351 car.
+- `respaldo-nosotros-css-2026-12-19.txt`: el bloque CSS de Nosotros tal como estuvo en vivo hasta el 19-dic 00:36 (24.892 car., el del commit `8241448`). Subido 19-dic ~00:30; aparece en la lista de archivos del tema, pero la API no deja releer los `.txt`, así que su contenido no se pudo comparar después de subirlo. La copia segura es `publicar/a-publicar.css` en el commit `8241448`.
 
 ## Dónde vive el código de A (desde el 19-dic 00:03, en archivos del tema)
 
 Se guardó primero en `layout.liquid` (18-dic 23:15 y 23:43). El 19-dic a las 00:03 el hilo "Revisar y corregir código de la tienda" llevó todo el CSS y el JS de Micelio a dos archivos del tema, a pedido del dueño; su registro está en `project-files/web/archivos-tema-2026-12-19/PUBLICACION.md`. Lo de Nosotros quedó así:
 
-1. **CSS** en `assets/micelio-ux.css`: desde `/* ===== NOSOTROS 18 dic · propuesta A "Los tres" …` hasta `/* ===== FIN NOSOTROS 18 dic ===== */` (24.892 car., idéntico a `publicar/a-publicar.css`). Todo con prefijo `.mc-nos` / `.mc-a-`. Incluye un `@font-face` "Lato Nosotros" 900 que el navegador solo descarga en Nosotros.
+1. **CSS** en `assets/micelio-ux.css`: desde `/* ===== NOSOTROS 18 dic · propuesta A "Los tres" …` hasta `/* ===== FIN NOSOTROS 18 dic ===== */` (25.111 car. desde el 19-dic 00:36, idéntico a `publicar/a-publicar.css` del commit `64b1be6`; antes 24.892). Después del bloque vienen los de otros hilos ("AUDITORIA 18 dic", "FICHAS ACCESORIOS 19 dic"): ya no es lo último del archivo. Todo con prefijo `.mc-nos` / `.mc-a-`. Incluye un `@font-face` "Lato Nosotros" 900 que el navegador solo descarga en Nosotros.
 2. **Script** en `assets/micelio-ux.js`: entre `/* NOSOTROS 18 dic */` y `/* FIN NOSOTROS 18 dic */`, con la marca `/* <script id="micelio-nosotros-a-js"> */` y dentro de un `try{ … }catch`, justo después de `micelio-nosotros-js` (el del 12-dic). El código de adentro es idéntico al de `publicar/a-publicar.js.html` (5.488 car. sin la etiqueta `<script>`). Ese script viejo y el CSS `.mc-ab-*` se quedan porque Inicio los usa. El nuevo no hace nada si la página no tiene `.mc-nos--a`.
 3. **Red animada** (`micelio-red-js`, en el mismo archivo): `portadas` suma `, .mc-nos-hero`.
 
-Para cambiar algo: leer el archivo con `GET /admin/cl/themes/code/996583/schema?type=content&paths[]=assets%2Fmicelio-ux.css` (o `micelio-ux.js`), reemplazar dentro del bloque y guardar con `PUT /admin/cl/themes/code/996583/schema` y `{paths:['assets/micelio-ux.css'], contents:[texto]}`. Releer justo antes de guardar: el hilo "Auditar diseño y textos de la tienda" va a sumar ahí un bloque "AUDITORIA 18 dic" y el script `micelio-grano-entero-js`. En los archivos no corre Liquid: las imágenes van con su URL completa, como ya van las de Nosotros.
+Para cambiar algo: leer el archivo con `GET /admin/cl/themes/code/996583/schema?type=content&paths[]=assets%2Fmicelio-ux.css` (o `micelio-ux.js`), reemplazar dentro del bloque y guardar con `PUT /admin/cl/themes/code/996583/schema` y `{paths:['assets/micelio-ux.css'], contents:[texto]}`. Releer justo antes de guardar: otros hilos escriben en los mismos archivos (el 19-dic entre las 00:36 y las 00:40 alguien más guardó el CSS, sin tocar este bloque). Reemplazar solo el bloque entre las marcas y comprobar después que lo de antes y lo de después quedó idéntico. En los archivos no corre Liquid: las imágenes van con su URL completa, como ya van las de Nosotros.
+
+## Ajuste del 19-dic 00:36: contraste, letra mínima de 12 px y cuatro espacios
+
+**Por qué.** El hilo "Auditar diseño y textos de la tienda" avisó (19-dic 00:17) que el dueño aprobó en su tarjeta (18-dic 23:43, opción "Arreglos y maqueta de textos") subir el contraste y dejar la letra mínima en 12 px en todo el sitio, y que sus reglas no alcanzan a la página nueva de Nosotros: midió 21 textos en `#667667` y los rótulos "Cofundadora", "Cofundador" y "Socio" en 11 px. Pidió hacerlo dentro de este bloque para no tocar lo mismo desde dos lados. Al revisarlo aparecieron además cuatro espacios del diseño de A que nunca se aplicaban.
+
+**Qué cambió** (solo el bloque de Nosotros en `assets/micelio-ux.css`; 11 reemplazos, +219 car.):
+
+1. Siete reglas de texto pasan de `var(--s)` (`#667667`) a `var(--b2)` (`#515E52`): `.mc-nos-eyebrow`, `.mc-nos-baj`, `.mc-a-premio__cifra span`, `.mc-a-premio p`, `.mc-a-hito p`, `.mc-a-personas h3 span`, `.mc-a-personas p`. Son los 21 textos de la página. Contraste sobre el fondo claro: de 4,2:1 a 6:1.
+2. `.mc-a-personas h3 span` (los tres rótulos) de 11 a 12 px. `.mc-nos-premio__t small` de 10,5 a 12 px en celular (clase que A no usa).
+3. Cuatro espacios recuperados con cinco reglas nuevas: 10 px bajo "NOSOTROS · PUERTO VARAS" (`.mc-nos .mc-nos-hero__e`), 26 px entre el texto de la portada y los botones, 20 px en celular (`.mc-nos .mc-nos-hero__p`), 12 px sobre la bajada de "¿Por qué Micelio?" (`.mc-nos .mc-nos-baj`) y 26 px sobre la línea que cierra la tarjeta del equipo (`.mc-nos .mc-a-equipo__mas`).
+
+**La causa de los espacios perdidos (trampa para no repetir).** El reinicio `.mc-nos h1,.mc-nos h2,.mc-nos h3,.mc-nos p{margin:0}` pesa más (una clase y una etiqueta) que una regla de una sola clase, así que cualquier `margin` puesto con `.clase{…}` sobre un título o un párrafo queda en cero. Dentro de `.mc-nos` los márgenes de títulos y párrafos se escriben como `.mc-nos .clase{margin…}`.
+
+**Cómo se guardó.** Respaldo del bloque anterior como activo del tema. Relectura del archivo justo antes (343.796 car., SHA-256 `8987f715f641bd21…`; bloque anterior una sola vez, en la posición 305.924, SHA-256 `7fc2a718fde488a6…`), reemplazo solo del bloque y `PUT` a las 00:36:03. Relectura inmediata: 344.015 car. (`d2e1dab203cee337…`), idéntico al texto enviado; lo de antes y lo de después del bloque quedó igual byte a byte; bloque nuevo `9f79642cead59cbd…`; draft null. A las 00:40 el archivo medía 344.225 car. porque otro hilo guardó después: el bloque nuevo sigue una sola vez en la misma posición y el anterior no está. El script de Nosotros en `assets/micelio-ux.js` sigue idéntico (5.488 car., `50f018032f540840…`). La página (`custom-code-70521`) no se tocó.
+
+**Revisión en vivo (00:37 a 00:40), con la hoja de estilos nueva (`?1797651369`, antes `?1797650811`).**
+
+| Ancho | Resultado |
+|---|---|
+| 3181 px (Chrome del dueño con zoom 80 %) | Un h1, sin scroll horizontal, 108 textos visibles: ninguno en `#667667`, ninguno bajo 12 px. Auditoría de contraste: 45 estilos de texto, ninguno falla. Espacios 10 / 26 / 12 / 26 px. Rótulos en 12 px y `#515E52`. Portada de 720 px. Flechas ocultas. Lato 900 cargada. Sin errores de consola |
+| 1905 px (iframe nuevo de 1924) | Lo mismo. Las 35 imágenes de la página cargan (4 de la línea de tiempo recién al deslizarla, porque son diferidas), ninguna rota |
+| 375 px (iframe nuevo de 394) | Un h1, 41 imágenes cargadas, ninguna rota, sin scroll horizontal, 103 textos: ninguno en `#667667` ni bajo 12 px; 42 estilos, ninguno falla. Espacios 10 / 20 / 12 / 26 px. Flechas visibles en (10, 340) y (325, 340), 40 × 40, alcanzables, pasan 1 > 2 > 0 > 2 (dan la vuelta), a 128 px del texto |
+
+El único texto con poco contraste es la fila decorativa repetida de la cinta de "Lo que hemos aprendido", que va con `aria-hidden` y es tenue a propósito. Sin mención del alcalde ni de otra dirección; "Los Tilos 669" presente.
+
+Antes de guardar se probó con el bloque nuevo inyectado sobre la página real (sin guardar) a 1905 y 375 px: cambiaban exactamente esos 21 colores, 3 tamaños y 4 espacios, y nada más.
 
 ## Ajustes al tema Beer encontrados al probar sin guardar
 
@@ -64,11 +92,12 @@ A 390 la página real usa 15 px más de ancho que la maqueta y algunos textos oc
 - **Página:** Editor visual > Nosotros > Código personalizado: pegar el contenido de `respaldo-custom-code-70521-2026-12-19-nosotros.txt` y Guardar. Con eso vuelve la página del 12-dic (su CSS y su script siguen en el tema).
 - **Solo las flechas:** borrar los dos `<button class="mc-a-trio__fl …">` del Código personalizado.
 - **Estilo y movimiento:** en `assets/micelio-ux.css` borrar el bloque entre las marcas `NOSOTROS 18 dic`; en `assets/micelio-ux.js` borrar desde `/* NOSOTROS 18 dic */` hasta `/* FIN NOSOTROS 18 dic */` y quitar `, .mc-nos-hero` de `portadas`. No pegar entero `respaldo-layout-2026-12-19-nosotros.txt`: es de antes de A y de antes del paso a archivos, y borraría lo que otros hilos guardaron después.
+- **Solo el ajuste del 19-dic 00:36 (contraste, 12 px y espacios):** en `assets/micelio-ux.css` reemplazar el bloque entre las marcas `NOSOTROS 18 dic` por `publicar/a-publicar.css` del commit `8241448` (24.892 car.). Vuelven los 21 textos a `#667667`, los rótulos a 11 px y los cuatro espacios a cero. Ojo: eso deshace un arreglo que el dueño aprobó en la auditoría.
 - **Activos `mc-n-*`:** pueden quedarse; no se cargan si la página no los usa.
 
 ## Código
 
-Repositorio `grupo-Micelio/Caf--Micelio`, rama `claude/project-thread-pfugkb`, carpeta `propuestas/nosotros-2026-12-18/`: `publicar/` (`a-publicar.css`, `a-publicar.js.html`, `a-publicar-provisional.html` = lo que está en vivo; `a-publicar.html` = versión final), `activos/` (fotos sin personas y la fuente), `scripts/publicar_a.py` (arma `publicar/` desde la maqueta), `scripts/probar_flechas.js`, `pruebas/` (estilos calculados de la maqueta). Lo publicado corresponde al commit `8241448`.
+Repositorio `grupo-Micelio/Caf--Micelio`, rama `claude/project-thread-pfugkb`, carpeta `propuestas/nosotros-2026-12-18/`: `publicar/` (`a-publicar.css`, `a-publicar.js.html`, `a-publicar-provisional.html` = lo que está en vivo; `a-publicar.html` = versión final), `activos/` (fotos sin personas y la fuente), `scripts/publicar_a.py` (arma `publicar/` desde la maqueta), `scripts/probar_flechas.js`, `pruebas/` (estilos calculados de la maqueta). Lo publicado corresponde al commit `64b1be6` (el CSS cambió ahí; el script y la página provisional son los mismos desde `8241448`). `scripts/contraste.js` mide el contraste y el tamaño mínimo de cada estilo de texto de la maqueta.
 
 ## No probado
 
