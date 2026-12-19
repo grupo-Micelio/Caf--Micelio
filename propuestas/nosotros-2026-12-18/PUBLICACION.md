@@ -113,7 +113,7 @@ Teléfono real (solo ancho de 390 px en el computador) y "reducir movimiento" en
 - Mismos textos. Foto grande + 3 títulos con línea de micelio; el activo muestra su frase; avanza cada 6 s hasta que la persona toca; celular: flechas sobre la foto. Clases .mc-a-ap2*.
 - custom-code-70521 = publicar/a-publicar-provisional.html del commit 6e65ea6 (sección reemplazada; a-publicar.html final también actualizado).
 - CSS: dentro del bloque NOSOTROS de assets/micelio-ux.css, antes de "FIN NOSOTROS 18 dic", entre el inicio de aprendido.css y "/* fin aprendido 19 dic */". JS: en assets/micelio-ux.js entre "/* aprendido 19 dic */" y "/* fin aprendido 19 dic */". Fuente: aprendido-2026-12-19/ del repo.
-- Fotos nuevas en el tema: mc-n-g-cata.webp, mc-n-l-pequeno.webp. La 3.ª (mc-n-l-red.webp, taza servida con persona desenfocada) la debe subir el dueño; mientras se ve mc-n-taza.webp y cambia sola.
+- Fotos nuevas en el tema: mc-n-g-cata.webp, mc-n-l-pequeno.webp y mc-n-l-red.webp (esta última subida 09:58 directo desde el navegador a pedido del dueño, "subelo tu", sin pasar por el repo; verificada en vivo).
 - Respaldos (activos): respaldo-micelio-ux-css-2026-12-19-aprendido.txt, respaldo-micelio-ux-js-2026-12-19-aprendido.txt, respaldo-custom-code-70521-2026-12-19-aprendido.txt.
 - Deshacer: pegar respaldo-custom-code-70521-2026-12-19-aprendido.txt en el Código personalizado y borrar los dos bloques "aprendido 19 dic".
 - Verificado en vivo a 1905 y 375: 1 h1, 0 imágenes rotas, sin scroll horizontal, rota sola, flechas solo en celular.
