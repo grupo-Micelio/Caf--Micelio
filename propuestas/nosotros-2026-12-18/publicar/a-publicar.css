@@ -14,12 +14,11 @@
 .mc-nos-sec--oscura{background:var(--b);color:#F4EFE6}
 .mc-nos-cab{max-width:640px;margin:0 0 44px}
 .mc-nos-cab--centro{margin-left:auto;margin-right:auto;text-align:center}
-.mc-nos-eyebrow{display:block;margin:0 0 12px;font:700 12px/1.2 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--b2)}
+.mc-nos-eyebrow{display:block;margin:0 0 12px;font:700 12px/1.2 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--s)}
 .mc-nos-sec--oscura .mc-nos-eyebrow{color:#B9BFB0}
 .mc-nos-tit{font:700 28px/1.2 Lato,sans-serif;letter-spacing:-.005em;color:var(--b)}
 .mc-nos-sec--oscura .mc-nos-tit{color:#F4EFE6}
-.mc-nos-baj{margin-top:12px;font:400 16px/1.6 Lato,sans-serif;color:var(--b2)}
-.mc-nos .mc-nos-baj{margin-top:12px}
+.mc-nos-baj{margin-top:12px;font:400 16px/1.6 Lato,sans-serif;color:var(--s)}
 .mc-nos-sec--oscura .mc-nos-baj{color:#C5CABF}
 
 /* Botones (iguales a Mayoristas) */
@@ -38,11 +37,9 @@
 .mc-nos-hero__in{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;width:100%;max-width:1280px;margin:0 auto;padding:150px 32px 64px}
 .mc-nos-hero__txt{max-width:600px}
 .mc-nos-hero__e{margin:0 0 10px;font:500 15px/1 Lato,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#EEF0EC}
-.mc-nos .mc-nos-hero__e{margin-bottom:10px}
 .mc-nos-hero h1{margin:0 0 14px;font:300 clamp(38px,3.2vw,56px)/1.06 Lato,sans-serif;letter-spacing:-.01em;color:#fff}
 .mc-nos-hero h1 b{display:block;font-weight:900;font-family:"Lato Nosotros",Lato,sans-serif}
 .mc-nos-hero__p{margin:0 0 26px;font:400 17px/1.6 Lato,sans-serif;color:#D3DACF;max-width:470px}
-.mc-nos .mc-nos-hero__p{margin-bottom:26px}
 /* Píldora de reconocimientos (igual a Mayoristas) */
 .mc-nos-premio{display:flex;align-items:center;gap:18px;flex:none;padding:16px 24px 16px 16px;border-radius:999px;background:rgba(30,38,32,.62);border:1px solid rgba(244,239,230,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;text-decoration:none;transition:background .25s,border-color .25s,transform .25s}
 .mc-nos-premio:hover{background:rgba(30,38,32,.82);border-color:rgba(244,239,230,.6);transform:translateY(-2px)}
@@ -81,11 +78,10 @@
   .mc-nos-hero__e{font-size:12px}
   .mc-nos-hero h1{font-size:32px}
   .mc-nos-hero__p{font-size:15px;margin-bottom:20px}
-  .mc-nos .mc-nos-hero__p{margin-bottom:20px}
   .mc-nos-btn{min-height:48px;padding:0 22px;font-size:14px}
   .mc-nos-premio{gap:12px;padding:10px 18px 10px 10px;max-width:100%}
   .mc-nos-premio__sellos img{width:60px;height:60px;padding:3px}
-  .mc-nos-premio__t small{font-size:12px;margin-bottom:4px}
+  .mc-nos-premio__t small{font-size:10.5px;margin-bottom:4px}
   .mc-nos-premio__t b{font-size:15px;max-width:190px}
   .mc-nos-premio__t i{font-size:12px;margin-top:4px}
   .mc-nos-fin{padding-bottom:72px}
@@ -125,12 +121,12 @@
 .mc-a-premio__sello{position:absolute;right:30px;top:-56px;width:104px;height:104px;padding:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #FBF8F3,0 14px 30px -14px rgba(0,0,0,.5)}
 .mc-a-premio--oscuro .mc-a-premio__sello{box-shadow:0 0 0 4px var(--b),0 14px 30px -14px rgba(0,0,0,.6)}
 .mc-a-premio__cifra{display:flex;align-items:baseline;gap:14px}
-.mc-a-premio__cifra span{font:700 13px/1 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--b2)}
+.mc-a-premio__cifra span{font:700 13px/1 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--s)}
 .mc-a-premio--oscuro .mc-a-premio__cifra span{color:#B9BFB0}
 .mc-a-premio__cifra b{font:900 76px/1 "Lato Nosotros",Lato,sans-serif;letter-spacing:-.03em;color:var(--b);order:-1}
 .mc-a-premio--oscuro .mc-a-premio__cifra b{color:#F4EFE6}
 .mc-a-premio h3{margin:10px 0 8px;font:700 18px/1.3 Lato,sans-serif;color:inherit}
-.mc-a-premio p{font:400 16px/1.6 Lato,sans-serif;color:var(--b2);max-width:44ch}
+.mc-a-premio p{font:400 16px/1.6 Lato,sans-serif;color:var(--s);max-width:44ch}
 .mc-a-premio--oscuro p{color:#C5CABF}
 .mc-a-premio__links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:auto;padding-top:20px}
 .mc-a-premio__links a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:700 14px/1.2 Lato,sans-serif;color:var(--b);text-decoration:none;border-bottom:1.5px solid rgba(57,67,58,.3);transition:border-color .2s,color .2s}
@@ -183,7 +179,7 @@
 .mc-a-hito__img--sello{background:var(--b);display:flex;align-items:center;justify-content:center}
 .mc-a-hito__img--sello img{width:62%;height:auto;object-fit:contain}
 .mc-a-hito h3{font:900 21px/1.2 "Lato Nosotros",Lato,sans-serif;color:var(--b);margin-bottom:6px}
-.mc-a-hito p{font:400 15px/1.55 Lato,sans-serif;color:var(--b2)}
+.mc-a-hito p{font:400 15px/1.55 Lato,sans-serif;color:var(--s)}
 .mc-a-hist__avance{height:3px;margin-top:34px;border-radius:3px;background:rgba(57,67,58,.14);overflow:hidden}
 .mc-a-hist__avance i{display:block;height:100%;width:30%;background:var(--b);border-radius:3px;transform-origin:0 50%}
 
@@ -198,10 +194,9 @@
 .mc-a-personas li:last-child{border-bottom:0;padding-bottom:0}
 .mc-a-personas img{width:84px;height:84px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #FBF8F3,0 0 0 4.5px rgba(57,67,58,.25)}
 .mc-a-personas h3{font:900 19px/1.25 "Lato Nosotros",Lato,sans-serif;color:var(--b);margin-bottom:4px}
-.mc-a-personas h3 span{margin-left:8px;font:700 12px/1 Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--b2);vertical-align:2px}
-.mc-a-personas p{font:400 15.5px/1.55 Lato,sans-serif;color:var(--b2)}
+.mc-a-personas h3 span{margin-left:8px;font:700 11px/1 Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--s);vertical-align:2px}
+.mc-a-personas p{font:400 15.5px/1.55 Lato,sans-serif;color:var(--s)}
 .mc-a-equipo__mas{margin-top:26px;padding-top:22px;border-top:1px solid rgba(57,67,58,.12);font:italic 400 16px/1.5 Lato,sans-serif;color:var(--b2)}
-.mc-nos .mc-a-equipo__mas{margin-top:26px}
 
 /* ---------- Lo que hemos aprendido ---------- */
 .mc-a-apr{overflow:hidden;padding-top:72px}
