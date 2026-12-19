@@ -138,3 +138,10 @@ Pedido del dueño 10:19-10:30 (línea tocable integrada, flechas solo en celular
 - Arreglo dentro del bloque "historia 19 dic" de micelio-ux.js (= historia.js del commit d463e92, sha c1d8b59049bb1c07): fotos con draggable=false, dragstart bloqueado y liberación forzada al cancelar el puntero, salir de la ventana o mover sin botón.
 - Probado en maqueta con mouse real (Playwright): antes, tras soltar, el mouse seguía moviendo la línea (450 px); después, suelta y la línea se acomoda a la foto siguiente. En vivo: 9 de 9 fotos sin arrastre nativo.
 - Respaldo: respaldo-micelio-ux-js-2026-12-19-historia-arrastre.txt. Deshacer: pegar el historia.js del commit 958ad40 en ese bloque.
+
+## 19-dic 16:58 Chile: micelio unido al primer nodo + punto alineado al volver
+- Pedido del dueño: que el micelio no se despegue del inicio al arrastrar y que al volver a la primera foto no se descuadre (y que todo vaya también en celular).
+- Cambio: la hifa se dibuja desde el nodo de "México" hasta el último nodo y se revela hasta la perilla; el riel recorta solo a los lados. Al volver al inicio, la perilla queda exactamente sobre el primer nodo (antes quedaba un 4 % corrida).
+- En vivo: historia.css del commit 57643b2 (sha 5e3dc98297853575) e historia.js del commit 320b389 (sha a803e30039ed40ff), dentro de los bloques "historia 19 dic".
+- Verificado en vivo a 1924 y 394: a mitad de recorrido la línea parte en el primer nodo; al volver, nodo, perilla y línea en el mismo píxel (367/41); sin scroll horizontal.
+- Respaldos: respaldo-micelio-ux-css/-js-2026-12-19-historia-unida.txt.
