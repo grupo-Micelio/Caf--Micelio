@@ -12,6 +12,7 @@ El dueño eligió **"A · Los tres"** en la tarjeta (18-dic-2026, 22:54 Chile), 
 | Página (`custom-code-70521`) = `publicar/a-publicar-provisional.html` | Guardada 23:46 en el editor visual. Jumpseller la normaliza al guardar (cierra `<path>`, `<circle>`, `<ellipse>`): queda en 23.254 car. |
 | Revisión en vivo | 2545 px: un h1, 35 imágenes, ninguna rota, sin errores de consola, sin scroll horizontal. 1905 px: 288 de 288 elementos con el mismo estilo que la maqueta. 375 px: flechas en los bordes (40 px, a 40 % del alto), pasan las tres fotos, sin scroll horizontal. La red animada no cruza la portada |
 | Segunda revisión, 18-dic 23:54 Chile | Layout releído: 534.786 car., los otros hilos aún no lo guardan. El bloque CSS y el script en vivo son idénticos byte a byte a `publicar/a-publicar.css` y `publicar/a-publicar.js.html` (SHA-256 `7fc2a718fde488a6…` y `b1e270ba6e8574da…`). Página en vivo igual: a 2545 px un h1, 35 imágenes, ninguna rota; a 375 px flechas en (10, 340) y (325, 340), 40 × 40, pasan 0 > 1 > 2 > 1. Sin mención del alcalde ni de otra dirección |
+| CSS y JS llevados a archivos del tema (19-dic 00:03, hilo "Revisar y corregir código de la tienda") | Verificado 00:12: el bloque CSS está idéntico en `assets/micelio-ux.css` (mismo SHA-256, es lo último del archivo) y el script idéntico en `assets/micelio-ux.js`, dentro de su `try/catch`. `layout.liquid` mide 47.964 car. y ya no tiene nada de Nosotros. /nosotros en vivo igual: sin errores de consola; a 3181 y 1901 px un h1, ninguna imagen rota y sin scroll horizontal; a 371 px las flechas pasan 0 > 1 > 2 > 1 |
 | 16 fotos de personas (las sube el dueño, de `fotos-personas-A.zip`) | **Pendiente** (23:54: 0 de 16 en el tema) |
 | Cambiar la página a `publicar/a-publicar.html` (versión final, sin respaldo) | Pendiente: cuando estén las 16 fotos |
 
@@ -34,16 +35,18 @@ Captura para el dueño (maqueta en celular con las tres fotos finales y las flec
 
 ## Respaldos (activos del tema 996583)
 
-- `respaldo-layout-2026-12-19-nosotros.txt`: layout antes de A, 504.290 car.
+- `respaldo-layout-2026-12-19-nosotros.txt`: layout antes de A, 504.290 car. (solo referencia: el layout ya no lleva el CSS ni el JS).
 - `respaldo-custom-code-70521-2026-12-19-nosotros.txt`: HTML de la página Nosotros del 12-dic, 17.351 car.
 
-## Qué cambió en `layout.liquid`
+## Dónde vive el código de A (desde el 19-dic 00:03, en archivos del tema)
 
-1. **CSS** al final de `<style id="micelio-ux">`, después de "FIN REVISIÓN CÓDIGO 18 dic": desde `/* ===== NOSOTROS 18 dic · propuesta A "Los tres" …` hasta `/* ===== FIN NOSOTROS 18 dic ===== */` (24.892 car.). Todo con prefijo `.mc-nos` / `.mc-a-`. Incluye un `@font-face` "Lato Nosotros" 900 que el navegador solo descarga en Nosotros.
-2. **Script** `<script id="micelio-nosotros-a-js">` entre `<!-- NOSOTROS 18 dic -->` y `<!-- FIN NOSOTROS 18 dic -->`, justo después de `micelio-nosotros-js` (el del 12-dic). Ese script viejo y el CSS `.mc-ab-*` se quedan porque Inicio los usa. El nuevo no hace nada si la página no tiene `.mc-nos--a`.
-3. **Red animada** (`micelio-red-js`): `portadas` suma `, .mc-nos-hero`.
+Se guardó primero en `layout.liquid` (18-dic 23:15 y 23:43). El 19-dic a las 00:03 el hilo "Revisar y corregir código de la tienda" llevó todo el CSS y el JS de Micelio a dos archivos del tema, a pedido del dueño; su registro está en `project-files/web/archivos-tema-2026-12-19/PUBLICACION.md`. Lo de Nosotros quedó así:
 
-Coordinación del 18-dic 23:45: el hilo "Revisar y corregir código de la tienda" va a mover el CSS y el JS del layout a archivos del tema (`assets/micelio-ux.css` y `assets/micelio-ux.js`), con las mismas marcas de inicio y fin; el hilo "Auditar diseño y textos de la tienda" suma un bloque "AUDITORIA 18 dic" y el script `micelio-grano-entero-js`. Ambos quedaron avisados de partir desde la versión de 534.786 car. No guardar el layout sin releerlo y sin avisarles.
+1. **CSS** en `assets/micelio-ux.css`: desde `/* ===== NOSOTROS 18 dic · propuesta A "Los tres" …` hasta `/* ===== FIN NOSOTROS 18 dic ===== */` (24.892 car., idéntico a `publicar/a-publicar.css`). Todo con prefijo `.mc-nos` / `.mc-a-`. Incluye un `@font-face` "Lato Nosotros" 900 que el navegador solo descarga en Nosotros.
+2. **Script** en `assets/micelio-ux.js`: entre `/* NOSOTROS 18 dic */` y `/* FIN NOSOTROS 18 dic */`, con la marca `/* <script id="micelio-nosotros-a-js"> */` y dentro de un `try{ … }catch`, justo después de `micelio-nosotros-js` (el del 12-dic). El código de adentro es idéntico al de `publicar/a-publicar.js.html` (5.488 car. sin la etiqueta `<script>`). Ese script viejo y el CSS `.mc-ab-*` se quedan porque Inicio los usa. El nuevo no hace nada si la página no tiene `.mc-nos--a`.
+3. **Red animada** (`micelio-red-js`, en el mismo archivo): `portadas` suma `, .mc-nos-hero`.
+
+Para cambiar algo: leer el archivo con `GET /admin/cl/themes/code/996583/schema?type=content&paths[]=assets%2Fmicelio-ux.css` (o `micelio-ux.js`), reemplazar dentro del bloque y guardar con `PUT /admin/cl/themes/code/996583/schema` y `{paths:['assets/micelio-ux.css'], contents:[texto]}`. Releer justo antes de guardar: el hilo "Auditar diseño y textos de la tienda" va a sumar ahí un bloque "AUDITORIA 18 dic" y el script `micelio-grano-entero-js`. En los archivos no corre Liquid: las imágenes van con su URL completa, como ya van las de Nosotros.
 
 ## Ajustes al tema Beer encontrados al probar sin guardar
 
@@ -60,7 +63,7 @@ A 390 la página real usa 15 px más de ancho que la maqueta y algunos textos oc
 
 - **Página:** Editor visual > Nosotros > Código personalizado: pegar el contenido de `respaldo-custom-code-70521-2026-12-19-nosotros.txt` y Guardar. Con eso vuelve la página del 12-dic (su CSS y su script siguen en el tema).
 - **Solo las flechas:** borrar los dos `<button class="mc-a-trio__fl …">` del Código personalizado.
-- **Layout:** borrar el bloque CSS entre las marcas `NOSOTROS 18 dic`, borrar el script entre `<!-- NOSOTROS 18 dic -->` y `<!-- FIN NOSOTROS 18 dic -->`, y quitar `, .mc-nos-hero` de `portadas`. No pegar el respaldo entero del layout: borraría lo que otros hilos guardaron después.
+- **Estilo y movimiento:** en `assets/micelio-ux.css` borrar el bloque entre las marcas `NOSOTROS 18 dic`; en `assets/micelio-ux.js` borrar desde `/* NOSOTROS 18 dic */` hasta `/* FIN NOSOTROS 18 dic */` y quitar `, .mc-nos-hero` de `portadas`. No pegar entero `respaldo-layout-2026-12-19-nosotros.txt`: es de antes de A y de antes del paso a archivos, y borraría lo que otros hilos guardaron después.
 - **Activos `mc-n-*`:** pueden quedarse; no se cargan si la página no los usa.
 
 ## Código
