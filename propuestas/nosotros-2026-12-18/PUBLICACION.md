@@ -122,3 +122,13 @@ Teléfono real (solo ancho de 390 px en el computador) y "reducir movimiento" en
 - El dueño subió las 16 fotos con personas con el subidor (16/16 verificadas por hash). custom-code-70521 = publicar/a-publicar.html (commit 6e65ea6, incluye "Lo que hemos aprendido" nueva). Fin del modo provisional.
 - Respaldo de la versión provisional: activo respaldo-custom-code-70521-2026-12-19-fotos-reales.txt.
 - Verificado en vivo a 1905 y 375: 1 h1, 0 imágenes rotas, 0 data-mc-foto, sin scroll horizontal.
+
+## 19-dic 10:50 Chile: "Nuestra historia" con línea que crece como micelio (publicado)
+Pedido del dueño 10:19-10:30 (línea tocable integrada, flechas solo en celular junto a las fotos, foto del equipo con diplomas en el #37, línea "como el micelio que va avanzando poco a poco"). OK: "go ubelo" (10:37).
+- Foto nueva: activo mc-n-h-2026.webp (600x750, 36.862 B, sha256 b4f0126cccd99faf). Es de personas: subida directo al tema por trozos, NO está en el repo.
+- Estilo: bloque "/* historia 19 dic */ ... /* fin historia 19 dic */" justo antes de "FIN NOSOTROS 18 dic" en assets/micelio-ux.css (= historia-2026-12-19/historia.css, sha b5be0ef2dc99e706).
+- Script: mismo par de marcas antes de "/* FIN NOSOTROS 18 dic */" en assets/micelio-ux.js, en try/catch (= historia.js, sha c74a23f283e2bdbb). El script viejo de flechas/avance sigue, sobre elementos ocultos.
+- Página: custom-code-70521 = publicar/a-publicar.html del commit 958ad40 (sha 826e3a431f4fedbd).
+- Respaldos (activos): respaldo-micelio-ux-css-2026-12-19-historia.txt, respaldo-micelio-ux-js-2026-12-19-historia.txt, respaldo-custom-code-70521-2026-12-19-historia.txt.
+- Deshacer: pegar respaldo-custom-code-70521-2026-12-19-historia.txt en el Código personalizado y borrar los dos bloques "historia 19 dic" (estilo y script). Sin tocar lo demás.
+- Revisado en vivo a 1924 y 394 px: 1 h1, 0 imágenes rotas, sin scroll horizontal, línea crece hasta 100 %, ramitas encendidas, foto #37 carga (600x750), flechas ocultas en web y visibles en celular (la deshabilitada se oculta).
