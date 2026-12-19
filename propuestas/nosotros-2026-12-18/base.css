@@ -77,11 +77,12 @@ a{color:inherit}
 .mc-nos-sec--oscura{background:var(--b);color:#F4EFE6}
 .mc-nos-cab{max-width:640px;margin:0 0 44px}
 .mc-nos-cab--centro{margin-left:auto;margin-right:auto;text-align:center}
-.mc-nos-eyebrow{display:block;margin:0 0 12px;font:700 12px/1.2 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--s)}
+.mc-nos-eyebrow{display:block;margin:0 0 12px;font:700 12px/1.2 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--b2)}
 .mc-nos-sec--oscura .mc-nos-eyebrow{color:#B9BFB0}
 .mc-nos-tit{font:700 28px/1.2 Lato,sans-serif;letter-spacing:-.005em;color:var(--b)}
 .mc-nos-sec--oscura .mc-nos-tit{color:#F4EFE6}
-.mc-nos-baj{margin-top:12px;font:400 16px/1.6 Lato,sans-serif;color:var(--s)}
+.mc-nos-baj{margin-top:12px;font:400 16px/1.6 Lato,sans-serif;color:var(--b2)}
+.mc-nos .mc-nos-baj{margin-top:12px}
 .mc-nos-sec--oscura .mc-nos-baj{color:#C5CABF}
 
 /* Botones (iguales a Mayoristas) */
@@ -100,9 +101,11 @@ a{color:inherit}
 .mc-nos-hero__in{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;width:100%;max-width:1280px;margin:0 auto;padding:150px 32px 64px}
 .mc-nos-hero__txt{max-width:600px}
 .mc-nos-hero__e{margin:0 0 10px;font:500 15px/1 Lato,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#EEF0EC}
+.mc-nos .mc-nos-hero__e{margin-bottom:10px}
 .mc-nos-hero h1{margin:0 0 14px;font:300 clamp(38px,3.2vw,56px)/1.06 Lato,sans-serif;letter-spacing:-.01em;color:#fff}
 .mc-nos-hero h1 b{display:block;font-weight:900}
 .mc-nos-hero__p{margin:0 0 26px;font:400 17px/1.6 Lato,sans-serif;color:#D3DACF;max-width:470px}
+.mc-nos .mc-nos-hero__p{margin-bottom:26px}
 /* Píldora de reconocimientos (igual a Mayoristas) */
 .mc-nos-premio{display:flex;align-items:center;gap:18px;flex:none;padding:16px 24px 16px 16px;border-radius:999px;background:rgba(30,38,32,.62);border:1px solid rgba(244,239,230,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;text-decoration:none;transition:background .25s,border-color .25s,transform .25s}
 .mc-nos-premio:hover{background:rgba(30,38,32,.82);border-color:rgba(244,239,230,.6);transform:translateY(-2px)}
@@ -141,10 +144,11 @@ a{color:inherit}
   .mc-nos-hero__e{font-size:12px}
   .mc-nos-hero h1{font-size:32px}
   .mc-nos-hero__p{font-size:15px;margin-bottom:20px}
+  .mc-nos .mc-nos-hero__p{margin-bottom:20px}
   .mc-nos-btn{min-height:48px;padding:0 22px;font-size:14px}
   .mc-nos-premio{gap:12px;padding:10px 18px 10px 10px;max-width:100%}
   .mc-nos-premio__sellos img{width:60px;height:60px;padding:3px}
-  .mc-nos-premio__t small{font-size:10.5px;margin-bottom:4px}
+  .mc-nos-premio__t small{font-size:12px;margin-bottom:4px}
   .mc-nos-premio__t b{font-size:15px;max-width:190px}
   .mc-nos-premio__t i{font-size:12px;margin-top:4px}
   .mc-nos-fin{padding-bottom:72px}
