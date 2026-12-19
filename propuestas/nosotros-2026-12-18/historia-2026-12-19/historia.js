@@ -9,8 +9,12 @@
   var svg=s.querySelector('.mc-a-hist__hifa'), crece=s.querySelector('.mc-a-hist__crece'), NS='http://www.w3.org/2000/svg', ramas=[], meta=0, vis=0, anim=0, visto=false, W=0;
   function rnd(n){ var x=Math.sin(n*9301+49297)*233280; return x-Math.floor(x); }
   function el(t,a){ var e=document.createElementNS(NS,t); for(var k in a) e.setAttribute(k,a[k]); return e; }
+  /* 19-dic tarde: la hifa nace en el primer nodo y crece hacia el último (pedido del dueño: que no se despegue) */
+  function nodo(h){ var r=h.getBoundingClientRect(); return r.left+20.5; }
+  function tramoX(){ return nodo(hitos[hitos.length-1])-nodo(hitos[0]); }
+  function inicio(){ return nodo(hitos[0])-via.getBoundingClientRect().left; }
   function armar(){
-    var w=via.clientWidth; if(!svg||!w||w===W) return; W=w; ramas=[];
+    var w=Math.round(tramoX()); if(!svg||w<40||w===W) return; W=w; ramas=[];
     while(svg.firstChild) svg.removeChild(svg.firstChild);
     svg.setAttribute('width',w); svg.setAttribute('viewBox','0 0 '+w+' 50');
     var y=25, d='M0 '+y, x=0, i=0;
@@ -27,19 +31,19 @@
     }
     dibujar();
   }
-  function dibujar(){ if(crece) crece.style.width=(vis*100)+'%'; per.style.left=(vis*100)+'%'; ramas.forEach(function(r){ var on=r.x<vis-.004; r.p.classList.toggle('is-on',on); r.c.classList.toggle('is-on',on); }); }
+  function dibujar(){ var a=inicio(), t=a+vis*W; if(crece){ crece.style.left=a.toFixed(1)+'px'; crece.style.width=(vis*W).toFixed(1)+'px'; } per.style.left=t.toFixed(1)+'px'; ramas.forEach(function(r){ var on=r.x<vis-.004; r.p.classList.toggle('is-on',on); r.c.classList.toggle('is-on',on); }); }
   function crecer(){ var d=meta-vis; if(Math.abs(d)<.0012||quieto){ vis=meta; dibujar(); anim=0; return; } vis+=d*.045; dibujar(); anim=requestAnimationFrame(crecer); }
   function pintar(){ var m=max(), p=m?pista.scrollLeft/m:0; p=Math.min(1,Math.max(0,p)); meta=visto?Math.max(p,.04):0; fa.disabled=pista.scrollLeft<4; fs.disabled=pista.scrollLeft>m-4; if(!anim) anim=requestAnimationFrame(crecer); }
   if('IntersectionObserver' in window){ new IntersectionObserver(function(e){ if(e[0].isIntersecting&&!visto){ visto=true; pintar(); } },{threshold:.3}).observe(s); } else { visto=true; }
   if(document.documentElement.classList.contains('mc-captura')){ visto=true; quieto=true; }
   [fa,fs].forEach(function(b){ b.addEventListener('click',function(){ pista.scrollBy({left:paso()*(b===fa?-1:1),behavior:quieto?'auto':'smooth'}); }); });
-  function ir(e,suave){ var r=via.getBoundingClientRect(), p=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)); pista.scrollTo({left:p*max(),behavior:suave&&!quieto?'smooth':'auto'}); }
+  function ir(e,suave){ var r=via.getBoundingClientRect(), x=e.clientX-r.left, a0=inicio()+pista.scrollLeft, d=W-max(), p=d>r.width*.3?(x-a0)/d:x/r.width; p=Math.min(1,Math.max(0,p)); pista.scrollTo({left:p*max(),behavior:suave&&!quieto?'smooth':'auto'}); }
   var arr=false;
   via.addEventListener('pointerdown',function(e){ arr=true; via.classList.add('is-arrastre'); pista.style.scrollSnapType='none'; via.setPointerCapture(e.pointerId); ir(e,true); });
   via.addEventListener('pointermove',function(e){ if(arr) ir(e,false); });
   function soltar(){ if(!arr) return; arr=false; via.classList.remove('is-arrastre'); pista.style.scrollSnapType=''; }
   via.addEventListener('pointerup',soltar); via.addEventListener('pointercancel',soltar);
-  pista.addEventListener('scroll',pintar,{passive:true}); addEventListener('resize',function(){ armar(); pintar(); }); armar(); pintar();
+  pista.addEventListener('scroll',function(){ pintar(); dibujar(); },{passive:true}); addEventListener('resize',function(){ armar(); pintar(); }); armar(); pintar();
   /* arreglo 19-dic: la imagen quedaba pegada al mouse (el arrastre nativo de la foto cancelaba el puntero y nunca llegaba el "soltar") */
   [].forEach.call(pista.querySelectorAll('img'),function(i){ i.draggable=false; });
   pista.addEventListener('dragstart',function(e){ e.preventDefault(); });
