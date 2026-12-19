@@ -1,4 +1,5 @@
 /* ===== NOSOTROS 18 dic · propuesta A "Los tres" (común + A). Deshacer: borrar hasta FIN NOSOTROS 18 dic ===== */
+@font-face{font-family:"Lato Nosotros";font-weight:900;font-style:normal;font-display:swap;src:url(https://assets.jumpseller.com/store/micelio-cafe/themes/996583/mc-n-lato-900.woff2) format("woff2")}
 /* =====================================================================
    PUBLICAR · NOSOTROS 18 dic · común a las 3 propuestas
    ===================================================================== */
@@ -6,6 +7,8 @@
 .mc-nos *{box-sizing:border-box}
 .mc-nos img{display:block;max-width:100%}
 .mc-nos h1,.mc-nos h2,.mc-nos h3,.mc-nos p{margin:0}
+/* Beer pinta "h1 *" con su color y line-height 1: los hijos de los títulos heredan del título */
+.mc-nos :where(h1,h2,h3,h4,h5,h6) *{color:inherit;line-height:inherit;font-family:inherit}
 .mc-nos-eje{max-width:1280px;margin:0 auto;padding:0 32px}
 .mc-nos-sec{position:relative;padding:104px 0}
 .mc-nos-sec--oscura{background:var(--b);color:#F4EFE6}
@@ -35,7 +38,7 @@
 .mc-nos-hero__txt{max-width:600px}
 .mc-nos-hero__e{margin:0 0 10px;font:500 15px/1 Lato,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#EEF0EC}
 .mc-nos-hero h1{margin:0 0 14px;font:300 clamp(38px,3.2vw,56px)/1.06 Lato,sans-serif;letter-spacing:-.01em;color:#fff}
-.mc-nos-hero h1 b{display:block;font-weight:900}
+.mc-nos-hero h1 b{display:block;font-weight:900;font-family:"Lato Nosotros",Lato,sans-serif}
 .mc-nos-hero__p{margin:0 0 26px;font:400 17px/1.6 Lato,sans-serif;color:#D3DACF;max-width:470px}
 /* Píldora de reconocimientos (igual a Mayoristas) */
 .mc-nos-premio{display:flex;align-items:center;gap:18px;flex:none;padding:16px 24px 16px 16px;border-radius:999px;background:rgba(30,38,32,.62);border:1px solid rgba(244,239,230,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;text-decoration:none;transition:background .25s,border-color .25s,transform .25s}
@@ -45,7 +48,7 @@
 .mc-nos-premio__sellos img+img{margin-left:-14px}
 .mc-nos-premio__t{display:block;text-align:left}
 .mc-nos-premio__t small{display:block;font:500 12px/1.2 Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#D3DACF;margin-bottom:6px}
-.mc-nos-premio__t b{display:block;font:900 20px/1.15 Lato,sans-serif;max-width:230px}
+.mc-nos-premio__t b{display:block;font:900 20px/1.15 "Lato Nosotros",Lato,sans-serif;max-width:230px}
 .mc-nos-premio__t i{display:block;margin-top:6px;font:700 14px/1 Lato,sans-serif;font-style:normal;letter-spacing:.08em;color:#E9B7A6}
 
 /* ---------- Cierre: tostaduría y cafetería ---------- */
@@ -119,7 +122,7 @@
 .mc-a-premio__cifra{display:flex;align-items:baseline;gap:14px}
 .mc-a-premio__cifra span{font:700 13px/1 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--s)}
 .mc-a-premio--oscuro .mc-a-premio__cifra span{color:#B9BFB0}
-.mc-a-premio__cifra b{font:900 76px/1 Lato,sans-serif;letter-spacing:-.03em;color:var(--b);order:-1}
+.mc-a-premio__cifra b{font:900 76px/1 "Lato Nosotros",Lato,sans-serif;letter-spacing:-.03em;color:var(--b);order:-1}
 .mc-a-premio--oscuro .mc-a-premio__cifra b{color:#F4EFE6}
 .mc-a-premio h3{margin:10px 0 8px;font:700 18px/1.3 Lato,sans-serif;color:inherit}
 .mc-a-premio p{font:400 16px/1.6 Lato,sans-serif;color:var(--s);max-width:44ch}
@@ -143,7 +146,7 @@
 .mc-a-red__p.is-on .mc-a-red__v{opacity:0}
 .mc-a-red__t{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:34px 36px;opacity:0;transform:translateY(16px);transition:opacity .5s .15s,transform .6s .15s cubic-bezier(.2,.7,.2,1)}
 .mc-a-red__p.is-on .mc-a-red__t{opacity:1;transform:none}
-.mc-a-red__t b{display:block;font:900 34px/1.1 Lato,sans-serif;letter-spacing:-.01em;margin-bottom:10px}
+.mc-a-red__t b{display:block;font:900 34px/1.1 "Lato Nosotros",Lato,sans-serif;letter-spacing:-.01em;margin-bottom:10px}
 .mc-a-red__t span{display:block;max-width:40ch;font:400 17px/1.55 Lato,sans-serif;color:#E4E8E1}
 .mc-a-red__p:hover:not(.is-on) img{filter:saturate(.9) brightness(.78)}
 .mc-a-red__hifa{position:relative;height:40px;margin-top:20px}
@@ -174,7 +177,7 @@
 .mc-a-hito__img--dibujo img{width:78%;height:78%;object-fit:contain;opacity:.9}
 .mc-a-hito__img--sello{background:var(--b);display:flex;align-items:center;justify-content:center}
 .mc-a-hito__img--sello img{width:62%;height:auto;object-fit:contain}
-.mc-a-hito h3{font:900 21px/1.2 Lato,sans-serif;color:var(--b);margin-bottom:6px}
+.mc-a-hito h3{font:900 21px/1.2 "Lato Nosotros",Lato,sans-serif;color:var(--b);margin-bottom:6px}
 .mc-a-hito p{font:400 15px/1.55 Lato,sans-serif;color:var(--s)}
 .mc-a-hist__avance{height:3px;margin-top:34px;border-radius:3px;background:rgba(57,67,58,.14);overflow:hidden}
 .mc-a-hist__avance i{display:block;height:100%;width:30%;background:var(--b);border-radius:3px;transform-origin:0 50%}
@@ -189,7 +192,7 @@
 .mc-a-personas li{display:grid;grid-template-columns:84px 1fr;gap:20px;align-items:center;padding-bottom:22px;border-bottom:1px solid rgba(57,67,58,.12)}
 .mc-a-personas li:last-child{border-bottom:0;padding-bottom:0}
 .mc-a-personas img{width:84px;height:84px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #FBF8F3,0 0 0 4.5px rgba(57,67,58,.25)}
-.mc-a-personas h3{font:900 19px/1.25 Lato,sans-serif;color:var(--b);margin-bottom:4px}
+.mc-a-personas h3{font:900 19px/1.25 "Lato Nosotros",Lato,sans-serif;color:var(--b);margin-bottom:4px}
 .mc-a-personas h3 span{margin-left:8px;font:700 11px/1 Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--s);vertical-align:2px}
 .mc-a-personas p{font:400 15.5px/1.55 Lato,sans-serif;color:var(--s)}
 .mc-a-equipo__mas{margin-top:26px;padding-top:22px;border-top:1px solid rgba(57,67,58,.12);font:italic 400 16px/1.5 Lato,sans-serif;color:var(--b2)}
@@ -199,7 +202,7 @@
 .mc-a-apr__cinta{overflow:hidden;margin-bottom:56px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .mc-a-apr__fila{display:flex;align-items:center;gap:44px;width:max-content;animation:mcACinta 38s linear infinite}
 .mc-a-apr__cinta:hover .mc-a-apr__fila{animation-play-state:paused}
-.mc-a-apr__fila span{font:900 clamp(56px,7vw,112px)/1 Lato,sans-serif;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px rgba(244,239,230,.55);white-space:nowrap}
+.mc-a-apr__fila span{font:900 clamp(56px,7vw,112px)/1 "Lato Nosotros",Lato,sans-serif;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px rgba(244,239,230,.55);white-space:nowrap}
 .mc-a-apr__fila span:nth-of-type(3n+2){color:#F4EFE6;-webkit-text-stroke:0}
 .mc-a-apr__fila i{flex:none;width:18px;height:18px;border-radius:50%;background:#E9B7A6}
 @keyframes mcACinta{to{transform:translateX(-50%)}}
@@ -216,7 +219,7 @@
 @keyframes mcABrillo{0%,100%{transform:scale(.6);opacity:.4}50%{transform:scale(1.1);opacity:1}}
 .mc-a-apr__red{stroke-dasharray:120;animation:mcARed 4s ease-in-out infinite alternate}
 @keyframes mcARed{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
-.mc-a-apr__c h3{font:900 24px/1.2 Lato,sans-serif;color:#F4EFE6;margin-bottom:10px}
+.mc-a-apr__c h3{font:900 24px/1.2 "Lato Nosotros",Lato,sans-serif;color:#F4EFE6;margin-bottom:10px}
 .mc-a-apr__c p{font:400 16px/1.6 Lato,sans-serif;color:#C5CABF}
 
 /* ---------- Galería ---------- */
@@ -300,4 +303,6 @@
 /* ===== FIN NOSOTROS 18 dic · A ===== */
 /* Ajuste en vivo (tema Beer): la portada parte justo bajo la barra, igual que Mayoristas */
 html body div.main-container.main-container.main-container.main-container.main-container:has(.mc-nos){padding-top:var(--header-height,72px)!important}
+/* Beer corta palabras largas (overflow-wrap:break-word); la maqueta no */
+.mc-nos{overflow-wrap:normal}
 /* ===== FIN NOSOTROS 18 dic ===== */
