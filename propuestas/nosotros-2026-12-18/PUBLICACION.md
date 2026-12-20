@@ -170,3 +170,10 @@ Pedido del dueño 10:19-10:30 (línea tocable integrada, flechas solo en celular
 - Código: repo propuestas/nosotros-2026-12-18/equipo-2026-12-20/publicar/ (commit 7123b49).
 - Verificado en vivo a 1924 y 394: 3 tarjetas, fotos cargan, sin retratos, textos nuevos, flechas del celular avanzan, sin desborde. Capturas: web/nosotros-equipo-2026-12-20/en-vivo-*.
 - DESHACER: pegar el activo respaldo-custom-code-70521-2026-12-20-equipo.txt en el Código personalizado y borrar los dos bloques "equipo 20 dic" (respaldos completos: respaldo-micelio-ux-css/js-2026-12-20-equipo.txt; no pegarlos enteros si otros hilos guardaron después).
+
+## 20-dic ~19:40 portada alineada como Inicio + línea de historia pausada (PUBLICADO, "go" del dueño)
+- Portada: regla `@media (min-width:768px){.mc-a-hero .mc-nos-hero__in{padding-left:max(32px,calc((100% - 1280px)/2 + 32px))}}` agregada justo antes de `/* fin portada 20 dic */` en micelio-ux.css. Texto en x 347 a 1924 (igual que Inicio); celular sin cambio (22 px).
+- Línea: en micelio-ux.js, el contenido del bloque "historia 19 dic" (historia.js sha 28bbcbbc…, commit 1dd5ac1) se reemplazó por historia-2026-12-20-pausada/historia.js (commit c7b4331, sha 4eaaa283…): punta reposa en 58 % del riel, se acerca por tiempo (0,9 s, tope 380 px/s) y al volver al inicio se recoge hasta México.
+- Verificado en vivo a 1924 y 394: punta 1040/1052 y 215/217 tras aparecer, llega al último nodo, vuelve a 368/367 y 41/41 con 1 nodo encendido; sin desborde.
+- Respaldos (activos): respaldo-micelio-ux-css-2026-12-20-alineacion-linea.txt y respaldo-micelio-ux-js-2026-12-20-alineacion-linea.txt.
+- DESHACER: borrar la regla "20-dic: texto alineado al eje de 1280 px" y volver a pegar historia.js de 1dd5ac1 en el bloque "historia 19 dic" (no pegar respaldos enteros si otros hilos guardaron después).
