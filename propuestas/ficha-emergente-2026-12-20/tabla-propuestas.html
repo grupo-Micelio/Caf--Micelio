@@ -1,0 +1,98 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tabla de origen: 3 propuestas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#EEF0EC;font-family:Lato,system-ui,sans-serif;color:#39433A;padding:24px}
+.row{display:flex;gap:24px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.col{width:480px;max-width:100%}
+.lbl{font:900 13px/1 Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#A94A33;margin:0 0 10px}
+.card{background:#FBF8F3;border-radius:22px;padding:22px 24px;box-shadow:0 2px 14px rgba(57,67,58,.1)}
+.k{font:700 11px/1 Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#667667}
+.v{font:700 17px/1.25 Lato,sans-serif;color:#39433A}
+svg{display:block}
+.ic{stroke:#39433A;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tr{stroke:#A94A33}
+/* ===== A ruta del grano ===== */
+.A{position:relative;padding-left:62px}
+.A .hy{position:absolute;left:21px;top:22px;width:3px;bottom:22px;background:#DDE1D8;border-radius:3px;overflow:hidden}
+.A .hy i{display:block;width:100%;height:0;background:linear-gradient(#C98A5C,#A94A33);transition:height 2.2s ease-out}
+.in .A .hy i{height:100%}
+.A .it{position:relative;padding:13px 0;opacity:0;transform:translateX(-10px);transition:.5s;transition-delay:calc(var(--n)*.35s)}
+.in .A .it{opacity:1;transform:none}
+.A .it+.it{border-top:1px solid #E8E4DA}
+.A .nd{position:absolute;left:-62px;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #A94A33;display:grid;place-items:center;transform:scale(.6);transition:.5s;transition-delay:calc(var(--n)*.35s)}
+.in .A .nd{transform:none}
+.A .nd svg{width:24px;height:24px}
+.A .it:hover .nd{background:#A94A33}.A .it:hover .nd .ic{stroke:#fff}
+.A .it:hover .v{color:#A94A33}
+/* ===== B altura ===== */
+.B .alt{background:linear-gradient(#E9EEE6,#F6F2EA);border-radius:16px;padding:14px 16px 10px;position:relative;overflow:hidden}
+.B .alt svg{width:100%;height:auto}
+.B .mt{fill:#515E52}.B .mt2{fill:#667667;opacity:.55}
+.B .flag{transform:translate(0,var(--y0));transition:transform 2.4s cubic-bezier(.3,.7,.2,1)}
+.in .B .flag{transform:translate(0,0)}
+.B .num{font:900 34px/1 Lato,sans-serif;color:#39433A}.B .num small{font:700 13px Lato,sans-serif;color:#667667;margin-left:4px}
+.B .ped{display:flex;align-items:flex-end;justify-content:space-between;margin-top:6px}
+.B .pin{display:inline-flex;gap:8px;align-items:center;margin-top:14px;padding:9px 14px;border-radius:99px;background:#fff;border:1px solid #DFE3DB;font:700 14px Lato,sans-serif}
+.B .pin i{width:9px;height:9px;border-radius:50%;background:#A94A33;box-shadow:0 0 0 0 rgba(169,74,51,.5);animation:pu 2s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 9px rgba(169,74,51,0)}100%{box-shadow:0 0 0 0 rgba(169,74,51,0)}}
+.B .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.B .g3>div{background:#fff;border:1px solid #E3E6DE;border-radius:14px;padding:12px;text-align:center}
+.B .g3 svg{margin:0 auto 6px;width:34px;height:34px}
+.B .g3 .v{font-size:14px}
+.B .gota{animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(3px)}}
+/* ===== C mosaico ===== */
+.C{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.C .t{background:#fff;border:1px solid #E3E6DE;border-radius:16px;padding:14px 14px 12px;min-height:104px;position:relative;cursor:pointer;transition:transform .25s,box-shadow .25s;opacity:0;transform:translateY(12px)}
+.in .C .t{opacity:1;transform:none;transition:opacity .5s,transform .5s;transition-delay:calc(var(--n)*.18s)}
+.C .t:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(57,67,58,.12)}
+.C .t.w{grid-column:1/-1;display:flex;gap:14px;align-items:center;min-height:0;background:#39433A}
+.C .t.w .k{color:#B9C2B6}.C .t.w .v{color:#fff}
+.C .t.w .ic{stroke:#F2B79A}
+.C .t svg{width:34px;height:34px;margin-bottom:8px}.C .t.w svg{margin:0;flex:none;width:40px;height:40px}
+.C .cnt{font:900 28px/1 Lato,sans-serif;color:#39433A}.C .cnt small{font:700 13px Lato,sans-serif;color:#667667;margin-left:3px}
+.C .bar{height:6px;border-radius:9px;background:#E6E9E2;margin-top:9px;overflow:hidden}
+.C .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C98A5C,#A94A33);transition:width 2s .6s}
+.in .C .bar i{width:var(--w)}
+.C .dr{fill:#C98A5C;opacity:.85}
+.C .llena{transform:translateY(14px);transition:transform 2s .8s}
+.in .C .llena{transform:none}
+.C .brote{stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset 1.6s .5s}
+.in .C .brote{stroke-dashoffset:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.A .it,.C .t{opacity:1;transform:none}.A .hy i{height:100%}.B .flag{transform:none}.C .bar i{width:var(--w)}}
+@media(max-width:520px){body{padding:12px}.card{padding:18px 16px}.A{padding-left:56px}.A .nd{left:-56px}.B .num{font-size:28px}}
+</style>
+<body><div class="row" id="r">
+<div class="col"><p class="lbl">A · Ruta del grano</p><div class="card"><div class="A"><div class="hy"><i></i></div>
+ <div class="it" style="--n:0"><span class="nd"><svg viewBox="0 0 24 24" class="ic"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg></span><div class="k">Origen</div><div class="v">Nororiente de Caldas, Manzanares, Colombia</div></div>
+ <div class="it" style="--n:1"><span class="nd"><svg viewBox="0 0 24 24" class="ic"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><div class="k">Finca</div><div class="v">Regional</div></div>
+ <div class="it" style="--n:2"><span class="nd"><svg viewBox="0 0 24 24" class="ic"><path d="M12 21V11"/><path d="M12 14C7 14 5 11 5 7c4 0 7 2 7 7z"/><path d="M12 12c0-4 2-6 7-6 0 4-2 6-7 6z"/></svg></span><div class="k">Varietal</div><div class="v">Castillo, Caturra</div></div>
+ <div class="it" style="--n:3"><span class="nd"><svg viewBox="0 0 24 24" class="ic"><path d="M2 20l7-12 4 7 3-4 6 9z"/></svg></span><div class="k">Altitud</div><div class="v">1.700 m s.n.m.</div></div>
+ <div class="it" style="--n:4"><span class="nd"><svg viewBox="0 0 24 24" class="ic"><path d="M12 3c3.2 4.4 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.8-6.6 6-11z"/></svg></span><div class="k">Proceso</div><div class="v">Lavado</div></div>
+</div></div></div>
+
+<div class="col"><p class="lbl">B · Altura y origen</p><div class="card"><div class="B">
+ <div class="alt"><svg viewBox="0 0 400 130"><path class="mt2" d="M0 130V80l60-38 50 34 60-52 70 62 55-34 105 78z"/><path class="mt" d="M0 130V104l90-56 70 50 70-70 90 76 80-40v66z"/>
+  <g class="flag" style="--y0:52px"><line x1="230" y1="28" x2="230" y2="2" stroke="#A94A33" stroke-width="2.4"/><path d="M230 2h22l-6 6 6 6h-22z" fill="#A94A33"/></g>
+  <g stroke="#9CA195" stroke-width="1" stroke-dasharray="3 4"><line x1="20" y1="28" x2="380" y2="28"/></g></svg>
+  <div class="ped"><div><div class="k">Altitud</div><div class="num"><span id="nb">1.700</span><small>m s.n.m.</small></div></div><div class="k" style="text-align:right">Zona cafetera<br>de Caldas</div></div></div>
+ <span class="pin"><i></i>Nororiente de Caldas, Manzanares, Colombia</span>
+ <div class="g3">
+  <div><svg viewBox="0 0 24 24" class="ic"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><div class="k">Finca</div><div class="v">Regional</div></div>
+  <div><svg viewBox="0 0 24 24" class="ic"><path d="M12 21V11"/><path d="M12 14C7 14 5 11 5 7c4 0 7 2 7 7z"/><path d="M12 12c0-4 2-6 7-6 0 4-2 6-7 6z"/></svg><div class="k">Varietal</div><div class="v">Castillo, Caturra</div></div>
+  <div><svg viewBox="0 0 24 24" class="ic gota"><path class="tr" d="M12 3c3.2 4.4 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.8-6.6 6-11z"/></svg><div class="k">Proceso</div><div class="v">Lavado</div></div>
+ </div></div></div></div>
+
+<div class="col"><p class="lbl">C · Mosaico con íconos vivos</p><div class="card"><div class="C">
+ <div class="t w" style="--n:0"><svg viewBox="0 0 24 24" class="ic"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg><div><div class="k">Origen</div><div class="v">Nororiente de Caldas, Manzanares, Colombia</div></div></div>
+ <div class="t" style="--n:1"><svg viewBox="0 0 24 24" class="ic"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><div class="k">Finca</div><div class="v">Regional</div></div>
+ <div class="t" style="--n:2"><svg viewBox="0 0 24 24" class="ic"><path class="brote tr" d="M12 21V11"/><path class="brote" d="M12 14C7 14 5 11 5 7c4 0 7 2 7 7z"/><path class="brote" d="M12 12c0-4 2-6 7-6 0 4-2 6-7 6z"/></svg><div class="k">Varietal</div><div class="v">Castillo, Caturra</div></div>
+ <div class="t" style="--n:3"><div class="k">Altitud</div><div class="cnt"><span id="nc">1.700</span><small>m s.n.m.</small></div><div class="bar" style="--w:68%"><i></i></div></div>
+ <div class="t" style="--n:4"><svg viewBox="0 0 24 24" class="ic"><defs><clipPath id="cg"><path d="M12 3c3.2 4.4 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.8-6.6 6-11z"/></clipPath></defs><path d="M12 3c3.2 4.4 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.8-6.6 6-11z"/><g clip-path="url(#cg)"><rect class="dr llena" x="4" y="10" width="16" height="12" stroke="none"/></g></svg><div class="k">Proceso</div><div class="v">Lavado</div></div>
+</div></div></div>
+</div>
+<script>
+setTimeout(function(){document.getElementById('r').classList.add('in')},150);
+function cont(id,to,ms){var e=document.getElementById(id),t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/ms),v=Math.round(to*(1-Math.pow(1-p,3)));e.textContent=v.toLocaleString('es-CL');if(p<1)requestAnimationFrame(f)})(t0)}
+cont('nb',1700,2400);cont('nc',1700,2000);
+</script></html>
