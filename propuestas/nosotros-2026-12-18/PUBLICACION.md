@@ -145,3 +145,10 @@ Pedido del dueño 10:19-10:30 (línea tocable integrada, flechas solo en celular
 - En vivo: historia.css del commit 57643b2 (sha 5e3dc98297853575) e historia.js del commit 320b389 (sha a803e30039ed40ff), dentro de los bloques "historia 19 dic".
 - Verificado en vivo a 1924 y 394: a mitad de recorrido la línea parte en el primer nodo; al volver, nodo, perilla y línea en el mismo píxel (367/41); sin scroll horizontal.
 - Respaldos: respaldo-micelio-ux-css/-js-2026-12-19-historia-unida.txt.
+
+## 20-dic 18:30 Chile: punta al medio, puntos que se completan y final que continúa (publicado)
+- Pedido del dueño 20-dic 18:18 y OK "go ssubelo" (18:26). Código escrito por Sonnet (regla del proyecto), revisado por Claude.
+- La punta del micelio queda al centro de la pantalla; cada nodo alcanzado se rellena (.mc-a-hito.is-cumplido) con una onda (.mc-a-hito__onda); al final el último nodo late (.is-final) y sale una línea que se desvanece (.mc-a-hist__sigue). Con "reducir movimiento": sin onda ni latido.
+- En vivo: historia.css (sha 55f6cd941ef5c337) e historia.js (sha 28bbcbbc36e780a8) del commit 1dd5ac1, en los bloques "historia 19 dic" de micelio-ux.css/.js.
+- Verificado en vivo: web 1924 -> punta 955 = centro 955 al inicio y a mitad (2 y 5 nodos completos), al final punta = último nodo 1283, 9/9 completos, latido activo; celular 394 -> 190 = centro, al final 92 = último nodo, 9/9. Sin errores ni scroll horizontal.
+- Respaldos: respaldo-micelio-ux-css/-js-2026-12-20-historia-medio.txt. Deshacer: volver a historia.css 57643b2 e historia.js 320b389 en esos bloques.
