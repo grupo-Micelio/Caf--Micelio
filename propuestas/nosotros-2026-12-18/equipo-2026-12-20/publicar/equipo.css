@@ -1,0 +1,43 @@
+/* equipo 20 dic */
+/* Equipo B: tres tarjetas */
+.mc-nos .mc-a-eqb .mc-a-eqb-tit{text-align:center;margin-bottom:32px}
+.mc-nos .mc-a-eqb-banner{margin:0 auto 36px;max-width:1120px;border-radius:24px;overflow:hidden;aspect-ratio:16/7;box-shadow:0 30px 60px -40px rgba(30,38,32,.6)}
+.mc-nos .mc-a-eqb-banner img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 36%}
+.mc-nos .mc-a-eqb-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1120px;margin:0 auto}
+.mc-nos .mc-a-eqb-lista:focus-visible{outline:2px solid var(--b);outline-offset:4px;border-radius:20px}
+.mc-nos .mc-a-eqb-c{background:#FBF8F3;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -30px rgba(30,38,32,.5);transition:transform .3s ease,box-shadow .3s ease;display:flex;flex-direction:column}
+.mc-nos .mc-a-eqb-c__img{aspect-ratio:4/3;overflow:hidden}
+.mc-nos .mc-a-eqb-c__img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.mc-nos .mc-a-eqb-c__cuerpo{position:relative;padding:24px 26px 30px}
+.mc-nos .mc-a-eqb-c h3{font:900 20px/1.25 Lato,sans-serif;color:var(--b);margin:0 0 4px}
+.mc-nos .mc-a-eqb-c__h{font:700 15px/1.35 Lato,sans-serif;color:var(--b2);margin:0 0 12px}
+.mc-nos .mc-a-eqb-c__s{font:400 15.5px/1.6 Lato,sans-serif;color:#39433A;margin:0}
+.mc-nos .mc-a-eqb-fl{display:none}
+.mc-nos .mc-a-eqb-mas{max-width:1120px;margin:36px auto 0;text-align:center;font:italic 400 16px/1.5 Lato,sans-serif;color:var(--b2)}
+@media (hover:hover) and (min-width:768px){
+  .mc-nos .mc-a-eqb-c:hover{transform:translateY(-6px);box-shadow:0 28px 50px -28px rgba(30,38,32,.55)}
+}
+@media (max-width:991px) and (min-width:768px){
+  .mc-nos .mc-a-eqb-lista{gap:16px}.mc-nos .mc-a-eqb-c__cuerpo{padding:20px 18px 24px}
+}
+@media (max-width:767px){
+  .mc-nos .mc-a-eqb .mc-a-eqb-tit{margin-bottom:22px}
+  .mc-nos .mc-a-eqb-banner{aspect-ratio:4/3;border-radius:20px;margin-bottom:26px}
+  .mc-nos .mc-a-eqb-banner img{object-position:50% 34%}
+  .mc-nos .mc-a-eqb-wrap{margin:0 -20px}
+  .mc-nos .mc-a-eqb-lista{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 18px;scroll-padding:0 20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .mc-nos .mc-a-eqb-lista::-webkit-scrollbar{display:none}
+  .mc-nos .mc-a-eqb-c{flex:0 0 86%;scroll-snap-align:start}
+  .mc-nos .mc-a-eqb-fl{display:flex;justify-content:center;gap:14px;margin-top:4px}
+  .mc-nos .mc-a-eqb-fl__b{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--b);background:#EEF0EC;color:var(--b);display:grid;place-items:center;cursor:pointer;padding:0;transition:background .2s,color .2s}
+  .mc-nos .mc-a-eqb-fl__b:hover{background:var(--b);color:#F4EFE6}
+  .mc-nos .mc-a-eqb-fl__b:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+  .mc-nos .mc-a-eqb-fl__b[disabled]{cursor:default;background:#EEF0EC;color:rgba(57,67,58,.3);border-color:rgba(57,67,58,.25)}
+  .mc-nos .mc-a-eqb-fl__b svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .mc-nos .mc-a-eqb-mas{margin-top:22px}
+}
+@media (prefers-reduced-motion: reduce){
+  .mc-nos .mc-a-eqb-c{transition:none}.mc-nos .mc-a-eqb-c:hover{transform:none}
+  .mc-nos .mc-a-eqb-lista{scroll-behavior:auto}
+}
+/* fin equipo 20 dic */
