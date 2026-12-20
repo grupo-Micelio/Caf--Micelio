@@ -31,9 +31,24 @@
     }
     dibujar();
   }
-  function dibujar(){ var a=inicio(), t=a+vis*W; if(crece){ crece.style.left=a.toFixed(1)+'px'; crece.style.width=(vis*W).toFixed(1)+'px'; } per.style.left=t.toFixed(1)+'px'; ramas.forEach(function(r){ var on=r.x<vis-.004; r.p.classList.toggle('is-on',on); r.c.classList.toggle('is-on',on); }); }
-  function crecer(){ var d=meta-vis; if(Math.abs(d)<.0012||quieto){ vis=meta; dibujar(); anim=0; return; } vis+=d*.045; dibujar(); anim=requestAnimationFrame(crecer); }
-  function pintar(){ var m=max(), p=m?pista.scrollLeft/m:0; p=Math.min(1,Math.max(0,p)); meta=visto?p:0; fa.disabled=pista.scrollLeft<4; fs.disabled=pista.scrollLeft>m-4; if(!anim) anim=requestAnimationFrame(crecer); }
+  /* 20-dic: la punta (tip, en px de viewport) busca el centro del riel, acotada entre el primer y el último nodo */
+  var tip=null, ult=hitos[hitos.length-1], sigue=document.createElement('span');
+  sigue.className='mc-a-hist__sigue'; sigue.setAttribute('aria-hidden','true'); ult.appendChild(sigue);
+  [].forEach.call(hitos,function(h){ var o=document.createElement('span'); o.className='mc-a-hito__onda'; o.setAttribute('aria-hidden','true'); h.appendChild(o); });
+  function objetivo(){ var n0=nodo(hitos[0]); if(!visto) return n0; var r=via.getBoundingClientRect(); var c=r.left+r.width/2, m=max(), sl=pista.scrollLeft, nL=nodo(ult), fin=nL-(m-sl); /* nodo final con la pista al tope */
+    if(m>0&&fin>c){ var w=Math.min(1,Math.max(0,(sl/m-.85)/.15)); c+= (fin-c)*w; } /* si el último nodo no alcanza el centro, la punta lo busca al llegar al final */
+    return Math.min(nL,Math.max(n0,c)); }
+  function dibujar(){
+    var n0=nodo(hitos[0]), nL=nodo(ult); if(tip===null) tip=n0;
+    tip=Math.min(nL,Math.max(n0,tip)); var len=Math.min(W,tip-n0), a=inicio();
+    if(crece){ crece.style.left=a.toFixed(1)+'px'; crece.style.width=len.toFixed(1)+'px'; }
+    per.style.left=(a+len).toFixed(1)+'px';
+    var f=W?len/W:0; ramas.forEach(function(r){ var on=r.x<f-.004; r.p.classList.toggle('is-on',on); r.c.classList.toggle('is-on',on); });
+    [].forEach.call(hitos,function(h){ h.classList.toggle('is-cumplido',visto&&nodo(h)<=tip+1); });
+    var fin=visto&&tip>=nL-1; ult.classList.toggle('is-final',fin); s.classList.toggle('is-fin',fin);
+  }
+  function crecer(){ var d=objetivo()-(tip===null?nodo(hitos[0]):tip); if(Math.abs(d)<.4||quieto){ tip=(tip===null?nodo(hitos[0]):tip)+d; dibujar(); anim=0; return; } tip+=d*.07; dibujar(); anim=requestAnimationFrame(crecer); }
+  function pintar(){ var m=max(); fa.disabled=pista.scrollLeft<4; fs.disabled=pista.scrollLeft>m-4; if(!anim) anim=requestAnimationFrame(crecer); }
   if('IntersectionObserver' in window){ new IntersectionObserver(function(e){ if(e[0].isIntersecting&&!visto){ visto=true; pintar(); } },{threshold:.3}).observe(s); } else { visto=true; }
   if(document.documentElement.classList.contains('mc-captura')){ visto=true; quieto=true; }
   [fa,fs].forEach(function(b){ b.addEventListener('click',function(){ pista.scrollBy({left:paso()*(b===fa?-1:1),behavior:quieto?'auto':'smooth'}); }); });
@@ -43,7 +58,7 @@
   via.addEventListener('pointermove',function(e){ if(arr) ir(e,false); });
   function soltar(){ if(!arr) return; arr=false; via.classList.remove('is-arrastre'); pista.style.scrollSnapType=''; }
   via.addEventListener('pointerup',soltar); via.addEventListener('pointercancel',soltar);
-  pista.addEventListener('scroll',function(){ pintar(); dibujar(); },{passive:true}); addEventListener('resize',function(){ armar(); pintar(); }); armar(); pintar();
+  pista.addEventListener('scroll',function(){ dibujar(); pintar(); },{passive:true}); addEventListener('resize',function(){ armar(); pintar(); }); armar(); pintar();
   /* arreglo 19-dic: la imagen quedaba pegada al mouse (el arrastre nativo de la foto cancelaba el puntero y nunca llegaba el "soltar") */
   [].forEach.call(pista.querySelectorAll('img'),function(i){ i.draggable=false; });
   pista.addEventListener('dragstart',function(e){ e.preventDefault(); });
