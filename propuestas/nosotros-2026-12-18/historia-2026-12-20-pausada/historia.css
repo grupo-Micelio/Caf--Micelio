@@ -1,0 +1,88 @@
+/* ---------- Nuestra historia · flechas sobre la línea (propuesta 19 dic) ---------- */
+.mc-a-hist .mc-a-hist__flechas,.mc-a-hist .mc-a-hist__avance{display:none}
+.mc-a-hist__marco{position:relative}
+.mc-a-hist .mc-nos-cab{margin-bottom:44px}
+.mc-a-hito__f{z-index:2}
+.mc-a-hist__riel{position:absolute;left:0;right:0;top:-5px;height:42px;pointer-events:none}
+.mc-a-hist__riel-eje{display:flex;align-items:center;gap:14px;height:100%}
+.mc-a-hist__fl{pointer-events:auto;position:relative;z-index:3;flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--b);background:#EEF0EC;color:var(--b);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 8px #EEF0EC;transition:background .2s,color .2s,opacity .2s}
+.mc-a-hist__fl:hover{background:var(--b);color:#F4EFE6}
+.mc-a-hist__fl:focus-visible{outline:2px solid var(--b);outline-offset:4px}
+.mc-a-hist__fl[disabled]{cursor:default;background:#EEF0EC;color:rgba(57,67,58,.3);border-color:rgba(57,67,58,.25)}
+.mc-a-hist__fl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mc-a-hist__fl--a{margin-right:auto}.mc-a-hist__fl--s{margin-left:auto}
+.mc-a-hist__via{pointer-events:auto;position:absolute;left:0;right:0;top:50%;height:22px;margin-top:-11px;cursor:pointer;z-index:1;touch-action:none}
+.mc-a-hist__via::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;border-radius:2px;background:rgba(57,67,58,.2)}
+.mc-a-hist__lleno{position:absolute;left:0;top:10px;height:2px;border-radius:2px;background:var(--b);width:0}
+.mc-a-hist__perilla{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--b);box-shadow:0 0 0 4px rgba(57,67,58,.15);left:0;transition:box-shadow .2s}
+.mc-a-hist__via:hover .mc-a-hist__perilla,.mc-a-hist__via.is-arrastre .mc-a-hist__perilla{box-shadow:0 0 0 7px rgba(57,67,58,.18)}
+.mc-a-hist__riel-eje{position:relative}
+.mc-a-hist__tramo{position:absolute;left:92px;right:92px;top:0;bottom:0}
+@media (max-width:767px){
+  .mc-a-hist .mc-nos-cab{margin-bottom:30px}
+  .mc-a-hist__fl{width:38px;height:38px;box-shadow:0 0 0 6px #EEF0EC}
+  .mc-a-hist__riel{top:-3px;height:38px}
+  .mc-a-hist__tramo{left:72px;right:72px}
+}
+/* nodos: la línea va arriba y cada capítulo cuelga de ella */
+.mc-a-hito{padding-top:50px}
+.mc-a-hist__lista::before{top:20px}
+.mc-a-hito::before{content:"";position:absolute;left:14px;top:14px;width:13px;height:13px;border-radius:50%;background:#EEF0EC;border:2px solid var(--b);box-sizing:border-box}
+.mc-a-hito::after{content:"";position:absolute;left:19.5px;top:27px;width:2px;height:23px;background:rgba(57,67,58,.35)}
+.mc-a-hist__riel{top:0;height:42px}
+@media (max-width:767px){ .mc-a-hist__riel{top:1px;height:38px} .mc-a-hito{padding-top:48px} }
+/* v2: flechas a los costados de las fotos (pedido 19-dic 10:24) */
+.mc-a-hist__fl{position:absolute;top:287px;margin-top:-23px;width:46px;height:46px;box-shadow:0 6px 18px -8px rgba(30,38,32,.45)}
+.mc-a-hist__fl--a{left:max(12px,calc((100% - 1280px)/2 - 42px));margin-right:0}
+.mc-a-hist__fl--s{right:max(12px,calc((100% - 1280px)/2 - 42px));margin-left:0}
+.mc-a-hist__tramo{left:32px;right:32px}
+@media (max-width:1400px){ .mc-a-hist__fl{background:rgba(238,240,236,.85);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)} }
+@media (max-width:767px){
+  .mc-a-hist__fl{top:calc(98px + min(76vw,300px)*.625);margin-top:-20px;width:40px;height:40px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;box-shadow:none}
+  .mc-a-hist__fl--a{left:10px}.mc-a-hist__fl--s{right:10px}
+  .mc-a-hist__fl[disabled]{display:none}
+  .mc-a-hist__tramo{left:20px;right:20px}
+}
+/* v3: izquierda en el borde de la primera foto, derecha en el borde de la pantalla (pines del dueño) */
+@media (min-width:768px){
+  .mc-a-hist__fl--a{left:calc(max(32px,(100% - 1280px)/2 + 32px) - 23px)}
+  .mc-a-hist__fl--s{right:20px}
+  .mc-a-hist__fl{background:rgba(238,240,236,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+}
+/* v4: sin flechas en web (pedido 19-dic 10:27); se recorre con la línea, arrastrando o con la rueda */
+@media (min-width:768px){ .mc-a-hist__fl{display:none} }
+/* v6: la línea crece como una hifa, en píxeles (pedido 19-dic 10:30) */
+.mc-a-hist__lleno{display:none}
+.mc-a-hist__via::before{opacity:.7}
+.mc-a-hist__crece{position:absolute;left:0;top:-14px;height:50px;width:0;overflow:hidden;pointer-events:none}
+.mc-a-hist__hifa{position:absolute;left:0;top:0;height:50px;overflow:visible}
+.mc-a-hist__hifa path{fill:none;stroke:var(--b);stroke-linecap:round;stroke-linejoin:round}
+.mc-a-hist__hifa-t{stroke-width:2.4}
+.mc-a-hist__rama{stroke-width:1.2;opacity:.75;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.3,1)}
+.mc-a-hist__rama.is-on{stroke-dashoffset:0}
+.mc-a-hist__punta{fill:var(--b);opacity:0;transition:opacity .6s .9s}
+.mc-a-hist__punta.is-on{opacity:.6}
+.mc-a-hist__perilla{box-shadow:0 0 0 4px rgba(57,67,58,.15),0 0 12px 2px rgba(57,67,58,.18)}
+@media (prefers-reduced-motion:reduce){ .mc-a-hist__rama,.mc-a-hist__punta{transition:none} }
+/* 19-dic tarde: la hifa va pegada al primer nodo; el riel recorta solo a los lados */
+.mc-a-hist__riel{clip-path:inset(-30px 0 -30px 0)}
+.mc-a-hist__crece{left:0}
+/* 20-dic: nodos cumplidos, onda, pulso final y continuación */
+.mc-a-hito::before{transition:background .35s,box-shadow .35s}
+.mc-a-hito.is-cumplido::before{background:var(--b)}
+.mc-a-hito__onda{position:absolute;left:14px;top:14px;width:13px;height:13px;border-radius:50%;border:1.5px solid var(--b);box-sizing:border-box;opacity:0;pointer-events:none;z-index:1}
+.mc-a-hito.is-cumplido .mc-a-hito__onda{animation:mc-a-onda .7s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes mc-a-onda{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(3.1)}}
+.mc-a-hito.is-final::before{animation:mc-a-latido 2.4s ease-in-out infinite}
+@keyframes mc-a-latido{0%,100%{box-shadow:0 0 0 0 rgba(57,67,58,.32)}50%{box-shadow:0 0 0 7px rgba(57,67,58,.06),0 0 12px 3px rgba(57,67,58,.14)}}
+.mc-a-hist__sigue{position:absolute;left:27.5px;top:19.5px;width:90px;height:2px;border-radius:2px;background:linear-gradient(to right,var(--b),rgba(57,67,58,0));transform:scaleX(0);transform-origin:left center;opacity:0;pointer-events:none;transition:transform .9s cubic-bezier(.2,.7,.3,1) .15s,opacity .5s}
+.mc-a-hito.is-final .mc-a-hist__sigue{transform:scaleX(1);opacity:1}
+@media (max-width:767px){ .mc-a-hist__sigue{width:60px} }
+@media (prefers-reduced-motion:reduce){
+  .mc-a-hito__onda{display:none}
+  .mc-a-hito.is-final::before{animation:none;box-shadow:0 0 0 5px rgba(57,67,58,.12)}
+  .mc-a-hito::before,.mc-a-hist__sigue{transition:none}
+}
+.mc-captura .mc-a-hito__onda{display:none}
+.mc-captura .mc-a-hito.is-final::before{animation:none;box-shadow:0 0 0 5px rgba(57,67,58,.12)}
+.mc-captura .mc-a-hito::before,.mc-captura .mc-a-hist__sigue{transition:none}
