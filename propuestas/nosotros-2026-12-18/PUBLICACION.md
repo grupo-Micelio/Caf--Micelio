@@ -160,3 +160,13 @@ Pedido del dueño 10:19-10:30 (línea tocable integrada, flechas solo en celular
 - Dónde: bloque "/* portada 20 dic */ ... /* fin portada 20 dic */" dentro del CSS de Nosotros en assets/micelio-ux.css (= propuestas/nosotros-2026-12-18/portada-2026-12-20/portada.css, commit 68c8d3d) + custom-code-70521.
 - Verificado en vivo a 1924 y 394: orden Stefan 0 / Vale 637 / Leo 1275, un h1, 2 menciones de la feria, sin texto viejo, sin desborde, texto abajo a la izquierda sin tapar caras. Captura: portada-en-vivo-2026-12-20.jpg.
 - Deshacer: pegar el activo respaldo-custom-code-70521-2026-12-20-portada.txt en el Código personalizado y borrar el bloque "portada 20 dic" (respaldo del CSS: respaldo-micelio-ux-css-2026-12-20-portada.txt).
+
+## 20-dic ~19:20 "Tres amigos y una misma red": propuesta B PUBLICADA ("go" del dueño)
+- Tres tarjetas con foto de trabajo y breve historia (sin Cofundadora/Cofundador/Socio, sin retratos redondos). Cambios pedidos: Leo parte "De nacionalidad mexicana."; Vale termina "El 12 de agosto del 2024 abrió junto a Leonardo la primera cafetería."
+- Fotos nuevas en el tema (subidas directo, no por el repo): assets/mc-n-t-vale.webp, mc-n-t-leo.webp, mc-n-t-stefan.webp (560x700).
+- custom-code-70521: la sección `<section class="mc-nos-sec mc-a-equipo ...">` se reemplazó por la de B (clases .mc-a-eqb-*). 22.062 → 23.611 car.
+- micelio-ux.css: bloque `/* equipo 20 dic */ ... /* fin equipo 20 dic */` antes de FIN NOSOTROS 18 dic (359.684 → 363.029).
+- micelio-ux.js: bloque `/* equipo 20 dic */ ... /* fin equipo 20 dic */` antes de /* FIN NOSOTROS 18 dic */ (186.989 → 187.938).
+- Código: repo propuestas/nosotros-2026-12-18/equipo-2026-12-20/publicar/ (commit 7123b49).
+- Verificado en vivo a 1924 y 394: 3 tarjetas, fotos cargan, sin retratos, textos nuevos, flechas del celular avanzan, sin desborde. Capturas: web/nosotros-equipo-2026-12-20/en-vivo-*.
+- DESHACER: pegar el activo respaldo-custom-code-70521-2026-12-20-equipo.txt en el Código personalizado y borrar los dos bloques "equipo 20 dic" (respaldos completos: respaldo-micelio-ux-css/js-2026-12-20-equipo.txt; no pegarlos enteros si otros hilos guardaron después).
