@@ -1,0 +1,34 @@
+/* Equipo C: la red que nos une */
+.mc-nos .mc-a-eqc .mc-a-eqc-tit{text-align:center;margin-bottom:44px}
+.mc-nos .mc-a-eqc-red{position:relative;max-width:1120px;margin:0 auto}
+.mc-nos .mc-a-eqc-svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.mc-nos .mc-a-eqc-svg path{fill:none;stroke:#9CA195;stroke-linecap:round;stroke-linejoin:round}
+.mc-nos .mc-a-eqc-svg .t{stroke-width:2.2}
+.mc-nos .mc-a-eqc-svg .r{stroke-width:1.3;opacity:.8}
+.mc-nos .mc-a-eqc-svg circle{fill:#9CA195;opacity:0;transition:opacity .5s ease}
+.mc-nos .mc-a-eqc-svg circle.is-on{opacity:1}
+.mc-nos .mc-a-eqc-lista{position:relative;z-index:1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.mc-nos .mc-a-eqc-c{display:flex;flex-direction:column;align-items:center;text-align:center}
+.mc-nos .mc-a-eqc-nodo{display:block;width:150px;height:150px;border-radius:50%;box-shadow:0 0 0 7px #EEF0EC,0 0 0 8.5px rgba(57,67,58,.3);margin-bottom:30px}
+.mc-nos .mc-a-eqc-nodo img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.mc-nos .mc-a-eqc-c h3{font:900 22px/1.25 Lato,sans-serif;color:var(--b);margin:0 0 4px}
+.mc-nos .mc-a-eqc-h{font:700 15.5px/1.35 Lato,sans-serif;color:var(--b2);margin:0 0 12px}
+.mc-nos .mc-a-eqc-s{font:400 16px/1.6 Lato,sans-serif;color:#39433A;margin:0;max-width:34ch}
+.mc-nos .mc-a-eqc-foto{margin:56px auto 0;max-width:1120px;position:relative}
+.mc-nos .mc-a-eqc-foto img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;object-position:50% 36%;border-radius:24px;box-shadow:0 30px 60px -40px rgba(30,38,32,.6)}
+.mc-nos .mc-a-eqc-foto figcaption{margin-top:18px;text-align:center;font:italic 400 16px/1.5 Lato,sans-serif;color:var(--b2)}
+@media (max-width:991px) and (min-width:768px){
+  .mc-nos .mc-a-eqc-lista{gap:22px}.mc-nos .mc-a-eqc-nodo{width:120px;height:120px}
+}
+@media (max-width:767px){
+  .mc-nos .mc-a-eqc .mc-a-eqc-tit{margin-bottom:30px}
+  .mc-nos .mc-a-eqc-lista{grid-template-columns:1fr;gap:34px}
+  .mc-nos .mc-a-eqc-c{display:grid;grid-template-columns:84px 1fr;column-gap:18px;align-items:start;text-align:left}
+  .mc-nos .mc-a-eqc-nodo{width:84px;height:84px;margin:0;box-shadow:0 0 0 5px #EEF0EC,0 0 0 6.5px rgba(57,67,58,.3)}
+  .mc-nos .mc-a-eqc-c h3{font-size:20px;padding-top:4px}
+  .mc-nos .mc-a-eqc-h{font-size:15px}
+  .mc-nos .mc-a-eqc-s{font-size:15.5px;max-width:none}
+  .mc-nos .mc-a-eqc-foto{margin-top:40px}
+  .mc-nos .mc-a-eqc-foto img{aspect-ratio:4/3;border-radius:20px}
+}
+@media (prefers-reduced-motion: reduce){.mc-a-eqc-svg circle{transition:none}}
