@@ -1,0 +1,15 @@
+/* Desktop: Stefan izquierda, Valentina centro, Leonardo derecha.
+   El HTML conserva Vale, Leo, Stefan (Vale activa primero en celular); aquí solo se ubican en la grilla. */
+@media (min-width:768px){
+  .mc-a-trio__p:nth-child(1){grid-column:2;grid-row:1}
+  .mc-a-trio__p:nth-child(2){grid-column:3;grid-row:1}
+  .mc-a-trio__p:nth-child(3){grid-column:1;grid-row:1}
+}
+@media (min-width:768px){
+  /* Texto abajo a la izquierda, dentro del tercio de Stefan y bajo su rostro; Valentina (centro) queda libre */
+  .mc-a-hero .mc-nos-hero__in{max-width:none;padding:150px 0 40px clamp(32px,3vw,56px)}
+  .mc-a-hero .mc-nos-hero__txt{max-width:min(500px,28vw)}
+  .mc-a-hero .mc-nos-hero h1,.mc-a-hero h1{font-size:clamp(30px,2.3vw,44px)}
+  .mc-a-hero .mc-nos-hero__p{font-size:16px;margin-bottom:20px}
+  .mc-a-hero .mc-nos-hero__e{margin-bottom:8px}
+}
