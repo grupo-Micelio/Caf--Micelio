@@ -35,9 +35,10 @@
   var tip=null, ult=hitos[hitos.length-1], sigue=document.createElement('span');
   sigue.className='mc-a-hist__sigue'; sigue.setAttribute('aria-hidden','true'); ult.appendChild(sigue);
   [].forEach.call(hitos,function(h){ var o=document.createElement('span'); o.className='mc-a-hito__onda'; o.setAttribute('aria-hidden','true'); h.appendChild(o); });
+  var salio=false; /* 20-dic vuelta */
   function objetivo(){ var n0=nodo(hitos[0]); if(!visto) return n0; var r=via.getBoundingClientRect(); var c=r.left+r.width*.58 /* 20-dic pausada */, m=max(), sl=pista.scrollLeft, nL=nodo(ult), fin=nL-(m-sl); /* nodo final con la pista al tope */
     if(m>0&&fin>c){ var w=Math.min(1,Math.max(0,(sl/m-.85)/.15)); c+= (fin-c)*w; } /* si el último nodo no alcanza el centro, la punta lo busca al llegar al final */
-    return Math.min(nL,Math.max(n0,c)); }
+    c=Math.min(nL,Math.max(n0,c)); if(sl>paso()*.5) salio=true; if(salio) c= sl<=4?n0:n0+(c-n0)*Math.min(1,sl/paso()); return c; } /* 20-dic vuelta: al regresar al inicio la línea retrocede hasta el primer nodo */
   function dibujar(){
     var n0=nodo(hitos[0]), nL=nodo(ult); if(tip===null) tip=n0;
     tip=Math.min(nL,Math.max(n0,tip)); var len=Math.min(W,tip-n0), a=inicio();
