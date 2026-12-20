@@ -152,3 +152,11 @@ Pedido del dueño 10:19-10:30 (línea tocable integrada, flechas solo en celular
 - En vivo: historia.css (sha 55f6cd941ef5c337) e historia.js (sha 28bbcbbc36e780a8) del commit 1dd5ac1, en los bloques "historia 19 dic" de micelio-ux.css/.js.
 - Verificado en vivo: web 1924 -> punta 955 = centro 955 al inicio y a mitad (2 y 5 nodos completos), al final punta = último nodo 1283, 9/9 completos, latido activo; celular 394 -> 190 = centro, al final 92 = último nodo, 9/9. Sin errores ni scroll horizontal.
 - Respaldos: respaldo-micelio-ux-css/-js-2026-12-20-historia-medio.txt. Deshacer: volver a historia.css 57643b2 e historia.js 320b389 en esos bloques.
+
+## 20-dic ~18:40 Chile: portada nueva de Nosotros (PUBLICADA, "Dale, go.")
+- Fotos en escritorio: Stefan izquierda, Valentina centro, Leonardo derecha (solo CSS de grilla; el HTML y el celular siguen Vale, Leo, Stefan).
+- Texto (opción B): h1 "Lo que crece bajo tierra <b>se comparte en la mesa.</b>"; bajada "Como el micelio, unimos a quien cultiva, a quien tuesta y a quien llega a la barra. Te esperamos en Los Tilos 669." Sin "Nosotros · Puerto Varas".
+- #37 (tarjeta de reconocimientos y línea de tiempo): "Segundo año seguido en la lista. Lo recibimos en Quito, en The Global Coffee Fair."
+- Dónde: bloque "/* portada 20 dic */ ... /* fin portada 20 dic */" dentro del CSS de Nosotros en assets/micelio-ux.css (= propuestas/nosotros-2026-12-18/portada-2026-12-20/portada.css, commit 68c8d3d) + custom-code-70521.
+- Verificado en vivo a 1924 y 394: orden Stefan 0 / Vale 637 / Leo 1275, un h1, 2 menciones de la feria, sin texto viejo, sin desborde, texto abajo a la izquierda sin tapar caras. Captura: portada-en-vivo-2026-12-20.jpg.
+- Deshacer: pegar el activo respaldo-custom-code-70521-2026-12-20-portada.txt en el Código personalizado y borrar el bloque "portada 20 dic" (respaldo del CSS: respaldo-micelio-ux-css-2026-12-20-portada.txt).
