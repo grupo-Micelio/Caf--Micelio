@@ -1,7 +1,10 @@
 /* Pruebas de la versión final del hilo del despacho gratis sobre la réplica local del carro (tienda de utilería).
-   Uso: node pruebas.js   (sale con código 1 si algo falla) */
+   Usa final/micelio-ux.js y final/micelio-ux.css (los archivos publicados el 24-dic-2026).
+   Uso: node pruebas.js   (sale con código 1 si algo falla; deja capturas en capturas-pruebas/) */
 const { chromium } = require('playwright') ;
-const rutas = require('/home/user/work/arnes/rutas.js');
+const fs = require('fs'), path = require('path');
+const rutas = require('./rutas.js');
+const CAPTURAS = path.join(__dirname, 'capturas-pruebas'); fs.mkdirSync(CAPTURAS, { recursive: true });
 const fallas = []; let hechas = 0;
 function ok(cond, nombre, extra) { hechas++; if (!cond) { fallas.push(nombre + (extra !== undefined ? ' → ' + JSON.stringify(extra) : '')); console.log('  ✗ ' + nombre, extra !== undefined ? JSON.stringify(extra) : ''); } else console.log('  ✓ ' + nombre); }
 
@@ -156,7 +159,7 @@ const estado = (page) => page.evaluate(() => {
     const dentro = g.panel[0] >= 0 && g.panel[2] <= g.vw && g.panel[3] <= g.vh && g.seguir[3] <= g.panel[3] + 1 && g.mod[0] >= g.panel[0] && g.mod[2] <= g.panel[2];
     ok(dentro && g.desb <= 0, t[0] + '×' + t[1] + ': panel y botones dentro de la pantalla, sin desborde', g);
     console.log('     lista visible ' + g.listaAlto + ' de ' + g.listaScroll + ' px · panel ' + JSON.stringify(g.panel));
-    await page.screenshot({ path: '/home/user/work/final/capturas/t-' + t[0] + 'x' + t[1] + '.png' });
+    await page.screenshot({ path: path.join(CAPTURAS, 't-' + t[0] + 'x' + t[1] + '.png') });
     await page.context().close();
   }
 
@@ -165,7 +168,7 @@ const estado = (page) => page.evaluate(() => {
     page = await abrir(browser, { ancho: t[0], alto: t[1], movil: !!t[2], cart: true, espera: 2600 }); e = await estado(page);
     const g = await page.evaluate(() => { const r = (s) => { const x = document.querySelector(s); if (!x) return null; const b = x.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top), Math.round(b.width), Math.round(b.height)]; }; return { cp: document.documentElement.className, panel: r('.mc-cart__p'), mod: r('.mc-env'), ideas: r('.mc-env__ideas'), desb: document.documentElement.scrollWidth - innerWidth }; });
     ok(/mc-cpB/.test(g.cp) && e.modulo && e.ideas.length === 3 && g.desb <= 0, '/cart ' + t[0] + ': módulo con 3 ideas, sin desborde', g);
-    await page.screenshot({ path: '/home/user/work/final/capturas/cart-' + t[0] + '.png' });
+    await page.screenshot({ path: path.join(CAPTURAS, 'cart-' + t[0] + '.png') });
     await page.context().close();
   }
 
