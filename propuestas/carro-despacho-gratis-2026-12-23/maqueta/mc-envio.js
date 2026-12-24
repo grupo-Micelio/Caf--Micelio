@@ -54,7 +54,7 @@
     var n=b.querySelector('.product-block__name'),im=b.querySelector('img'),src=im&&(im.getAttribute('src')||im.getAttribute('data-src'))||'',mi=src.match(/\/image\/(\d+)\//);
     var pr=[].map.call(b.querySelectorAll('.product-block__price'),function(p){return +p.textContent.replace(/[^\d]/g,'')}).filter(Boolean);
     var nom=n?n.textContent.trim():s,par=nom.match(/\(([^)]+)\)/);
-    l.push({tipo:'accesorio',slug:s,nombre:nom.replace(/\s*\([^)]*\)/,'').replace(/\s+de papel/i,''),detalle:par?par[1]:'Para preparar',precio:pr.length?pr[pr.length-1]:0,pid:+b.getAttribute('data-product-id')||0,ops:{},img:mi?foto(mi[1]):'',agotado:/agotado/i.test(b.textContent)});
+    l.push({tipo:'accesorio',slug:s,nombre:nom.replace(/\s*\([^)]*\)/,'').replace(/\s+de papel/i,''),detalle:par?par[1]:'Para preparar',precio:pr.length?pr[pr.length-1]:0,pid:+b.getAttribute('data-product-id')||0,ops:{},img:mi?'https://cdnx.jumpseller.com/micelio-cafe/image/'+mi[1]+'/resize/480/270':'',agotado:/agotado/i.test(b.textContent)});
    });return l;
   }).catch(function(){accs=null;return []});
   return accs;
@@ -98,7 +98,7 @@
 
  /* --- Pintar --- */
  function msg(falta,sinVisto){return falta>0?'Te faltan <b>'+pesos(falta)+'</b> para el despacho gratis':(sinVisto?'':'<span class="mc-env__check">'+OK.replace(' class="mc-env__ok"','')+'</span>')+'Despacho gratis con Blue Express'}
- function ideaHTML(i,n){return '<button type="button" class="mc-env__idea" data-i="'+n+'" aria-label="Sumar '+esc(i.nombre)+', '+esc(i.detalle)+', '+esc(i.cobro)+'"><span class="mc-env__if">'+(i.img?'<img src="'+esc(i.img)+'" alt="" loading="lazy">':'')+'</span><span class="mc-env__it"><span class="mc-env__in">'+esc(i.nombre)+'</span><span class="mc-env__id">'+esc(i.detalle)+'</span><span class="mc-env__ip">'+esc(i.cobro)+MAS+'</span></span></button>'}
+ function ideaHTML(i,n){return '<button type="button" class="mc-env__idea" data-i="'+n+'" aria-label="Sumar '+esc(i.nombre)+', '+esc(i.detalle)+', '+esc(i.cobro)+'"><span class="mc-env__if'+(i.tipo==='accesorio'?' mc-env__if--acc':'')+'">'+(i.img?'<img src="'+esc(i.img)+'" alt="" loading="lazy">':'')+'</span><span class="mc-env__it"><span class="mc-env__in">'+esc(i.nombre)+'</span><span class="mc-env__id">'+esc(i.detalle)+'</span><span class="mc-env__ip">'+esc(i.cobro)+MAS+'</span></span></button>'}
  function esperaHTML(){var t='<span class="mc-env__idea mc-env__idea--espera"><span class="mc-env__if"></span><span class="mc-env__it"><span class="mc-env__in">Cargando</span><span class="mc-env__id">250 g</span><span class="mc-env__ip">&nbsp;</span></span></span>';return t+t}
 
  window.mcEnvio=function(c,raiz,api){

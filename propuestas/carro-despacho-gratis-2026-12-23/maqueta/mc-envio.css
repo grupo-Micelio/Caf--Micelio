@@ -49,6 +49,7 @@
 .mc-env__idea:disabled{opacity:.55;cursor:wait}
 .mc-env__if{display:block;width:44px;height:53px;border-radius:8px;overflow:hidden;background:#fff}
 .mc-env__if img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
+.mc-env__if--acc img{object-position:50% 50%}
 .mc-env__it{min-width:0;display:flex;flex-direction:column}
 .mc-env__in{font:700 13.5px/1.25 Lato,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mc-env__id{font:400 12px/1.35 Lato,sans-serif;color:var(--env-sage);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
