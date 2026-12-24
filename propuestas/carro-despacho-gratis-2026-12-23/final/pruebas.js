@@ -112,6 +112,16 @@ const estado = (page) => page.evaluate(() => {
   ok(!page.quejas.length, 'sin errores de consola', page.quejas);
   await page.context().close();
 
+  console.log('6b. La tienda no responde: a los 12 s se vuelve a leer el carro');
+  page = await abrir(browser); await page.evaluate(() => { window.__ARNES_FALLA = 'mudo'; });
+  await page.click('.mc-env__idea[data-i="0"]'); await page.waitForTimeout(600);
+  f = await page.evaluate(() => document.querySelector('.mc-env__idea[data-i="0"]').disabled); ok(f === true, 'mientras espera, la idea queda en pausa', f);
+  await page.waitForTimeout(13200); e = await estado(page);
+  f = await page.evaluate(() => { const b = document.querySelector('.mc-env__idea[data-i="0"]'); return b ? b.disabled : null; });
+  ok(f === false && e.n === 2 && e.total === 42980 && e.ideas.length === 3, 'a los 12 s el carro se vuelve a leer y las ideas quedan libres', [f, e.n, e.total, e.ideas.length]);
+  ok(!page.quejas.length, 'sin errores de consola', page.quejas);
+  await page.context().close();
+
   console.log('7. Movimiento reducido');
   page = await abrir(browser, { quieto: true, espera: 700 }); e = await estado(page);
   ok(Math.abs(+e.p - 87.71) < 0.02 && e.ideas.length === 3, 'hilo puesto de una vez y con ideas', [e.p, e.ideas.length]);

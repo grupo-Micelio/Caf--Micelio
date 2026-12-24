@@ -1,0 +1,2 @@
+ function pintar(c,aviso){pintar0(c,aviso);/* 24 dic: hilo del despacho gratis (bloque HILO DESPACHO GRATIS, al final del archivo) */try{if(window.mcEnvio)window.mcEnvio(c,raiz,{recargar:cargar})}catch(e){console.error('[micelio-ux.js] hilo-despacho',e)}}
+ function pintar0(c,aviso){

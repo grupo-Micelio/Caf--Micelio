@@ -1,0 +1,1 @@
+ function pintar(c,aviso){

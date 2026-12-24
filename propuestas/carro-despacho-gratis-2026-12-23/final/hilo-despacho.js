@@ -90,7 +90,8 @@
  function bien(r){return r&&!r.status&&!r.error&&!r.errors&&r.products_count!=null}
  function sumar(btn,idea,api){
   var J=window.Jumpseller;if(!J||btn.disabled)return;btn.disabled=true;
-  var espera=setTimeout(mal,12000);
+  /* Si la tienda no responde en 12 s, se vuelve a leer el carro para mostrar lo que de verdad quedó */
+  var espera=setTimeout(function(){if(btn.isConnected&&api&&api.recargar)api.recargar()},12000);
   function mal(){clearTimeout(espera);if(!btn.isConnected)return;btn.disabled=false;var t=btn.querySelector('.mc-env__id');if(t&&!t._txt){t._txt=t.textContent;t.textContent='No se pudo sumar';setTimeout(function(){t.textContent=t._txt;t._txt=null},2600)}}
   function listo(aviso,c,esNuevo){clearTimeout(espera);sumado=!!esNuevo;if(api&&api.recargar)api.recargar(aviso,c)}
   try{
