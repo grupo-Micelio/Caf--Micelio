@@ -88,7 +88,7 @@
 .mc-env__sube{grid-column:1/-1;display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:9px 10px 9px 12px;border:0;border-radius:12px;background:var(--env-papel);color:var(--env-bosque);font:400 13px/1.35 Lato,sans-serif;text-align:left;cursor:pointer;transition:background .15s}
 .mc-env__sube:hover{background:#E3E7E0}
 .mc-env__sube b{font-weight:700;font-variant-numeric:tabular-nums}
-.mc-env__sube > span:first-child{flex:1 1 auto;min-width:0}
+.mc-env__sube > span:first-child{flex:1 1 auto;min-width:0;text-wrap:balance}
 .mc-env__sube .mc-env__mas{flex:0 0 26px;width:26px;height:26px}
 .mc-env__sube:hover .mc-env__mas{background:var(--env-terra);color:#fff}
 .mc-cart__it.is-ed .mc-env__sube{display:none}
