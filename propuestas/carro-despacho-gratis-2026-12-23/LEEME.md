@@ -4,6 +4,9 @@ Estado: la opción A ("hilo que crece con ideas") está PUBLICADA desde el 24-di
 El dueño la eligió y aprobó publicarla en las tarjetas del hilo. Qué cambió, respaldos, pruebas y cómo deshacer: `REGISTRO.md`.
 Las opciones B y C quedaron solo como maqueta.
 
+Desde el 30-dic-2026 hay un ajuste EN MAQUETA, SIN PUBLICAR (el recorrido se vuelve a llenar al abrir el carro y el camión en
+movimiento, con 3 ejemplos a la espera de que el dueño elija): ver la sección del 30-dic más abajo.
+
 Pedido del dueño (23-dic 23:42): una forma entretenida y distinta a la barra típica de incentivar el despacho gratis
 (desde $49.000, solo Blue Express) dentro del carrito, recomendando otro grano o un accesorio, y que la línea
 "Despacho se calcula al pagar." diga lo que falta.
@@ -76,3 +79,29 @@ Actualizada el 24-dic a la 01:10 con la versión publicada y sus pruebas.
   El carro no entrega ese dato (el aviso nativo del tema solo se llena después de cotizar un envío).
 - Filtros V60 de 50 unidades ($6.200) está agotado: el accesorio más barato que completa es el de 100 unidades ($13.200).
 - Pruebas de la versión publicada: ver `REGISTRO.md`. Sigue sin probarse en un teléfono real, con cupones y con un pedido pagado.
+
+## 30-dic-2026: el recorrido se vuelve a llenar al abrir el carro y el camión en movimiento (3 ejemplos, SIN PUBLICAR)
+
+Pedido del dueño (30-dic 23:09): al volver a abrir el carro ya cargado, las ramitas del hilo parpadeaban. Quiere que el recorrido
+se vuelva a llenar cada vez que se abre el carro, y que el camión se vea andando. Pidió 3 ejemplos antes de publicar.
+
+- Causa del parpadeo: en cada pintada del carro el módulo se armaba de nuevo (`replaceWith`), y las ramas nuevas pasaban de
+  transparentes a visibles en 0,28 s cuando respondía la tienda (unos 300 ms después de abrir). Se vio igual en la réplica y en la tienda.
+- Ajuste común a los tres ejemplos: el módulo se conserva entre pintadas; cada vez que el carro se abre (clase `is-on` en `.mc-cart`)
+  el hilo vuelve al inicio y se llena hasta donde va el pedido; al cambiar el carro sigue desde donde estaba; con el pedido completo,
+  el sello se marca al llegar; las ideas solo se recalculan si cambió el carro. Con "reducir movimiento" todo queda quieto.
+- Ejemplos del camión (en la maqueta se eligen con `window.MC_ENVIO_CAMION = 1 | 2 | 3`):
+  1. siempre en marcha en su círculo (un camino corre bajo el camión mientras falte para el despacho gratis);
+  2. recorre el hilo (reemplaza al punto de la punta; el círculo del final queda con un visto tenue y el camión entra al completar);
+  3. llega a su círculo mientras el hilo se llena y se detiene.
+- En este repositorio, `ejemplos-camion-2026-12-30/` trae solo el código: los bloques nuevos en `v2src/` y los guiones para copiar
+  dentro de la réplica. Las animaciones (`comparacion-3-ejemplos.gif`, `ejemplo-N-de-cerca.gif`, `ejemplo-N-computador-y-celular.gif`,
+  grabadas en la réplica reabriendo un carro como el del dueño ese día, $38.980) están en la carpeta del proyecto, donde este mismo
+  código queda en `ejemplos-camion-2026-12-30/maqueta/`. `python3 -I armar.py` arma `v2/` a partir de `final/` (que debe tener los archivos en vivo);
+  `node pruebas-reabrir.js --final=2 --camion=N` son las comprobaciones nuevas (contra lo publicado, `--final=1`, fallan a propósito);
+  `node pruebas.js --final=2 --camion=N` es la batería completa; `film2.js` y `armar_gif.py` graban y arman las animaciones.
+- Resultado en la réplica (30-dic): reapertura 32 de 32 (36 en el ejemplo 2) y batería completa 64 de 64, en los tres ejemplos.
+- Falta: que el dueño elija. Después: dejar solo el ejemplo elegido, probarlo sobre la tienda sin guardar, respaldar, publicar y
+  anotarlo en `REGISTRO.md`.
+- Dato nuevo: `micelio-cafe.jumpseller.com` ahora redirige a `www.miceliocafe.cl`, así que ya no hay un carro de prueba aparte:
+  el carro que se ve en el Chrome del dueño es el suyo (solo mirar).
