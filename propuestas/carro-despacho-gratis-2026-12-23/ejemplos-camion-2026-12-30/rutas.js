@@ -35,11 +35,12 @@ module.exports = async function rutas(page, A) {
         const stub = fs.readFileSync(path.join(DIR, 'stub.js'), 'utf8').replace('__DATOS__', JSON.stringify(datosPagina())).replace('__CARRO__', JSON.stringify(CARROS[A.carro || 'dueno']));
         h = h.replace('/*STUB*/', () => stub);
         if (A.cart === '1') h = h.replace('<div class="arnes-fondo"></div>', '<main class="cart-page"></main>');
-        if (A.final !== '1' && A.final !== '2' && A.maqueta !== '0') h = h.replace('<!--CSS_MAQUETA-->', '<link rel="stylesheet" href="/__m/mc-envio.css">').replace('<!--JS_MAQUETA-->', '<script src="/__m/mc-envio.js"></script>');
+        if (!/^(1|2|2[123])$/.test(A.final || '') && A.maqueta !== '0') h = h.replace('<!--CSS_MAQUETA-->', '<link rel="stylesheet" href="/__m/mc-envio.css">').replace('<!--JS_MAQUETA-->', '<script src="/__m/mc-envio.js"></script>');
         return route.fulfill({ status: 200, contentType: TIPOS['.html'], body: h });
       }
       if (A.final === '1' && /^\/__t\/micelio-ux\.(js|css)$/.test(p)) return sirve(path.join(DIR, 'final', p.slice(5)));
       if (A.final === '2' && /^\/__t\/micelio-ux\.(js|css)$/.test(p)) return sirve(path.join(DIR, 'v2', p.slice(5)));
+      if (/^2[123]$/.test(A.final || '') && /^\/__t\/micelio-ux\.(js|css)$/.test(p)) return sirve(path.join(DIR, 'vf' + A.final[1], p.slice(5)));   // versión final de cada ejemplo del camión (finales.py)
       if (p.startsWith('/__t/')) return sirve(path.join(DIR, 'tema', p.slice(5)));
       if (p.startsWith('/__f/')) return sirve(path.join(DIR, 'fuentes', p.slice(5)));
       if (p.startsWith('/__m/')) return sirve(path.join(DIR, 'maqueta', p.slice(5)));
