@@ -1,0 +1,69 @@
+/* HILO DESPACHO GRATIS 24 dic */
+/* Carrito emergente (.mc-cart): un hilo de micelio avanza hasta el sello del despacho gratis y ofrece ideas para sumar con un toque.
+   Colores: solo la paleta de Micelio; terracota solo en lo que se toca. Lo pinta el bloque HILO DESPACHO GRATIS de micelio-ux.js. */
+.mc-cart{--env-lado:20px;--env-bosque:#39433A;--env-mid:#515E52;--env-sage:#667667;--env-mist:#9CA195;--env-papel:#EEF0EC;--env-terra:#A84A35}
+.mc-env{margin:8px 0 14px;font-family:Lato,sans-serif;color:var(--env-bosque)}
+.mc-cart__pie.mc-env-on .mc-cart__nota{display:none}
+.mc-env__msg{margin:0;font:400 13.5px/1.35 Lato,sans-serif;color:var(--env-bosque)}
+.mc-env__msg b{font-weight:700;font-variant-numeric:tabular-nums}
+.mc-env[data-estado="logrado"] .mc-env__msg{font-weight:700}
+/* El hilo: crece desde el carro hasta el sello del despacho */
+.mc-env__hilo{display:flex;align-items:center;height:30px;margin:0 0 5px}
+.mc-env__via{position:relative;flex:1 1 auto;min-width:0;height:28px;margin-right:-4px}
+.mc-env__via svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mc-env__via path{vector-effect:non-scaling-stroke}
+.mc-env__r0{stroke:var(--env-mist);stroke-width:1.5;stroke-dasharray:.1 5.4}
+.mc-env__avance{position:absolute;inset:0;clip-path:inset(-8px calc(100% - var(--p,0) * 1%) -8px -4px)}
+.mc-env__r1{stroke:var(--env-mid);stroke-width:1.9}
+.mc-env__rm{stroke:var(--env-mid);stroke-width:1.3}
+.mc-env__nd{stroke:var(--env-mid);stroke-width:4.2}
+.mc-env__rama{opacity:0;transition:opacity .28s ease}
+.mc-env__rama.is-on{opacity:1}
+.mc-env__punta{position:absolute;left:calc(var(--p,0) * 1%);top:var(--y,14px);width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--env-bosque);box-shadow:0 0 0 3.5px rgba(57,67,58,.13)}
+.mc-env[data-estado="logrado"] .mc-env__punta{display:none}
+.mc-env__sello{position:relative;z-index:1;flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px dashed var(--env-mist);background:#fff;color:var(--env-sage)}
+.mc-env__sello svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mc-env__sello .mc-env__ok{display:none;stroke-width:2.2}
+.mc-env[data-estado="logrado"] .mc-env__sello{border:1.5px solid var(--env-bosque);background:var(--env-bosque);color:#fff}
+.mc-env[data-estado="logrado"] .mc-env__sello .mc-env__ok{display:block}
+.mc-env[data-estado="logrado"] .mc-env__sello .mc-env__cam{display:none}
+.mc-env__sello.is-sello{animation:mcEnvSello .5s cubic-bezier(.2,.9,.3,1.25) both}
+.mc-env__sello.is-sello::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:1.5px solid var(--env-bosque);animation:mcEnvOnda .7s ease-out both}
+.mc-env.is-red .mc-env__nd{animation:mcEnvNodo .5s ease-out both}
+.mc-env.is-red .mc-env__rama:nth-child(3) .mc-env__nd{animation-delay:.07s}
+.mc-env.is-red .mc-env__rama:nth-child(4) .mc-env__nd{animation-delay:.14s}
+.mc-env.is-red .mc-env__rama:nth-child(5) .mc-env__nd{animation-delay:.21s}
+.mc-env.is-red .mc-env__rama:nth-child(6) .mc-env__nd{animation-delay:.28s}
+@keyframes mcEnvNodo{0%{stroke-width:4.2}45%{stroke-width:8.5}100%{stroke-width:4.2}}
+@keyframes mcEnvSello{0%{transform:scale(1.5) rotate(-14deg);opacity:0}55%{transform:scale(.92) rotate(2deg);opacity:1}100%{transform:none}}
+@keyframes mcEnvOnda{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.9);opacity:0}}
+/* Ideas de un toque: fila que se desliza */
+.mc-env__ideas{display:flex;gap:8px;margin:10px calc(var(--env-lado) * -1) 0;padding:0 var(--env-lado) 2px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--env-lado);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mc-env__ideas::-webkit-scrollbar{display:none}
+.mc-env__idea{flex:0 0 186px;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:10px;align-items:center;padding:8px 10px 8px 8px;border:0;border-radius:12px;background:var(--env-papel);color:var(--env-bosque);text-align:left;cursor:pointer;scroll-snap-align:start;transition:background .15s}
+.mc-env__idea:hover{background:#E3E7E0}
+.mc-env__idea:disabled{opacity:.55;cursor:wait}
+.mc-env__if{display:block;width:44px;height:53px;border-radius:8px;overflow:hidden;background:#fff}
+.mc-env__if img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
+.mc-env__if--acc img{object-position:50% 50%}
+.mc-env__it{min-width:0;display:flex;flex-direction:column}
+.mc-env__in{font:700 13.5px/1.25 Lato,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-env__id{font:400 12px/1.35 Lato,sans-serif;color:var(--env-sage);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-env__ip{display:flex;align-items:center;justify-content:space-between;margin-top:4px;font:700 13.5px/1 Lato,sans-serif;font-variant-numeric:tabular-nums}
+.mc-env__mas{flex:0 0 24px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--env-terra);color:var(--env-terra);display:grid;place-items:center;transition:background .15s,color .15s}
+.mc-env__mas svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.mc-env__idea:hover .mc-env__mas,.mc-env__idea:focus-visible .mc-env__mas{background:var(--env-terra);color:#fff}
+.mc-env__idea--espera{cursor:default;pointer-events:none}
+.mc-env__idea--espera .mc-env__if,.mc-env__idea--espera .mc-env__in,.mc-env__idea--espera .mc-env__id{background:#DDE2DA;color:transparent;border-radius:6px}
+.mc-env__cab{display:flex;align-items:center;gap:10px;min-height:24px}
+.mc-env__cab .mc-env__msg{flex:1 1 auto;min-width:0}
+.mc-env__fl{display:none;flex:0 0 auto;gap:6px}
+.mc-env__fl button{width:24px;height:24px;border-radius:50%;border:1px solid rgba(57,67,58,.2);background:#fff;color:var(--env-bosque);display:grid;place-items:center;padding:0;cursor:pointer}
+.mc-env__fl button:hover{background:var(--env-papel)}
+.mc-env__fl button:disabled{opacity:.32;cursor:default}
+.mc-env__fl svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover) and (pointer:fine){.mc-env__cab .mc-env__fl.is-on{display:flex}}
+.mc-env button:focus-visible{outline:2px solid var(--env-terra);outline-offset:2px}
+@media (max-width:575px){.mc-cart{--env-lado:16px}}
+@media (prefers-reduced-motion:reduce){.mc-env__rama{transition:none}.mc-env.is-red .mc-env__nd{animation:none}.mc-env__sello.is-sello,.mc-env__sello.is-sello::after{animation:none}.mc-env__idea,.mc-env__mas{transition:none}}
+/* FIN HILO DESPACHO GRATIS 24 dic */

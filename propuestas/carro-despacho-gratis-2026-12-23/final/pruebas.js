@@ -1,10 +1,13 @@
-/* Pruebas de la versión final del hilo del despacho gratis sobre la réplica local del carro (tienda de utilería).
-   Usa final/micelio-ux.js y final/micelio-ux.css (los archivos publicados el 24-dic-2026).
-   Uso: node pruebas.js   (sale con código 1 si algo falla; deja capturas en capturas-pruebas/) */
+/* Pruebas del hilo del despacho gratis sobre la réplica local del carro (tienda de utilería).
+   Uso: node pruebas.js [--final=0]   (sale con código 1 si algo falla; deja capturas en capturas-pruebas/)
+   Sin argumentos usa final/ (lo que está en vivo desde el 31-dic-2026: el camión recorre el hilo);
+   --final=0 usa anterior/ (lo que estuvo en vivo del 24 al 31-dic). */
 const { chromium } = require('playwright') ;
 const fs = require('fs'), path = require('path');
 const rutas = require('./rutas.js');
 const CAPTURAS = path.join(__dirname, 'capturas-pruebas'); fs.mkdirSync(CAPTURAS, { recursive: true });
+const ARG = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, ...v] = a.replace(/^--/, '').split('='); return [k, v.join('=') || '1']; }));
+const FINAL = ARG.final || '1', CAMION = +(ARG.camion || 2);
 const fallas = []; let hechas = 0;
 function ok(cond, nombre, extra) { hechas++; if (!cond) { fallas.push(nombre + (extra !== undefined ? ' → ' + JSON.stringify(extra) : '')); console.log('  ✗ ' + nombre, extra !== undefined ? JSON.stringify(extra) : ''); } else console.log('  ✓ ' + nombre); }
 
@@ -14,7 +17,8 @@ async function abrir(browser, o) {
   const page = await ctx.newPage(); page.quejas = [];
   page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) page.quejas.push('[consola] ' + m.text().slice(0, 300)); });
   page.on('pageerror', (e) => page.quejas.push('[error] ' + String(e).slice(0, 300)));
-  await rutas(page, { final: '1', carro: o.carro || 'dueno', cart: o.cart ? '1' : '0' });
+  await page.addInitScript((n) => { window.MC_ENVIO_CAMION = n; }, CAMION);
+  await rutas(page, { final: FINAL, carro: o.carro || 'dueno', cart: o.cart ? '1' : '0' });
   await page.goto('https://www.miceliocafe.cl/arnes', { waitUntil: 'load' });
   await page.waitForFunction(() => typeof window.mcCarritoAbrir === 'function');
   if (!o.cart) await page.evaluate(() => window.mcCarritoAbrir());
@@ -61,10 +65,12 @@ const estado = (page) => page.evaluate(() => {
   ok(JSON.stringify(e.llamadas) === JSON.stringify([['add', 36257002, 1, '{"1586142":6035932,"1586196":6036216}']]), 'una sola llamada: agregar Micorriza 250 g grano entero', e.llamadas);
   ok(e.sub === '$60.970', 'subtotal en pantalla', e.sub);
   ok(!page.quejas.length, 'sin errores de consola', page.quejas);
-  console.log('   2b. Al cerrar y abrir de nuevo, queda quieto y completo');
+  console.log('   2b. Al cerrar y abrir de nuevo, el recorrido se llena otra vez y el sello se marca al llegar');
   await page.evaluate(() => document.querySelector('.mc-cart [data-cerrar]').click()); await page.waitForTimeout(500);
-  await page.evaluate(() => window.mcCarritoAbrir()); await page.waitForTimeout(900); e = await estado(page);
-  ok(e.est === 'logrado' && +e.p === 100 && !/is-sello/.test(e.sello), 'reabierto: completo, sin repetir la animación', [e.est, e.p, e.sello]);
+  await page.evaluate(() => window.mcCarritoAbrir()); await page.waitForTimeout(350); m = await estado(page);
+  if (FINAL === '0') { await page.waitForTimeout(550); e = await estado(page); ok(e.est === 'logrado' && +e.p === 100 && !/is-sello/.test(e.sello), 'reabierto (versión del 24-dic): completo, sin repetir la animación', [e.est, e.p, e.sello]); }
+  else { ok(m.est === 'falta' && +m.p < 60, 'reabierto: el recorrido va a medio camino', [m.est, m.p]); await page.waitForTimeout(2100); e = await estado(page);
+    ok(e.est === 'logrado' && +e.p === 100 && /is-sello/.test(e.sello) && e.ramas === 5, 'y termina completo, con el sello marcado', [e.est, e.p, e.sello, e.ramas]); }
   console.log('   2c. Quitar una línea vuelve a ofrecer ideas');
   await page.click('.mc-cart__it:nth-child(3) .mc-cart__del'); await page.waitForTimeout(2200); e = await estado(page);
   ok(e.n === 2 && e.est === 'falta' && e.ideas.length === 3 && Math.abs(+e.p - 87.71) < 0.02, 'vuelve a faltar $6.020 con 3 ideas', [e.n, e.est, e.ideas.length, e.p]);

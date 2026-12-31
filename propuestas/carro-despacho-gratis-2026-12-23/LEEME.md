@@ -1,11 +1,13 @@
-# Carro emergente: incentivo para llegar al despacho gratis (maquetas del 23-dic y versión publicada el 24-dic-2026)
+# Carro emergente: incentivo para llegar al despacho gratis (maquetas del 23-dic, publicado el 24-dic-2026 y ajustado el 31-dic-2026)
 
 Estado: la opción A ("hilo que crece con ideas") está PUBLICADA desde el 24-dic-2026 a la 01:00 (hora de Chile).
-El dueño la eligió y aprobó publicarla en las tarjetas del hilo. Qué cambió, respaldos, pruebas y cómo deshacer: `REGISTRO.md`.
-Las opciones B y C quedaron solo como maqueta.
+El dueño la eligió y aprobó publicarla en las tarjetas del hilo. Las opciones B y C quedaron solo como maqueta.
 
-Desde el 30-dic-2026 hay un ajuste EN MAQUETA, SIN PUBLICAR (el recorrido se vuelve a llenar al abrir el carro y el camión en
-movimiento, con 3 ejemplos a la espera de que el dueño elija): ver la sección del 30-dic más abajo.
+Desde el 31-dic-2026 a las 13:24 está EN VIVO el ajuste que el dueño pidió el 30-dic: cada vez que se abre el carro el recorrido
+se vuelve a llenar, sin parpadeo, y el camión recorre el hilo. De 3 ejemplos, el dueño eligió el 2 ("Camión que recorre el hilo")
+en la tarjeta del hilo el 31-dic a las 12:35; los ejemplos 1 y 3 quedaron solo como maqueta. Ver la sección del 30-dic más abajo.
+
+Qué cambió en cada publicación, respaldos, pruebas y cómo deshacer: `REGISTRO.md`.
 
 Pedido del dueño (23-dic 23:42): una forma entretenida y distinta a la barra típica de incentivar el despacho gratis
 (desde $49.000, solo Blue Express) dentro del carrito, recomendando otro grano o un accesorio, y que la línea
@@ -23,8 +25,9 @@ En las tres, la línea "Despacho se calcula al pagar." pasa a decir "Te faltan $
 
 ## Archivos
 
-En este repositorio solo está el código: `final/` (lo mismo que `publicado/` en la carpeta del proyecto) y `maqueta/`.
-Las láminas, los respaldos, el registro (`REGISTRO.md`) y la réplica local están en la carpeta del proyecto,
+En este repositorio solo está el código: `final/` (lo mismo que `publicado/` en la carpeta del proyecto; `final/2026-12-24/` es
+`publicado/2026-12-24/`), `maqueta/` y `ejemplos-camion-2026-12-30/`.
+Las láminas, los respaldos, el registro (`REGISTRO.md`) y las réplicas locales están en la carpeta del proyecto,
 `web/carro-despacho-gratis-2026-12-23/`. La lista que sigue describe esa carpeta.
 
 - `opcion-A-hilo-con-ideas.png`, `opcion-B-un-cafe-recomendado.png`, `opcion-C-subir-de-formato.png`: capturas de la tienda real
@@ -32,34 +35,49 @@ Las láminas, los respaldos, el registro (`REGISTRO.md`) y la réplica local est
   La vista "al completar" de la A es una simulación: al carro no se le agregó nada.
 - `opcion-A-animacion.gif`: la opción A en movimiento, grabada en una copia local del carro que usa los estilos y scripts reales del tema.
 - `opcion-A-pagina-completa-computador.jpg`: la página completa con la opción A.
-- `publicado/`: el código que quedó en la tienda (bloque de estilos, bloque de script, la línea cambiada en `pintar()` y el guion de pruebas,
-  que se corre dentro de la réplica local: ver más abajo).
-- `respaldo/`: `micelio-ux.css` y `micelio-ux.js` tal como estaban antes de publicar.
-- `en-vivo-computador-y-celular.png`: capturas de la tienda publicada.
+- `publicado/`: el código que está en la tienda desde el 31-dic (bloque de estilos `hilo-despacho.css`, bloque de script
+  `hilo-despacho.js`, la línea cambiada en `pintar()` el 24-dic y los dos guiones de pruebas, que se corren dentro de la réplica
+  local: ver más abajo). `publicado/2026-12-24/`: los bloques que estuvieron en vivo del 24 al 31-dic y su guion de pruebas.
+- `respaldo/`: `micelio-ux.css` y `micelio-ux.js` completos, tal como estaban antes de cada publicación
+  (`micelio-ux-antes-2026-12-24` y `micelio-ux-antes-2026-12-31`).
+- `en-vivo-2026-12-31-computador-y-celular.png`: captura de la tienda con la versión del 31-dic.
+  `en-vivo-computador-y-celular.png`: capturas de la versión del 24-dic.
 - `maqueta/mc-envio.css` y `maqueta/mc-envio.js`: el código de las tres opciones.
   Mismo código en el repositorio: `propuestas/carro-despacho-gratis-2026-12-23/maqueta/` (rama `claude/project-thread-pyeflw`,
   commit `d1882799126d4b5d65770f460d531bae37d9c4af`).
 
 ## Réplica local del carro (para probar toques sin tocar el carro real)
 
-`replica-carro.tar.gz` trae una página de prueba que carga los estilos y scripts reales del tema (copia del 24-dic) con una tienda
-de utilería en memoria. Medida contra la tienda antes de publicar el hilo: el carro calzaba al píxel (400 x 461 en computador,
-366 x 453 a 390 px); con el hilo publicado mide 400 x 593 y 366 x 585. Necesita Node con Playwright y Chromium.
-Actualizada el 24-dic a la 01:10 con la versión publicada y sus pruebas.
+Una página de prueba que carga los estilos y scripts reales del tema con una tienda de utilería en memoria. Medida contra la tienda
+antes de publicar el hilo: el carro calzaba al píxel (400 x 461 en computador, 366 x 453 a 390 px); con el hilo mide 400 x 593 y
+366 x 585. Necesita Node con Playwright y Chromium. Hay dos paquetes.
 
-- `node pruebas.js` corre las 63 comprobaciones de la versión publicada (sale con código 1 si algo falla y deja capturas en
-  `capturas-pruebas/`). Usa `final/micelio-ux.css` y `final/micelio-ux.js`, que son los archivos que quedaron en la tienda.
-  Corrida desde el paquete recién descomprimido el 24-dic: 63 de 63.
-- `node arnes.js --ancho=390 --alto=844 --dpr=2 --movil=1 --variante=A --carro=dueno --salida=x.png --panel=1`
-  (carros: dueno, uno, tres, kilo, logrado, vacio; `--maqueta=0` muestra el carro como estaba antes del hilo; `--final=1` usa los
-  archivos publicados de `final/`; `--cart=1` arma la página del carro; `--eval="js"` para tocar algo antes de la captura).
+`replica-carro.tar.gz` (armado el 31-dic) trae lo que está en vivo:
+
+- `final/micelio-ux.css` y `final/micelio-ux.js` son los archivos que quedaron en la tienda el 31-dic; `anterior/` trae los que
+  estuvieron en vivo del 24 al 31-dic (se usan con `--final=0`).
+- `node pruebas-reabrir.js` corre las 36 comprobaciones del ajuste del 31-dic (al reabrir parte de cero y se llena sin parpadeo,
+  el camión en la punta, pedido completo, movimiento reducido) y `node pruebas.js` las 64 de todo el carro (deja capturas en
+  `capturas-pruebas/`). Salen con código 1 si algo falla. Corridas desde el paquete recién descomprimido el 31-dic: 36 de 36 y
+  64 de 64. Con `--final=0` las de reapertura fallan a propósito (pasan 16 y fallan 20: es el comportamiento que se cambió) y la
+  batería completa pasa 63 de 63.
+- `node arnes.js --ancho=390 --alto=844 --dpr=2 --movil=1 --carro=dueno --salida=x.png --panel=1` saca una captura
+  (carros: dueno, hoy, uno, tres, kilo, logrado, vacio; `--cart=1` arma la página del carro; `--quieto=1` simula "reducir
+  movimiento"; `--eval="js"` para tocar algo antes de la captura).
 - La tienda de utilería (`stub.js`) anota cada llamada en `window.__arnesLlamadas` y puede fallar a propósito:
   `window.__ARNES_FALLA='422'` rechaza el agregado y `'mudo'` no responde nunca.
-- `node film.js` filma la opción A de la maqueta en cámara lenta y deja los cuadros en `film/`; el GIF se arma con ffmpeg.
-- `tema/` es la copia de antes de publicar el hilo, para las maquetas: `micelio-ux.orig.js` es el script tal como estaba y
-  `micelio-ux.js` es esa copia con la línea de `pintar()` para montar la maqueta.
 - Si el tema cambió, volver a bajar `micelio-ux.css` y `micelio-ux.js` con la versión que trae el `<head>` de la tienda
   (sin el parámetro de versión, el servidor puede entregar una copia vieja) y dejarlos en `final/`.
+
+`replica-carro-2026-12-24.tar.gz` (armado el 24-dic) trae la versión del 24-dic y las maquetas de las opciones A, B y C:
+
+- `node pruebas.js` corre las 63 comprobaciones de la versión del 24-dic contra su `final/`.
+- `node arnes.js` con `--variante=A`, `B` o `C` muestra las maquetas (`--maqueta=0` muestra el carro como estaba antes del hilo y
+  `--final=1` usa los archivos publicados el 24-dic). `node film.js` filma la opción A de la maqueta en cámara lenta y deja los
+  cuadros en `film/`; el GIF se arma con ffmpeg.
+- `tema/` es la copia de antes de publicar el hilo, para las maquetas: `micelio-ux.orig.js` es el script tal como estaba y
+  `micelio-ux.js` es esa copia con la línea de `pintar()` para montar la maqueta.
+- Los guiones de `ejemplos-camion-2026-12-30/maqueta/` (los 3 ejemplos del camión) se copian dentro de este paquete, no del nuevo.
 
 ## Cómo se usa la maqueta
 
@@ -78,9 +96,10 @@ Actualizada el 24-dic a la 01:10 con la versión publicada y sus pruebas.
 - El mínimo ($49.000) está escrito en el script: si cambia en Jumpseller, hay que cambiarlo también ahí.
   El carro no entrega ese dato (el aviso nativo del tema solo se llena después de cotizar un envío).
 - Filtros V60 de 50 unidades ($6.200) está agotado: el accesorio más barato que completa es el de 100 unidades ($13.200).
-- Pruebas de la versión publicada: ver `REGISTRO.md`. Sigue sin probarse en un teléfono real, con cupones y con un pedido pagado.
+- Pruebas de cada versión publicada: ver `REGISTRO.md`. Sigue sin probarse en un teléfono real, con cupones y con un pedido pagado.
+  Con la versión del 31-dic no se probó ningún cambio del carro en la tienda real (solo en la réplica), porque ya no hay carro de prueba.
 
-## 30-dic-2026: el recorrido se vuelve a llenar al abrir el carro y el camión en movimiento (3 ejemplos, SIN PUBLICAR)
+## 30-dic-2026: el recorrido se vuelve a llenar al abrir el carro y el camión en movimiento (3 ejemplos; el 2 se PUBLICÓ el 31-dic)
 
 Pedido del dueño (30-dic 23:09): al volver a abrir el carro ya cargado, las ramitas del hilo parpadeaban. Quiere que el recorrido
 se vuelva a llenar cada vez que se abre el carro, y que el camión se vea andando. Pidió 3 ejemplos antes de publicar.
@@ -95,7 +114,8 @@ se vuelva a llenar cada vez que se abre el carro, y que el camión se vea andand
   2. recorre el hilo (reemplaza al punto de la punta; el círculo del final queda con un visto tenue y el camión entra al completar);
   3. llega a su círculo mientras el hilo se llena y se detiene.
 - En este repositorio, `ejemplos-camion-2026-12-30/` trae solo el código: los bloques nuevos en `v2src/` y los guiones para copiar
-  dentro de la réplica. Las animaciones (`comparacion-3-ejemplos.gif`, `ejemplo-N-de-cerca.gif`, `ejemplo-N-computador-y-celular.gif`,
+  dentro de la réplica del 24-dic (`replica-carro-2026-12-24.tar.gz`, cuyo `final/` trae lo que estaba en vivo entonces).
+  Las animaciones (`comparacion-3-ejemplos.gif`, `ejemplo-N-de-cerca.gif`, `ejemplo-N-computador-y-celular.gif`,
   grabadas en la réplica reabriendo un carro como el del dueño ese día, $38.980) están en la carpeta del proyecto, donde este mismo
   código queda en `ejemplos-camion-2026-12-30/maqueta/`. `python3 -I armar.py` arma `v2/` a partir de `final/` (que debe tener los archivos en vivo);
   `node pruebas-reabrir.js --final=2 --camion=N` son las comprobaciones nuevas (contra lo publicado, `--final=1`, fallan a propósito);
@@ -115,6 +135,8 @@ se vuelva a llenar cada vez que se abre el carro, y que el camión se vea andand
   - ejemplo 2: `micelio-ux.js` 216.616 car., `33c8541b17b11c34`; `micelio-ux.css` 387.172 car., `710279f178cf2510`;
   - ejemplo 3: `micelio-ux.js` 216.618 car., `a8c22221b0947325`; `micelio-ux.css` 387.190 car., `44551cb0de8cb8ad`.
   Valen mientras nadie más edite esos archivos; si cambian, se rehace el reemplazo sobre lo releído en ese momento.
-- Falta: que el dueño elija. Después: respaldar, publicar el ejemplo elegido, verificarlo en vivo y anotarlo en `REGISTRO.md`.
+- Hecho el 31-dic: el dueño eligió el ejemplo 2 (12:35) y se publicó a las 13:24, con respaldo y revisión en vivo: ver `REGISTRO.md`.
+  Los largos y huellas del ejemplo 2 de arriba son los que quedaron en la tienda. La versión publicada está en `final/` de este
+  repositorio (`publicado/` en la carpeta del proyecto) y es idéntica a `ejemplos-camion-2026-12-30/finales/2/`.
 - Dato nuevo: `micelio-cafe.jumpseller.com` ahora redirige a `www.miceliocafe.cl`, así que ya no hay un carro de prueba aparte:
   el carro que se ve en el Chrome del dueño es el suyo (solo mirar).
