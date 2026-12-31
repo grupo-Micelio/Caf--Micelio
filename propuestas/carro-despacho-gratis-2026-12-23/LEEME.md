@@ -101,7 +101,20 @@ se vuelva a llenar cada vez que se abre el carro, y que el camión se vea andand
   `node pruebas-reabrir.js --final=2 --camion=N` son las comprobaciones nuevas (contra lo publicado, `--final=1`, fallan a propósito);
   `node pruebas.js --final=2 --camion=N` es la batería completa; `film2.js` y `armar_gif.py` graban y arman las animaciones.
 - Resultado en la réplica (30-dic): reapertura 32 de 32 (36 en el ejemplo 2) y batería completa 64 de 64, en los tres ejemplos.
-- Falta: que el dueño elija. Después: dejar solo el ejemplo elegido, probarlo sobre la tienda sin guardar, respaldar, publicar y
-  anotarlo en `REGISTRO.md`.
+- Versión final de cada ejemplo (31-dic), con solo lo que ese ejemplo usa: `finales/N/hilo-despacho.{js,css}`. Las saca `finales.py`
+  de `v2src/` y arma `vfN/` en la réplica. Pasan lo mismo que la maqueta: `node pruebas-reabrir.js --final=2N --camion=N` 32 de 32
+  (36 el ejemplo 2) y `node pruebas.js --final=2N --camion=N` 64 de 64. Sus capturas calzan con las de la maqueta (`iguales.js`).
+- Ensayo sobre la tienda real, sin guardar (31-dic, ejemplo 2, en un iframe con el script y el estilo cambiados en línea, a 1905 y
+  390 px): al reabrir el carro el hilo parte de 0 con las ramas apagadas y se llena hasta donde va el pedido, el módulo y las ideas
+  se conservan, sin errores ni desborde. El carro del dueño quedó igual ($38.980). La ventana de Chrome estaba minimizada, así que
+  el ritmo de la animación no se pudo medir ahí (eso lo cubre la réplica).
+- Ensayo de la publicación, sin escribir (31-dic): los archivos del tema leídos desde el panel son idénticos a los de `final/`
+  (JS 213.560 caracteres, CSS 386.105) y, al reemplazar el bloque con cada versión final, el resultado es idéntico a `vfN/`
+  (largo y huella SHA-256, primeros 16 dígitos):
+  - ejemplo 1: `micelio-ux.js` 216.219 car., `a8e4611a6b2b9cc1`; `micelio-ux.css` 386.703 car., `2d5ca211067a48ee`;
+  - ejemplo 2: `micelio-ux.js` 216.616 car., `33c8541b17b11c34`; `micelio-ux.css` 387.172 car., `710279f178cf2510`;
+  - ejemplo 3: `micelio-ux.js` 216.618 car., `a8c22221b0947325`; `micelio-ux.css` 387.190 car., `44551cb0de8cb8ad`.
+  Valen mientras nadie más edite esos archivos; si cambian, se rehace el reemplazo sobre lo releído en ese momento.
+- Falta: que el dueño elija. Después: respaldar, publicar el ejemplo elegido, verificarlo en vivo y anotarlo en `REGISTRO.md`.
 - Dato nuevo: `micelio-cafe.jumpseller.com` ahora redirige a `www.miceliocafe.cl`, así que ya no hay un carro de prueba aparte:
   el carro que se ve en el Chrome del dueño es el suyo (solo mirar).
